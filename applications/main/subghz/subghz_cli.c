@@ -26,7 +26,7 @@
 #include <flipper_format/flipper_format_i.h>
 
 #define SUBGHZ_FREQUENCY_RANGE_STR \
-    "299999755...348000000 or 386999938...464000000 or 778999847...928000000"
+    "281000000...361000000 or 378000000...481000000 or 749000000...962000000"
 
 #define TAG "SubGhzCli"
 

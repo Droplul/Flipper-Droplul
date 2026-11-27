@@ -1,4 +1,5 @@
 #include "../subghz_i.h" // IWYU pragma: keep
+#include <furi_hal.h>
 #include "../views/subghz_frequency_analyzer.h"
 
 void subghz_scene_frequency_analyzer_callback(SubGhzCustomEvent event, void* context) {
@@ -33,4 +34,17 @@ bool subghz_scene_frequency_analyzer_on_event(void* context, SceneManagerEvent e
 void subghz_scene_frequency_analyzer_on_exit(void* context) {
     SubGhz* subghz = context;
     notification_message(subghz->notifications, &sequence_reset_rgb);
+
+    uint32_t frequency =
+        subghz_frequency_analyzer_get_last_frequency(subghz->subghz_frequency_analyzer);
+    if(frequency && furi_hal_subghz_is_frequency_valid(frequency)) {
+        SubGhzRadioPreset preset = subghz_txrx_get_preset(subghz->txrx);
+        subghz_txrx_set_preset(
+            subghz->txrx,
+            furi_string_get_cstr(preset.name),
+            frequency,
+            preset.data,
+            preset.data_size);
+        subghz_last_settings_update(subghz);
+    }
 }

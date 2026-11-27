@@ -9,6 +9,7 @@ enum SubmenuIndex {
     SubmenuIndexReadRAW,
     SubmenuIndexShowRegionInfo,
     SubmenuIndexRadioSetting,
+    SubmenuIndexTxWarning,
 };
 
 void subghz_scene_start_submenu_callback(void* context, uint32_t index) {
@@ -53,6 +54,12 @@ void subghz_scene_start_on_enter(void* context) {
         subghz->submenu,
         "Radio Settings",
         SubmenuIndexRadioSetting,
+        subghz_scene_start_submenu_callback,
+        subghz);
+    submenu_add_item(
+        subghz->submenu,
+        "TX Unlock Warning",
+        SubmenuIndexTxWarning,
         subghz_scene_start_submenu_callback,
         subghz);
     submenu_set_selected_item(
@@ -105,6 +112,11 @@ bool subghz_scene_start_on_event(void* context, SceneManagerEvent event) {
             scene_manager_set_scene_state(
                 subghz->scene_manager, SubGhzSceneStart, SubmenuIndexRadioSetting);
             scene_manager_next_scene(subghz->scene_manager, SubGhzSceneRadioSettings);
+            return true;
+        } else if(event.event == SubmenuIndexTxWarning) {
+            scene_manager_set_scene_state(
+                subghz->scene_manager, SubGhzSceneStart, SubmenuIndexTxWarning);
+            scene_manager_next_scene(subghz->scene_manager, SubGhzSceneTxWarning);
             return true;
         }
     }

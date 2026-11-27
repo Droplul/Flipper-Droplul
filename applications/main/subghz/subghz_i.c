@@ -16,12 +16,49 @@
 
 #define TAG "SubGhz"
 
+void subghz_last_settings_update(SubGhz* subghz) {
+    furi_assert(subghz);
+    furi_assert(subghz->last_settings);
+
+    SubGhzRadioPreset preset = subghz_txrx_get_preset(subghz->txrx);
+    SubGhzSetting* setting = subghz_txrx_get_setting(subghz->txrx);
+
+    if(preset.frequency && furi_hal_subghz_is_frequency_valid(preset.frequency)) {
+        subghz->last_settings->frequency = preset.frequency;
+    }
+
+    const char* name = furi_string_get_cstr(preset.name);
+    size_t count = subghz_setting_get_preset_count(setting);
+    for(size_t i = 0; i < count; i++) {
+        if(strcmp(subghz_setting_get_preset_name(setting, i), name) == 0) {
+            subghz->last_settings->preset_index = i;
+            break;
+        }
+    }
+
+    subghz_last_settings_save(subghz->last_settings);
+}
+
 void subghz_set_default_preset(SubGhz* subghz) {
     furi_assert(subghz);
+    SubGhzSetting* setting = subghz_txrx_get_setting(subghz->txrx);
+    uint32_t preset_index = SUBGHZ_LAST_SETTING_DEFAULT_PRESET;
+    uint32_t frequency = subghz_setting_get_default_frequency(setting);
+
+    if(subghz->last_settings) {
+        if(subghz->last_settings->preset_index < subghz_setting_get_preset_count(setting)) {
+            preset_index = subghz->last_settings->preset_index;
+        }
+        if(subghz->last_settings->frequency &&
+           furi_hal_subghz_is_frequency_valid(subghz->last_settings->frequency)) {
+            frequency = subghz->last_settings->frequency;
+        }
+    }
+
     subghz_txrx_set_preset(
         subghz->txrx,
-        "AM650",
-        subghz_setting_get_default_frequency(subghz_txrx_get_setting(subghz->txrx)),
+        subghz_setting_get_preset_name(setting, preset_index),
+        frequency,
         NULL,
         0);
 }

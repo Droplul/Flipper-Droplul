@@ -22,6 +22,7 @@
 #include <subghz/scenes/subghz_scene.h>
 
 #include "subghz_history.h"
+#include "subghz_last_settings.h"
 
 #include <gui/modules/variable_item_list.h>
 #include <lib/toolbox/path.h>
@@ -68,12 +69,14 @@ struct SubGhz {
     SubGhzThresholdRssi* threshold_rssi;
     SubGhzRxKeyState rx_key_state;
     SubGhzHistory* history;
+    SubGhzLastSettings* last_settings;
     uint16_t idx_menu_chosen;
     SubGhzLoadTypeFile load_type_file;
     void* rpc_ctx;
 };
 
 void subghz_set_default_preset(SubGhz* subghz);
+void subghz_last_settings_update(SubGhz* subghz);
 void subghz_blink_start(SubGhz* subghz);
 void subghz_blink_stop(SubGhz* subghz);
 

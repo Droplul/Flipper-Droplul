@@ -146,6 +146,10 @@ SubGhz* subghz_alloc(void) {
     subghz_txrx_receiver_set_filter(subghz->txrx, subghz->filter);
     subghz_txrx_set_need_save_callback(subghz->txrx, subghz_save_to_file, subghz);
 
+    subghz->last_settings = subghz_last_settings_alloc();
+    subghz_last_settings_load(subghz->last_settings);
+    subghz_set_default_preset(subghz);
+
     //Init Error_str
     subghz->error_str = furi_string_alloc();
 
@@ -231,6 +235,12 @@ void subghz_free(SubGhz* subghz) {
     furi_record_close(RECORD_NOTIFICATION);
     subghz->notifications = NULL;
 
+    if(subghz->last_settings) {
+        subghz_last_settings_update(subghz);
+        subghz_last_settings_free(subghz->last_settings);
+        subghz->last_settings = NULL;
+    }
+
     // Path strings
     furi_string_free(subghz->file_path);
     furi_string_free(subghz->file_path_tmp);
@@ -283,7 +293,11 @@ int32_t subghz_app(void* p) {
             subghz->view_dispatcher, subghz->gui, ViewDispatcherTypeFullscreen);
         furi_string_set(subghz->file_path, SUBGHZ_APP_FOLDER);
         if(subghz_txrx_is_database_loaded(subghz->txrx)) {
-            scene_manager_next_scene(subghz->scene_manager, SubGhzSceneStart);
+            if(subghz->last_settings && !subghz->last_settings->warning_ack) {
+                scene_manager_next_scene(subghz->scene_manager, SubGhzSceneTxWarning);
+            } else {
+                scene_manager_next_scene(subghz->scene_manager, SubGhzSceneStart);
+            }
         } else {
             scene_manager_set_scene_state(
                 subghz->scene_manager, SubGhzSceneShowError, SubGhzCustomEventManagerSet);

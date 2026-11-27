@@ -39,7 +39,7 @@ static bool subghz_scene_receiver_info_update_parser(void* context) {
             furi_string_get_cstr(key_str),
             furi_string_get_cstr(frequency_str),
             furi_string_get_cstr(modulation_str),
-            subghz_txrx_protocol_is_transmittable(subghz->txrx, true));
+            subghz_txrx_protocol_is_transmittable(subghz->txrx, false));
 
         furi_string_free(frequency_str);
         furi_string_free(modulation_str);

@@ -146,6 +146,7 @@ static void subghz_scene_receiver_config_set_frequency(VariableItem* item) {
             frequency,
             preset.data,
             preset.data_size);
+        subghz_last_settings_update(subghz);
     } else {
         variable_item_set_current_value_index(
             item, subghz_setting_get_frequency_default_index(setting));
@@ -166,6 +167,7 @@ static void subghz_scene_receiver_config_set_preset(VariableItem* item) {
         preset.frequency,
         subghz_setting_get_preset_data(setting, index),
         subghz_setting_get_preset_data_size(setting, index));
+    subghz_last_settings_update(subghz);
 }
 
 static void subghz_scene_receiver_config_set_hopping_running(VariableItem* item) {

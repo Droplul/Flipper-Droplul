@@ -87,20 +87,10 @@ void furi_hal_region_init(void) {
 }
 
 const FuriHalRegion* furi_hal_region_get(void) {
-    const FuriHalVersionRegion region = furi_hal_version_get_hw_region();
-    const FuriHalRegion* ret;
-
-    furi_check(furi_mutex_acquire(furi_hal_dynamic_region_mutex, FuriWaitForever) == FuriStatusOk);
-
-    if(region < FuriHalVersionRegionWorld && furi_hal_dynamic_region == NULL) {
-        ret = furi_hal_static_regions[region];
-    } else {
-        ret = furi_hal_dynamic_region;
-    }
-
-    furi_check(furi_mutex_release(furi_hal_dynamic_region_mutex) == FuriStatusOk);
-
-    return ret;
+    /* Region TX lock is lifted at the owner's request (own device, own risk).
+     * The hardware country tables remain in this file for reference. */
+    UNUSED(furi_hal_static_regions);
+    return &furi_hal_region_zero;
 }
 
 void furi_hal_region_set(FuriHalRegion* region) {
@@ -118,7 +108,7 @@ void furi_hal_region_set(FuriHalRegion* region) {
 }
 
 bool furi_hal_region_is_provisioned(void) {
-    return furi_hal_region_get() != NULL;
+    return true;
 }
 
 const char* furi_hal_region_get_name(void) {
@@ -132,7 +122,8 @@ const char* furi_hal_region_get_name(void) {
 }
 
 bool furi_hal_region_is_frequency_allowed(uint32_t frequency) {
-    return furi_hal_region_get_band(frequency) != NULL;
+    UNUSED(frequency);
+    return true;
 }
 
 const FuriHalRegionBand* furi_hal_region_get_band(uint32_t frequency) {

@@ -19,6 +19,9 @@ void subghz_scene_region_info_on_enter(void* context) {
     } else {
         furi_string_cat_printf(buffer, "Region: N/A\n");
     }
+    furi_string_cat_printf(
+        buffer,
+        "\nTX unlocked (own risk).\nYou are responsible for\nlegal use. Extended bands\ncan damage the radio.");
 
     widget_add_string_multiline_element(
         subghz->widget, 0, 0, AlignLeft, AlignTop, FontPrimary, "Region Information");

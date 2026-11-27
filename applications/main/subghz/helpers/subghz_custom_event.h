@@ -51,6 +51,7 @@ typedef enum {
     SubGhzCustomEventSceneRpcButtonRelease,
     SubGhzCustomEventSceneRpcButtonPressRelease,
     SubGhzCustomEventSceneRpcSessionClose,
+    SubGhzCustomEventSceneTxWarningAck,
 
     SubGhzCustomEventViewReceiverOK,
     SubGhzCustomEventViewReceiverConfig,

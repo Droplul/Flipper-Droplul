@@ -461,3 +461,8 @@ View* subghz_frequency_analyzer_get_view(SubGhzFrequencyAnalyzer* instance) {
     furi_assert(instance);
     return instance->view;
 }
+
+uint32_t subghz_frequency_analyzer_get_last_frequency(SubGhzFrequencyAnalyzer* instance) {
+    furi_assert(instance);
+    return instance->last_frequency;
+}
