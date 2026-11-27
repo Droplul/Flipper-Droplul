@@ -9,7 +9,8 @@
 
 #define DESKTOP_SETTINGS_VER_10 (10)
 #define DESKTOP_SETTINGS_VER_11 (11)
-#define DESKTOP_SETTINGS_VER    (12)
+#define DESKTOP_SETTINGS_VER_12 (12)
+#define DESKTOP_SETTINGS_VER    (13)
 
 #define DESKTOP_SETTINGS_PATH  INT_PATH(DESKTOP_SETTINGS_FILE_NAME)
 #define DESKTOP_SETTINGS_MAGIC (0x17)
@@ -23,6 +24,15 @@ typedef struct {
 } DesktopSettingsV11;
 
 typedef struct {
+    uint32_t auto_lock_delay_ms;
+    uint8_t dummy_mode;
+    uint8_t display_clock;
+    FavoriteApp favorite_apps[FavoriteAppNumber];
+    FavoriteApp dummy_apps[DummyAppNumber];
+    uint8_t battery_view;
+} DesktopSettingsV12;
+
+typedef struct {
     uint8_t reserved[11];
     DesktopSettingsV11 settings;
 } DesktopSettingsV10;
@@ -30,6 +40,7 @@ typedef struct {
 // Actual size of DesktopSettings v10 (OFW 1.5.1 layout)
 static_assert(sizeof(DesktopSettingsV10) == 1044);
 static_assert(sizeof(DesktopSettingsV11) == 1032);
+static_assert(sizeof(DesktopSettingsV12) == 1032);
 
 bool desktop_settings_try_load(DesktopSettings* settings) {
     furi_assert(settings);
@@ -47,6 +58,32 @@ bool desktop_settings_try_load(DesktopSettings* settings) {
                 sizeof(DesktopSettings),
                 DESKTOP_SETTINGS_MAGIC,
                 DESKTOP_SETTINGS_VER);
+
+        } else if(version == DESKTOP_SETTINGS_VER_12) {
+            DesktopSettingsV12* settings_v12 = malloc(sizeof(DesktopSettingsV12));
+
+            success = saved_struct_load(
+                DESKTOP_SETTINGS_PATH,
+                settings_v12,
+                sizeof(DesktopSettingsV12),
+                DESKTOP_SETTINGS_MAGIC,
+                DESKTOP_SETTINGS_VER_12);
+
+            if(success) {
+                memset(settings, 0, sizeof(DesktopSettings));
+                settings->auto_lock_delay_ms = settings_v12->auto_lock_delay_ms;
+                settings->dummy_mode = settings_v12->dummy_mode;
+                settings->display_clock = settings_v12->display_clock;
+                memcpy(settings->favorite_apps, settings_v12->favorite_apps, sizeof(settings->favorite_apps));
+                memcpy(settings->dummy_apps, settings_v12->dummy_apps, sizeof(settings->dummy_apps));
+                settings->battery_view = settings_v12->battery_view;
+                settings->lock_on_boot = 1;
+                settings->lockscreen_time = 1;
+                settings->lockscreen_prompt = 1;
+                settings->lockscreen_poweroff = 0;
+            }
+
+            free(settings_v12);
 
         } else if(version == DESKTOP_SETTINGS_VER_11) {
             DesktopSettingsV11* settings_v11 = malloc(sizeof(DesktopSettingsV11));
@@ -66,6 +103,10 @@ bool desktop_settings_try_load(DesktopSettings* settings) {
                 memcpy(settings->favorite_apps, settings_v11->favorite_apps, sizeof(settings->favorite_apps));
                 memcpy(settings->dummy_apps, settings_v11->dummy_apps, sizeof(settings->dummy_apps));
                 settings->battery_view = BatteryViewBarPercent;
+                settings->lock_on_boot = 1;
+                settings->lockscreen_time = 1;
+                settings->lockscreen_prompt = 1;
+                settings->lockscreen_poweroff = 0;
             }
 
             free(settings_v11);
@@ -87,6 +128,10 @@ bool desktop_settings_try_load(DesktopSettings* settings) {
                 memcpy(settings->favorite_apps, settings_v10->settings.favorite_apps, sizeof(settings->favorite_apps));
                 memcpy(settings->dummy_apps, settings_v10->settings.dummy_apps, sizeof(settings->dummy_apps));
                 settings->battery_view = BatteryViewBarPercent;
+                settings->lock_on_boot = 1;
+                settings->lockscreen_time = 1;
+                settings->lockscreen_prompt = 1;
+                settings->lockscreen_poweroff = 0;
             }
 
             free(settings_v10);
@@ -104,6 +149,10 @@ void desktop_settings_load(DesktopSettings* settings) {
         FURI_LOG_W(TAG, "Failed to load file, using defaults");
         memset(settings, 0, sizeof(DesktopSettings));
         settings->battery_view = BatteryViewBarPercent;
+        settings->lock_on_boot = 1;
+        settings->lockscreen_time = 1;
+        settings->lockscreen_prompt = 1;
+        settings->lockscreen_poweroff = 0;
         desktop_settings_save(settings);
     }
 }

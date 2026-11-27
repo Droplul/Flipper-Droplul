@@ -41,6 +41,10 @@ typedef struct {
     FavoriteApp favorite_apps[FavoriteAppNumber];
     FavoriteApp dummy_apps[DummyAppNumber];
     uint8_t battery_view;
+    uint8_t lock_on_boot;
+    uint8_t lockscreen_time;
+    uint8_t lockscreen_prompt;
+    uint8_t lockscreen_poweroff;
 } DesktopSettings;
 
 void desktop_settings_load(DesktopSettings* settings);

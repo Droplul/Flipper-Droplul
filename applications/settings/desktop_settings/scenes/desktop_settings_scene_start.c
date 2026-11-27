@@ -7,9 +7,14 @@
 typedef enum {
     DesktopSettingsPinSetup = 0,
     DesktopSettingsAutoLockDelay,
+    DesktopSettingsLockOnBoot,
+    DesktopSettingsLockscreenTime,
+    DesktopSettingsLockscreenPrompt,
+    DesktopSettingsLockscreenPowerOff,
     DesktopSettingsBatteryView,
     DesktopSettingsClockDisplay,
     DesktopSettingsChangeName,
+    DesktopSettingsMainMenu,
     DesktopSettingsFavoriteApps,
     DesktopSettingsHappyMode,
 } DesktopSettingsEntry;
@@ -77,6 +82,43 @@ static void desktop_settings_scene_start_auto_lock_delay_changed(VariableItem* i
     app->settings.auto_lock_delay_ms = auto_lock_delay_value[index];
 }
 
+static void desktop_settings_scene_start_bool_changed(VariableItem* item, uint8_t* field) {
+    uint8_t index = variable_item_get_current_value_index(item);
+    *field = index ? 1 : 0;
+    variable_item_set_current_value_text(item, *field ? "ON" : "OFF");
+}
+
+static void desktop_settings_scene_start_lock_on_boot_changed(VariableItem* item) {
+    DesktopSettingsApp* app = variable_item_get_context(item);
+    desktop_settings_scene_start_bool_changed(item, &app->settings.lock_on_boot);
+}
+
+static void desktop_settings_scene_start_lockscreen_time_changed(VariableItem* item) {
+    DesktopSettingsApp* app = variable_item_get_context(item);
+    desktop_settings_scene_start_bool_changed(item, &app->settings.lockscreen_time);
+}
+
+static void desktop_settings_scene_start_lockscreen_prompt_changed(VariableItem* item) {
+    DesktopSettingsApp* app = variable_item_get_context(item);
+    desktop_settings_scene_start_bool_changed(item, &app->settings.lockscreen_prompt);
+}
+
+static void desktop_settings_scene_start_lockscreen_poweroff_changed(VariableItem* item) {
+    DesktopSettingsApp* app = variable_item_get_context(item);
+    desktop_settings_scene_start_bool_changed(item, &app->settings.lockscreen_poweroff);
+}
+
+static void desktop_settings_scene_start_add_bool_item(
+    VariableItemList* list,
+    const char* label,
+    uint8_t value,
+    VariableItemChangeCallback cb,
+    void* ctx) {
+    VariableItem* item = variable_item_list_add(list, label, 2, cb, ctx);
+    variable_item_set_current_value_index(item, value ? 1 : 0);
+    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+}
+
 void desktop_settings_scene_start_on_enter(void* context) {
     DesktopSettingsApp* app = context;
     VariableItemList* variable_item_list = app->variable_item_list;
@@ -97,6 +139,31 @@ void desktop_settings_scene_start_on_enter(void* context) {
         app->settings.auto_lock_delay_ms, auto_lock_delay_value, AUTO_LOCK_DELAY_COUNT);
     variable_item_set_current_value_index(item, value_index);
     variable_item_set_current_value_text(item, auto_lock_delay_text[value_index]);
+
+    desktop_settings_scene_start_add_bool_item(
+        variable_item_list,
+        "Lock on Boot",
+        app->settings.lock_on_boot,
+        desktop_settings_scene_start_lock_on_boot_changed,
+        app);
+    desktop_settings_scene_start_add_bool_item(
+        variable_item_list,
+        "Lockscreen Clock",
+        app->settings.lockscreen_time,
+        desktop_settings_scene_start_lockscreen_time_changed,
+        app);
+    desktop_settings_scene_start_add_bool_item(
+        variable_item_list,
+        "Lockscreen Hint",
+        app->settings.lockscreen_prompt,
+        desktop_settings_scene_start_lockscreen_prompt_changed,
+        app);
+    desktop_settings_scene_start_add_bool_item(
+        variable_item_list,
+        "Power Off when Locked",
+        app->settings.lockscreen_poweroff,
+        desktop_settings_scene_start_lockscreen_poweroff_changed,
+        app);
 
     item = variable_item_list_add(
         variable_item_list,
@@ -126,6 +193,8 @@ void desktop_settings_scene_start_on_enter(void* context) {
 
     variable_item_list_add(variable_item_list, "Change Flipper Name", 1, NULL, NULL);
 
+    variable_item_list_add(variable_item_list, "Main Menu", 1, NULL, NULL);
+
     variable_item_list_add(variable_item_list, "Set Quick Access Apps", 1, NULL, NULL);
 
     variable_item_list_add(variable_item_list, "Happy Mode", 1, NULL, NULL);
@@ -148,6 +217,10 @@ bool desktop_settings_scene_start_on_event(void* context, SceneManagerEvent even
 
         case DesktopSettingsChangeName:
             scene_manager_next_scene(app->scene_manager, DesktopSettingsAppSceneChangeName);
+            break;
+
+        case DesktopSettingsMainMenu:
+            scene_manager_next_scene(app->scene_manager, DesktopSettingsAppSceneMainMenu);
             break;
 
         case DesktopSettingsFavoriteApps:

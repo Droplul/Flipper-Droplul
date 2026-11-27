@@ -12,6 +12,7 @@
 #include "../views/desktop_view_locked.h"
 #include "desktop_scene.h"
 #include "desktop_scene_locked.h"
+#include <power/power_service/power.h>
 
 #define WRONG_PIN_HEADER_TIMEOUT 3000
 #define INPUT_PIN_VIEW_TIMEOUT   15000
@@ -39,6 +40,11 @@ void desktop_scene_locked_on_enter(void* context) {
 
     // callbacks for 2-nd layer
     desktop_view_locked_set_callback(desktop->locked_view, desktop_scene_locked_callback, desktop);
+    desktop_view_locked_set_lockscreen_options(
+        desktop->locked_view,
+        desktop->settings.lockscreen_time,
+        desktop->settings.lockscreen_prompt,
+        desktop->settings.lockscreen_poweroff);
 
     bool switch_to_timeout_scene = false;
     uint32_t state = scene_manager_get_scene_state(desktop->scene_manager, DesktopSceneLocked);
@@ -79,6 +85,12 @@ bool desktop_scene_locked_on_event(void* context, SceneManagerEvent event) {
 
     if(event.type == SceneManagerEventTypeCustom) {
         switch(event.event) {
+        case DesktopLockedEventPowerOff: {
+            Power* power = furi_record_open(RECORD_POWER);
+            power_off(power);
+            furi_record_close(RECORD_POWER);
+            consumed = true;
+        } break;
         case DesktopLockedEventUnlocked:
         case DesktopGlobalApiUnlock:
             desktop_unlock(desktop);

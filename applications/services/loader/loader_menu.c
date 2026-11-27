@@ -8,6 +8,7 @@
 
 #include "loader.h"
 #include "loader_menu.h"
+#include "loader_menu_apps.h"
 
 #define TAG "LoaderMenu"
 
@@ -23,7 +24,7 @@ LoaderMenu* loader_menu_alloc(void (*closed_cb)(void*), void* context) {
     LoaderMenu* loader_menu = malloc(sizeof(LoaderMenu));
     loader_menu->closed_cb = closed_cb;
     loader_menu->context = context;
-    loader_menu->thread = furi_thread_alloc_ex(TAG, 1024, loader_menu_thread, loader_menu);
+    loader_menu->thread = furi_thread_alloc_ex(TAG, 2048, loader_menu_thread, loader_menu);
     furi_thread_start(loader_menu->thread);
     return loader_menu;
 }
@@ -45,6 +46,8 @@ typedef struct {
     ViewDispatcher* view_dispatcher;
     Menu* primary_menu;
     Submenu* settings_menu;
+    char app_names[MAINMENU_APPS_MAX][MAINMENU_APP_NAME_MAX];
+    size_t app_count;
 } LoaderMenuApp;
 
 static void loader_menu_start(const char* name) {
@@ -54,15 +57,10 @@ static void loader_menu_start(const char* name) {
 }
 
 static void loader_menu_apps_callback(void* context, uint32_t index) {
-    UNUSED(context);
-    const char* name = FLIPPER_APPS[index].name;
-    loader_menu_start(name);
-}
-
-static void loader_menu_external_apps_callback(void* context, uint32_t index) {
-    UNUSED(context);
-    const char* path = FLIPPER_EXTERNAL_APPS[index].name;
-    loader_menu_start(path);
+    LoaderMenuApp* app = context;
+    if(index < app->app_count) {
+        loader_menu_start(app->app_names[index]);
+    }
 }
 
 static void loader_menu_applications_callback(void* context, uint32_t index) {
@@ -101,34 +99,35 @@ static uint32_t loader_menu_exit(void* context) {
 }
 
 static void loader_menu_build_menu(LoaderMenuApp* app, LoaderMenu* menu) {
-    size_t i;
-
-    for(i = 0; i < FLIPPER_EXTERNAL_APPS_COUNT; i++) {
-        menu_add_item(
-            app->primary_menu,
-            FLIPPER_EXTERNAL_APPS[i].name,
-            FLIPPER_EXTERNAL_APPS[i].icon,
-            i,
-            loader_menu_external_apps_callback,
-            (void*)menu);
+    UNUSED(menu);
+    app->app_count = mainmenu_apps_load(app->app_names, MAINMENU_APPS_MAX);
+    if(app->app_count == 0) {
+        mainmenu_apps_defaults(app->app_names, &app->app_count);
     }
 
-    for(i = 0; i < FLIPPER_APPS_COUNT; i++) {
+    for(size_t i = 0; i < app->app_count; i++) {
+        const Icon* icon = NULL;
+        const char* start_name = NULL;
+        if(!mainmenu_apps_lookup(app->app_names[i], &icon, &start_name)) {
+            continue;
+        }
         menu_add_item(
             app->primary_menu,
-            FLIPPER_APPS[i].name,
-            FLIPPER_APPS[i].icon,
+            start_name,
+            icon,
             i,
             loader_menu_apps_callback,
-            (void*)menu);
+            app);
     }
+
+    size_t tail = app->app_count;
     menu_add_item(
-        app->primary_menu, "Settings", &A_Settings_14, i++, loader_menu_switch_to_settings, app);
+        app->primary_menu, "Settings", &A_Settings_14, tail++, loader_menu_switch_to_settings, app);
     menu_add_item(
         app->primary_menu,
         LOADER_APPLICATIONS_NAME,
         &A_Plugins_14,
-        i++,
+        tail++,
         loader_menu_applications_callback,
         (void*)menu);
 }

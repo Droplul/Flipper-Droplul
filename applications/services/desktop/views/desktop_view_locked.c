@@ -1,4 +1,6 @@
 #include <furi.h>
+#include <furi_hal_rtc.h>
+#include <locale/locale.h>
 
 #include <gui/elements.h>
 #include <gui/icon.h>
@@ -30,6 +32,9 @@ struct DesktopViewLocked {
     FuriTimer* timer;
     uint8_t lock_count;
     uint32_t lock_lastpress;
+    bool show_time;
+    bool show_prompt;
+    bool allow_poweroff;
 };
 
 typedef enum {
@@ -44,6 +49,8 @@ typedef struct {
     bool pin_locked;
     int8_t door_offset;
     DesktopViewLockedState view_state;
+    bool show_time;
+    bool show_prompt;
 } DesktopViewLockedModel;
 
 void desktop_view_locked_set_callback(
@@ -54,6 +61,25 @@ void desktop_view_locked_set_callback(
     furi_assert(callback);
     locked_view->callback = callback;
     locked_view->context = context;
+}
+
+void desktop_view_locked_set_lockscreen_options(
+    DesktopViewLocked* locked_view,
+    bool show_time,
+    bool show_prompt,
+    bool allow_poweroff) {
+    furi_assert(locked_view);
+    locked_view->show_time = show_time;
+    locked_view->show_prompt = show_prompt;
+    locked_view->allow_poweroff = allow_poweroff;
+    with_view_model(
+        locked_view->view,
+        DesktopViewLockedModel * model,
+        {
+            model->show_time = show_time;
+            model->show_prompt = show_prompt;
+        },
+        true);
 }
 
 static void locked_view_timer_callback(void* context) {
@@ -83,7 +109,7 @@ static bool desktop_view_locked_doors_move(DesktopViewLockedModel* model) {
 static void desktop_view_locked_update_hint_icon_timeout(DesktopViewLocked* locked_view) {
     DesktopViewLockedModel* model = view_get_model(locked_view->view);
     const bool change_state = (model->view_state == DesktopViewLockedStateLocked) &&
-                              !model->pin_locked;
+                              !model->pin_locked && model->show_prompt;
     if(change_state) {
         model->view_state = DesktopViewLockedStateLockedHintShown;
     }
@@ -107,9 +133,31 @@ void desktop_view_locked_update(DesktopViewLocked* locked_view) {
 
     view_commit_model(locked_view->view, true);
 
-    if(view_state != DesktopViewLockedStateDoorsClosing) {
+    if(view_state == DesktopViewLockedStateDoorsClosing) {
+        /* timer already running for door animation */
+    } else if(
+        locked_view->show_time &&
+        (model->view_state == DesktopViewLockedStateLocked ||
+         model->view_state == DesktopViewLockedStateLockedHintShown)) {
+        furi_timer_start(locked_view->timer, 1000);
+    } else {
         furi_timer_stop(locked_view->timer);
     }
+}
+
+
+static void desktop_view_locked_draw_clock(Canvas* canvas) {
+    DateTime dt;
+    furi_hal_rtc_get_datetime(&dt);
+    uint8_t hour = dt.hour;
+    if(locale_get_time_format() == LocaleTimeFormat12h) {
+        if(hour > 12) hour -= 12;
+        if(hour == 0) hour = 12;
+    }
+    char buffer[16];
+    snprintf(buffer, sizeof(buffer), "%02u:%02u", hour, dt.minute);
+    canvas_set_font(canvas, FontBigNumbers);
+    canvas_draw_str_aligned(canvas, 64, 38, AlignCenter, AlignCenter, buffer);
 }
 
 static void desktop_view_locked_draw(Canvas* canvas, void* model) {
@@ -117,7 +165,9 @@ static void desktop_view_locked_draw(Canvas* canvas, void* model) {
     DesktopViewLockedState view_state = m->view_state;
     canvas_set_color(canvas, ColorBlack);
 
-    if(view_state == DesktopViewLockedStateDoorsClosing) {
+    if(view_state == DesktopViewLockedStateLocked && m->show_time) {
+        desktop_view_locked_draw_clock(canvas);
+    } else if(view_state == DesktopViewLockedStateDoorsClosing) {
         desktop_view_locked_doors_draw(canvas, m);
         canvas_set_font(canvas, FontPrimary);
         elements_multiline_text_framed(canvas, 42, 30 + STATUS_BAR_Y_SHIFT, "Locked");
@@ -160,7 +210,16 @@ static bool desktop_view_locked_input(InputEvent* event, void* context) {
 
     if(view_state == DesktopViewLockedStateUnlocked) {
         return false;
-    } else if(view_state == DesktopViewLockedStateLocked && pin_locked) {
+    }
+
+    if(locked_view->allow_poweroff && event->key == InputKeyBack &&
+       event->type == InputTypeLong &&
+       view_state != DesktopViewLockedStateDoorsClosing) {
+        locked_view->callback(DesktopLockedEventPowerOff, locked_view->context);
+        return true;
+    }
+
+    if(view_state == DesktopViewLockedStateLocked && pin_locked) {
         locked_view->callback(DesktopLockedEventShowPinInput, locked_view->context);
     } else if(
         view_state == DesktopViewLockedStateLocked ||

@@ -13,6 +13,7 @@
 #include <assets_icons.h>
 
 #include <desktop/desktop_settings.h>
+#include <loader/loader_menu_apps.h>
 #include <desktop/views/desktop_view_pin_input.h>
 #include "views/desktop_settings_view_pin_setup_howto.h"
 #include "views/desktop_settings_view_pin_setup_howto2.h"
@@ -53,4 +54,8 @@ typedef struct {
     TextInput* text_input;
     bool save_name;
     char device_name[FURI_HAL_VERSION_ARRAY_NAME_LENGTH];
+
+    char mainmenu_apps[MAINMENU_APPS_MAX][MAINMENU_APP_NAME_MAX];
+    size_t mainmenu_apps_count;
+    uint32_t mainmenu_edit_idx;
 } DesktopSettingsApp;
