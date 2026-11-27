@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stdint.h>
+#include <stdbool.h>
 
 typedef enum {
     FavoriteAppLeftShort,
@@ -22,13 +23,26 @@ typedef struct {
     char name_or_path[128];
 } FavoriteApp;
 
+typedef enum {
+    BatteryViewOff = 0,
+    BatteryViewBar,
+    BatteryViewPercent,
+    BatteryViewInvertedPercent,
+    BatteryViewRetro3,
+    BatteryViewRetro5,
+    BatteryViewBarPercent,
+    BatteryViewCount,
+} BatteryView;
+
 typedef struct {
     uint32_t auto_lock_delay_ms;
     uint8_t dummy_mode;
     uint8_t display_clock;
     FavoriteApp favorite_apps[FavoriteAppNumber];
     FavoriteApp dummy_apps[DummyAppNumber];
+    uint8_t battery_view;
 } DesktopSettings;
 
 void desktop_settings_load(DesktopSettings* settings);
+bool desktop_settings_try_load(DesktopSettings* settings);
 void desktop_settings_save(const DesktopSettings* settings);

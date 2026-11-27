@@ -2,6 +2,9 @@
 
 #include <furi.h>
 #include <furi_hal.h>
+#include <desktop/desktop_settings.h>
+#include <stdio.h>
+#include <string.h>
 
 #include <update_util/update_operation.h>
 #include <notification/notification_messages.h>
@@ -14,41 +17,166 @@
 #define POWER_VBUS_LOW_THRESHOLD   (4.0f)
 #define POWER_HEALTH_LOW_THRESHOLD (70U)
 
+/* 3x5 digits for status-bar percentages (inspired by Unleashed/Momentum battery views). */
+static const uint8_t power_battery_digits[10][5] = {
+    {0x7, 0x5, 0x5, 0x5, 0x7}, // 0
+    {0x2, 0x6, 0x2, 0x2, 0x7}, // 1
+    {0x7, 0x1, 0x7, 0x4, 0x7}, // 2
+    {0x7, 0x1, 0x7, 0x1, 0x7}, // 3
+    {0x5, 0x5, 0x7, 0x1, 0x1}, // 4
+    {0x7, 0x4, 0x7, 0x1, 0x7}, // 5
+    {0x7, 0x4, 0x7, 0x5, 0x7}, // 6
+    {0x7, 0x1, 0x1, 0x1, 0x1}, // 7
+    {0x7, 0x5, 0x7, 0x5, 0x7}, // 8
+    {0x7, 0x5, 0x7, 0x1, 0x7}, // 9
+};
+
+static void power_draw_battery_digit(Canvas* canvas, uint8_t x, uint8_t y, uint8_t digit) {
+    if(digit > 9) {
+        return;
+    }
+    for(uint8_t row = 0; row < 5; row++) {
+        uint8_t bits = power_battery_digits[digit][row];
+        for(uint8_t col = 0; col < 3; col++) {
+            if(bits & (1 << (2 - col))) {
+                canvas_draw_dot(canvas, x + col, y + row);
+            }
+        }
+    }
+}
+
+static void power_draw_battery_number(Canvas* canvas, uint8_t center_x, uint8_t y, uint8_t value) {
+    char buf[4];
+    snprintf(buf, sizeof(buf), "%u", value);
+    const uint8_t n = (uint8_t)strlen(buf);
+    const uint8_t width = (uint8_t)(n * 3 + (n - 1));
+    uint8_t x = (uint8_t)(center_x - width / 2);
+    for(uint8_t i = 0; i < n; i++) {
+        power_draw_battery_digit(canvas, x, y, (uint8_t)(buf[i] - '0'));
+        x = (uint8_t)(x + 4);
+    }
+}
+
+static void power_draw_charging_lightning(Canvas* canvas) {
+    canvas_set_bitmap_mode(canvas, 1);
+    canvas_set_color(canvas, ColorWhite);
+    // -1 used here to overflow u8 number and render is outside of the area
+    canvas_draw_icon(canvas, 8, -1, &I_Charging_lightning_mask_9x10);
+    canvas_set_color(canvas, ColorBlack);
+    canvas_draw_icon(canvas, 8, -1, &I_Charging_lightning_9x10);
+    canvas_set_bitmap_mode(canvas, 0);
+}
+
+static void power_draw_battery_bar(Canvas* canvas, Power* power) {
+    canvas_draw_box(canvas, 2, 2, (power->info.charge + 4) / 5, 4);
+
+    if(power->info.voltage_battery_charge_limit < 4.2f) {
+        // Battery charge voltage limit is modified, indicate with cross pattern
+        canvas_invert_color(canvas);
+        uint8_t battery_bar_width = (power->info.charge + 4) / 5;
+        bool cross_odd = false;
+        for(uint8_t x = 3; x <= battery_bar_width; x++) {
+            canvas_draw_dot(canvas, x, 3 + (uint8_t)cross_odd);
+            cross_odd = !cross_odd;
+        }
+        canvas_invert_color(canvas);
+    }
+}
+
 static void power_draw_battery_callback(Canvas* canvas, void* context) {
     furi_assert(context);
     Power* power = context;
+    const uint8_t charge = power->info.charge;
+    const bool charging = (power->state == PowerStateCharging);
+    const uint8_t style = power->battery_view;
+
+    if(style == BatteryViewOff) {
+        return;
+    }
+
     canvas_draw_icon(canvas, 0, 0, &I_Battery_26x8);
 
-    if(power->info.gauge_is_ok) {
-        canvas_draw_box(canvas, 2, 2, (power->info.charge + 4) / 5, 4);
-
-        if(power->info.voltage_battery_charge_limit < 4.2f) {
-            // Battery charge voltage limit is modified, indicate with cross pattern
-            canvas_invert_color(canvas);
-            uint8_t battery_bar_width = (power->info.charge + 4) / 5;
-            bool cross_odd = false;
-            // Start 1 further in from the battery bar's x position
-            for(uint8_t x = 3; x <= battery_bar_width; x++) {
-                // Cross pattern is from the center of the battery bar
-                // y = 2 + 1 (inset) + 1 (for every other)
-                canvas_draw_dot(canvas, x, 3 + (uint8_t)cross_odd);
-                cross_odd = !cross_odd;
-            }
-            canvas_invert_color(canvas);
-        }
-
-        if(power->state == PowerStateCharging) {
-            canvas_set_bitmap_mode(canvas, 1);
-            canvas_set_color(canvas, ColorWhite);
-            // -1 used here to overflow u8 number and render is outside of the area
-            canvas_draw_icon(canvas, 8, -1, &I_Charging_lightning_mask_9x10);
-            canvas_set_color(canvas, ColorBlack);
-            canvas_draw_icon(canvas, 8, -1, &I_Charging_lightning_9x10);
-            canvas_set_bitmap_mode(canvas, 0);
-        }
-
-    } else {
+    if(!power->info.gauge_is_ok) {
         canvas_draw_box(canvas, 8, 3, 8, 2);
+        return;
+    }
+
+    // Percent styles fall back to the stock bar while charging so the lightning icon stays readable.
+    if(charging || (style == BatteryViewBar)) {
+        power_draw_battery_bar(canvas, power);
+        if(charging) {
+            power_draw_charging_lightning(canvas);
+        }
+        return;
+    }
+
+    if(style == BatteryViewPercent) {
+        canvas_set_color(canvas, ColorBlack);
+        canvas_draw_box(canvas, 1, 1, 22, 6);
+        canvas_set_color(canvas, ColorWhite);
+        power_draw_battery_number(canvas, 11, 2, charge);
+        canvas_set_color(canvas, ColorBlack);
+    } else if(style == BatteryViewInvertedPercent) {
+        canvas_set_color(canvas, ColorBlack);
+        power_draw_battery_number(canvas, 11, 2, charge);
+    } else if(style == BatteryViewRetro3) {
+        if(charge > 25) {
+            canvas_draw_box(canvas, 2, 2, 6, 4);
+        }
+        if(charge > 50) {
+            canvas_draw_box(canvas, 9, 2, 6, 4);
+        }
+        if(charge > 75) {
+            canvas_draw_box(canvas, 16, 2, 6, 4);
+        }
+    } else if(style == BatteryViewRetro5) {
+        if(charge > 10) {
+            canvas_draw_box(canvas, 2, 2, 3, 4);
+        }
+        if(charge > 30) {
+            canvas_draw_box(canvas, 6, 2, 3, 4);
+        }
+        if(charge > 50) {
+            canvas_draw_box(canvas, 10, 2, 3, 4);
+        }
+        if(charge > 70) {
+            canvas_draw_box(canvas, 14, 2, 3, 4);
+        }
+        if(charge > 90) {
+            canvas_draw_box(canvas, 18, 2, 3, 4);
+        }
+    } else { // BatteryViewBarPercent, or unknown
+        if(power->info.voltage_battery_charge_limit < 4.2f) {
+            power_draw_battery_bar(canvas, power);
+            return;
+        }
+
+        uint8_t bar_charge = charge;
+        if(bar_charge > 23 && bar_charge < 38) {
+            bar_charge = 23;
+        } else if(bar_charge >= 38 && bar_charge < 62) {
+            bar_charge = 50;
+        } else if(bar_charge >= 62 && bar_charge < 74) {
+            bar_charge = 74;
+        }
+
+        canvas_set_color(canvas, ColorBlack);
+        canvas_draw_box(canvas, 1, 1, (bar_charge * 22) / 100, 6);
+
+        char buf[4];
+        snprintf(buf, sizeof(buf), "%u", charge);
+        const uint8_t n = (uint8_t)strlen(buf);
+        const uint8_t width = (uint8_t)(n * 3 + (n - 1));
+        uint8_t x = (uint8_t)(11 - width / 2);
+        const uint8_t bar_right = (uint8_t)((bar_charge * 22) / 100);
+
+        for(uint8_t i = 0; i < n; i++) {
+            const uint8_t digit_mid = (uint8_t)(x + 1);
+            canvas_set_color(canvas, digit_mid < (1 + bar_right) ? ColorWhite : ColorBlack);
+            power_draw_battery_digit(canvas, x, 2, (uint8_t)(buf[i] - '0'));
+            x = (uint8_t)(x + 4);
+        }
+        canvas_set_color(canvas, ColorBlack);
     }
 }
 
@@ -241,6 +369,14 @@ static void power_message_callback(FuriEventLoopObject* object, void* context) {
             furi_hal_power_disable_otg();
         }
         break;
+    case PowerMessageTypeSetBatteryView:
+        power->battery_view = msg.battery_view;
+        if(power->battery_view >= BatteryViewCount) {
+            power->battery_view = BatteryViewBarPercent;
+        }
+        view_port_enabled_set(power->battery_view_port, power->battery_view != BatteryViewOff);
+        view_port_update(power->battery_view_port);
+        break;
     default:
         furi_crash();
     }
@@ -288,6 +424,7 @@ static Power* power_alloc(void) {
     // State initialization
     power->power_off_timeout = POWER_OFF_TIMEOUT_S;
     power->show_battery_low_warning = true;
+    power->battery_view = BatteryViewBarPercent;
     // Gui
     Gui* gui = furi_record_open(RECORD_GUI);
 
@@ -298,6 +435,14 @@ static Power* power_alloc(void) {
     view_holder_attach_to_gui(power->view_holder, gui);
     // Battery view port
     power->battery_view_port = power_battery_view_port_alloc(power);
+    {
+        DesktopSettings desktop_settings;
+        if(desktop_settings_try_load(&desktop_settings) &&
+           desktop_settings.battery_view < BatteryViewCount) {
+            power->battery_view = desktop_settings.battery_view;
+        }
+        view_port_enabled_set(power->battery_view_port, power->battery_view != BatteryViewOff);
+    }
     gui_add_view_port(gui, power->battery_view_port, GuiLayerStatusBarRight);
     // Event loop
     power->event_loop = furi_event_loop_alloc();
@@ -331,4 +476,16 @@ int32_t power_srv(void* p) {
     furi_event_loop_run(power->event_loop);
 
     return 0;
+}
+
+
+void power_apply_battery_view(uint8_t battery_view) {
+    Power* power = furi_record_open(RECORD_POWER);
+    PowerMessage msg = {
+        .type = PowerMessageTypeSetBatteryView,
+        .battery_view = battery_view,
+        .lock = NULL,
+    };
+    furi_check(furi_message_queue_put(power->message_queue, &msg, FuriWaitForever) == FuriStatusOk);
+    furi_record_close(RECORD_POWER);
 }

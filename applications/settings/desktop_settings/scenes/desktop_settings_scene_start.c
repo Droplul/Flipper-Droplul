@@ -7,6 +7,7 @@
 typedef enum {
     DesktopSettingsPinSetup = 0,
     DesktopSettingsAutoLockDelay,
+    DesktopSettingsBatteryView,
     DesktopSettingsClockDisplay,
     DesktopSettingsFavoriteApps,
     DesktopSettingsHappyMode,
@@ -32,9 +33,31 @@ const char* const clock_enable_text[CLOCK_ENABLE_COUNT] = {
 
 const uint32_t clock_enable_value[CLOCK_ENABLE_COUNT] = {0, 1};
 
+#define BATTERY_VIEW_COUNT BatteryViewCount
+static const char* const battery_view_text[BATTERY_VIEW_COUNT] = {
+    "OFF",
+    "Bar",
+    "%",
+    "Inv. %",
+    "Retro 3",
+    "Retro 5",
+    "Bar %",
+};
+
 static void desktop_settings_scene_start_var_list_enter_callback(void* context, uint32_t index) {
     DesktopSettingsApp* app = context;
     view_dispatcher_send_custom_event(app->view_dispatcher, index);
+}
+
+static void desktop_settings_scene_start_battery_view_changed(VariableItem* item) {
+    DesktopSettingsApp* app = variable_item_get_context(item);
+    uint8_t index = variable_item_get_current_value_index(item);
+
+    if(index >= BATTERY_VIEW_COUNT) {
+        index = BatteryViewBarPercent;
+    }
+    variable_item_set_current_value_text(item, battery_view_text[index]);
+    app->settings.battery_view = index;
 }
 
 static void desktop_settings_scene_start_clock_enable_changed(VariableItem* item) {
@@ -73,6 +96,20 @@ void desktop_settings_scene_start_on_enter(void* context) {
         app->settings.auto_lock_delay_ms, auto_lock_delay_value, AUTO_LOCK_DELAY_COUNT);
     variable_item_set_current_value_index(item, value_index);
     variable_item_set_current_value_text(item, auto_lock_delay_text[value_index]);
+
+    item = variable_item_list_add(
+        variable_item_list,
+        "Battery View",
+        BATTERY_VIEW_COUNT,
+        desktop_settings_scene_start_battery_view_changed,
+        app);
+    value_index = app->settings.battery_view;
+    if(value_index >= BATTERY_VIEW_COUNT) {
+        value_index = BatteryViewBarPercent;
+        app->settings.battery_view = value_index;
+    }
+    variable_item_set_current_value_index(item, value_index);
+    variable_item_set_current_value_text(item, battery_view_text[value_index]);
 
     item = variable_item_list_add(
         variable_item_list,

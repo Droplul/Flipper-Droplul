@@ -3,24 +3,35 @@
 
 #include <saved_struct.h>
 #include <storage/storage.h>
+#include <string.h>
 
 #define TAG "DesktopSettings"
 
 #define DESKTOP_SETTINGS_VER_10 (10)
-#define DESKTOP_SETTINGS_VER    (11)
+#define DESKTOP_SETTINGS_VER_11 (11)
+#define DESKTOP_SETTINGS_VER    (12)
 
 #define DESKTOP_SETTINGS_PATH  INT_PATH(DESKTOP_SETTINGS_FILE_NAME)
 #define DESKTOP_SETTINGS_MAGIC (0x17)
 
 typedef struct {
+    uint32_t auto_lock_delay_ms;
+    uint8_t dummy_mode;
+    uint8_t display_clock;
+    FavoriteApp favorite_apps[FavoriteAppNumber];
+    FavoriteApp dummy_apps[DummyAppNumber];
+} DesktopSettingsV11;
+
+typedef struct {
     uint8_t reserved[11];
-    DesktopSettings settings;
+    DesktopSettingsV11 settings;
 } DesktopSettingsV10;
 
-// Actual size of DesktopSettings v10
+// Actual size of DesktopSettings v10 (OFW 1.5.1 layout)
 static_assert(sizeof(DesktopSettingsV10) == 1044);
+static_assert(sizeof(DesktopSettingsV11) == 1032);
 
-void desktop_settings_load(DesktopSettings* settings) {
+bool desktop_settings_try_load(DesktopSettings* settings) {
     furi_assert(settings);
 
     bool success = false;
@@ -37,6 +48,27 @@ void desktop_settings_load(DesktopSettings* settings) {
                 DESKTOP_SETTINGS_MAGIC,
                 DESKTOP_SETTINGS_VER);
 
+        } else if(version == DESKTOP_SETTINGS_VER_11) {
+            DesktopSettingsV11* settings_v11 = malloc(sizeof(DesktopSettingsV11));
+
+            success = saved_struct_load(
+                DESKTOP_SETTINGS_PATH,
+                settings_v11,
+                sizeof(DesktopSettingsV11),
+                DESKTOP_SETTINGS_MAGIC,
+                DESKTOP_SETTINGS_VER_11);
+
+            if(success) {
+                memset(settings, 0, sizeof(DesktopSettings));
+                settings->auto_lock_delay_ms = settings_v11->auto_lock_delay_ms;
+                settings->dummy_mode = settings_v11->dummy_mode;
+                settings->display_clock = settings_v11->display_clock;
+                memcpy(settings->favorite_apps, settings_v11->favorite_apps, sizeof(settings->favorite_apps));
+                memcpy(settings->dummy_apps, settings_v11->dummy_apps, sizeof(settings->dummy_apps));
+                settings->battery_view = BatteryViewBarPercent;
+            }
+
+            free(settings_v11);
         } else if(version == DESKTOP_SETTINGS_VER_10) {
             DesktopSettingsV10* settings_v10 = malloc(sizeof(DesktopSettingsV10));
 
@@ -48,7 +80,13 @@ void desktop_settings_load(DesktopSettings* settings) {
                 DESKTOP_SETTINGS_VER_10);
 
             if(success) {
-                *settings = settings_v10->settings;
+                memset(settings, 0, sizeof(DesktopSettings));
+                settings->auto_lock_delay_ms = settings_v10->settings.auto_lock_delay_ms;
+                settings->dummy_mode = settings_v10->settings.dummy_mode;
+                settings->display_clock = settings_v10->settings.display_clock;
+                memcpy(settings->favorite_apps, settings_v10->settings.favorite_apps, sizeof(settings->favorite_apps));
+                memcpy(settings->dummy_apps, settings_v10->settings.dummy_apps, sizeof(settings->dummy_apps));
+                settings->battery_view = BatteryViewBarPercent;
             }
 
             free(settings_v10);
@@ -56,9 +94,16 @@ void desktop_settings_load(DesktopSettings* settings) {
 
     } while(false);
 
-    if(!success) {
+    return success;
+}
+
+void desktop_settings_load(DesktopSettings* settings) {
+    furi_assert(settings);
+
+    if(!desktop_settings_try_load(settings)) {
         FURI_LOG_W(TAG, "Failed to load file, using defaults");
         memset(settings, 0, sizeof(DesktopSettings));
+        settings->battery_view = BatteryViewBarPercent;
         desktop_settings_save(settings);
     }
 }

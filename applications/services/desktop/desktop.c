@@ -8,6 +8,7 @@
 #include <storage/storage.h>
 
 #include <assets_icons.h>
+#include <power/power_service/power_battery_view.h>
 
 #include "scenes/desktop_scene.h"
 #include "scenes/desktop_scene_locked.h"
@@ -498,6 +499,7 @@ void desktop_api_set_settings(Desktop* instance, const DesktopSettings* settings
 
     instance->settings = *settings;
     view_dispatcher_send_custom_event(instance->view_dispatcher, DesktopGlobalSaveSettings);
+    power_apply_battery_view(settings->battery_view);
 }
 
 /*

@@ -36,6 +36,7 @@ struct Power {
     bool is_otg_requested;
     uint8_t battery_level;
     uint8_t power_off_timeout;
+    uint8_t battery_view;
 };
 
 typedef enum {
@@ -50,6 +51,7 @@ typedef enum {
     PowerMessageTypeIsBatteryHealthy,
     PowerMessageTypeShowBatteryLowWarning,
     PowerMessageTypeSwitchOTG,
+    PowerMessageTypeSetBatteryView,
 } PowerMessageType;
 
 typedef struct {
@@ -58,6 +60,7 @@ typedef struct {
         PowerBootMode boot_mode;
         PowerInfo* power_info;
         bool* bool_param;
+        uint8_t battery_view;
     };
     FuriApiLock lock;
 } PowerMessage;
