@@ -1,4 +1,6 @@
 #include <furi.h>
+#include <namechanger/namechanger.h>
+#include <power/power_service/power.h>
 #include <gui/modules/popup.h>
 #include <gui/modules/dialog_ex.h>
 #include <gui/scene_manager.h>
@@ -67,13 +69,27 @@ DesktopSettingsApp* desktop_settings_app_alloc(void) {
         desktop_settings_view_pin_setup_howto2_get_view(app->pin_setup_howto2_view));
     view_dispatcher_add_view(
         app->view_dispatcher, DesktopSettingsAppViewDialogEx, dialog_ex_get_view(app->dialog_ex));
+
+    app->text_input = text_input_alloc();
+    app->save_name = false;
+    app->device_name[0] = '\0';
+    view_dispatcher_add_view(
+        app->view_dispatcher,
+        DesktopSettingsAppViewTextInput,
+        text_input_get_view(app->text_input));
     return app;
 }
 
 void desktop_settings_app_free(DesktopSettingsApp* app) {
     furi_assert(app);
+    const bool save_name = app->save_name;
+    if(save_name) {
+        namechanger_save(app->device_name);
+    }
     // Variable item list
     view_dispatcher_remove_view(app->view_dispatcher, DesktopSettingsAppViewMenu);
+    view_dispatcher_remove_view(app->view_dispatcher, DesktopSettingsAppViewTextInput);
+    text_input_free(app->text_input);
     view_dispatcher_remove_view(app->view_dispatcher, DesktopSettingsAppViewVarItemList);
     view_dispatcher_remove_view(app->view_dispatcher, DesktopSettingsAppViewIdPopup);
     view_dispatcher_remove_view(app->view_dispatcher, DesktopSettingsAppViewIdPinInput);
@@ -94,6 +110,11 @@ void desktop_settings_app_free(DesktopSettingsApp* app) {
     furi_record_close(RECORD_DIALOGS);
     furi_record_close(RECORD_GUI);
     free(app);
+
+    if(save_name) {
+        Power* power = furi_record_open(RECORD_POWER);
+        power_reboot(power, PowerBootModeNormal);
+    }
 }
 
 extern int32_t desktop_settings_app(void* p) {

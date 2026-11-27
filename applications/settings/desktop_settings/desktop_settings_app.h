@@ -7,6 +7,8 @@
 #include <gui/modules/submenu.h>
 #include <gui/modules/variable_item_list.h>
 #include <gui/modules/dialog_ex.h>
+#include <gui/modules/text_input.h>
+#include <furi_hal_version.h>
 #include <dialogs/dialogs.h>
 #include <assets_icons.h>
 
@@ -23,6 +25,7 @@ typedef enum {
     DesktopSettingsAppViewIdPinSetupHowto,
     DesktopSettingsAppViewIdPinSetupHowto2,
     DesktopSettingsAppViewDialogEx,
+    DesktopSettingsAppViewTextInput,
 } DesktopSettingsAppView;
 
 typedef struct {
@@ -46,4 +49,8 @@ typedef struct {
     uint32_t pin_menu_idx;
     uint32_t quick_apps_menu_idx;
     uint32_t quick_apps_direction_menu_idx;
+
+    TextInput* text_input;
+    bool save_name;
+    char device_name[FURI_HAL_VERSION_ARRAY_NAME_LENGTH];
 } DesktopSettingsApp;

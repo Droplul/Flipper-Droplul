@@ -9,6 +9,7 @@ typedef enum {
     DesktopSettingsAutoLockDelay,
     DesktopSettingsBatteryView,
     DesktopSettingsClockDisplay,
+    DesktopSettingsChangeName,
     DesktopSettingsFavoriteApps,
     DesktopSettingsHappyMode,
 } DesktopSettingsEntry;
@@ -123,6 +124,8 @@ void desktop_settings_scene_start_on_enter(void* context) {
     variable_item_set_current_value_index(item, value_index);
     variable_item_set_current_value_text(item, clock_enable_text[value_index]);
 
+    variable_item_list_add(variable_item_list, "Change Flipper Name", 1, NULL, NULL);
+
     variable_item_list_add(variable_item_list, "Set Quick Access Apps", 1, NULL, NULL);
 
     variable_item_list_add(variable_item_list, "Happy Mode", 1, NULL, NULL);
@@ -141,6 +144,10 @@ bool desktop_settings_scene_start_on_event(void* context, SceneManagerEvent even
         switch(event.event) {
         case DesktopSettingsPinSetup:
             scene_manager_next_scene(app->scene_manager, DesktopSettingsAppScenePinMenu);
+            break;
+
+        case DesktopSettingsChangeName:
+            scene_manager_next_scene(app->scene_manager, DesktopSettingsAppSceneChangeName);
             break;
 
         case DesktopSettingsFavoriteApps:

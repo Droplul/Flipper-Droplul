@@ -89,9 +89,11 @@ typedef struct {
 } FuriHalVersion;
 
 static FuriHalVersion furi_hal_version = {0};
+static char furi_hal_version_factory_name[FURI_HAL_VERSION_ARRAY_NAME_LENGTH];
+static bool furi_hal_version_factory_name_captured = false;
 
-static void furi_hal_version_set_name(const char* name) {
-    if(name != NULL) {
+static void furi_hal_version_write_display_name(const char* name) {
+    if(name != NULL && name[0] != '\0') {
         strlcpy(furi_hal_version.name, name, FURI_HAL_VERSION_ARRAY_NAME_LENGTH);
         snprintf(
             furi_hal_version.device_name,
@@ -99,10 +101,34 @@ static void furi_hal_version_set_name(const char* name) {
             "xFlipper %s",
             furi_hal_version.name);
     } else {
+        furi_hal_version.name[0] = '\0';
         strlcpy(furi_hal_version.device_name, "xFlipper", FURI_HAL_VERSION_DEVICE_NAME_LENGTH);
     }
 
     furi_hal_version.device_name[0] = AD_TYPE_COMPLETE_LOCAL_NAME;
+}
+
+bool furi_hal_version_apply_display_name(const char* name) {
+    if(name != NULL && name[0] != '\0') {
+        furi_hal_version_write_display_name(name);
+    } else if(furi_hal_version_factory_name[0] != '\0') {
+        furi_hal_version_write_display_name(furi_hal_version_factory_name);
+    } else {
+        furi_hal_version_write_display_name(NULL);
+    }
+    return true;
+}
+
+static void furi_hal_version_set_name(const char* name) {
+    furi_hal_version_write_display_name(name);
+    if(!furi_hal_version_factory_name_captured) {
+        strlcpy(
+            furi_hal_version_factory_name,
+            furi_hal_version.name,
+            FURI_HAL_VERSION_ARRAY_NAME_LENGTH);
+        furi_hal_version_factory_name_captured = true;
+    }
+
 
     // BLE Mac address
     uint32_t udn = LL_FLASH_GetUDN();
