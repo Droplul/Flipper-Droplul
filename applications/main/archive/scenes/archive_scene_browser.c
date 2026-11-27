@@ -5,6 +5,8 @@
 #include "../views/archive_browser_view.h"
 #include "archive/scenes/archive_scene.h"
 #include <applications.h>
+#include "toolbox/path.h"
+#include <dialogs/dialogs.h>
 
 #define TAG "ArchiveSceneBrowser"
 
@@ -169,6 +171,64 @@ bool archive_scene_browser_on_event(void* context, SceneManagerEvent event) {
             }
             consumed = true;
             break;
+        case ArchiveBrowserEventFileMenuSearch:
+            archive_show_file_menu(browser, false);
+            if(archive->search_thread) {
+                scene_manager_set_scene_state(archive->scene_manager, ArchiveAppSceneSearch, false);
+                furi_thread_join(archive->search_thread);
+                furi_thread_free(archive->search_thread);
+                archive->search_thread = NULL;
+            }
+            browser->search_active = false;
+            scene_manager_next_scene(archive->scene_manager, ArchiveAppSceneSearch);
+            consumed = true;
+            break;
+        case ArchiveBrowserEventFileMenuCut:
+        case ArchiveBrowserEventFileMenuCopy:
+            archive_show_file_menu(browser, false);
+            if(selected) {
+                furi_string_set(archive->fav_move_str, selected->path);
+                archive_browser_clipboard_set_mode(
+                    browser,
+                    (event.event == ArchiveBrowserEventFileMenuCut) ? CLIPBOARD_MODE_CUT :
+                                                                      CLIPBOARD_MODE_COPY);
+            }
+            consumed = true;
+            break;
+        case ArchiveBrowserEventFileMenuPaste_Cut:
+        case ArchiveBrowserEventFileMenuPaste_Copy: {
+            archive_show_file_menu(browser, false);
+            FuriString* path_src = archive->fav_move_str;
+            FuriString* path_dst = furi_string_alloc();
+            FuriString* base = furi_string_alloc();
+            const bool copy = (event.event == ArchiveBrowserEventFileMenuPaste_Copy);
+
+            path_extract_basename(furi_string_get_cstr(path_src), base);
+            path_concat(furi_string_get_cstr(browser->path), furi_string_get_cstr(base), path_dst);
+
+            FS_Error error = archive_rename_copy_file_or_dir(
+                archive->browser,
+                furi_string_get_cstr(path_src),
+                furi_string_get_cstr(path_dst),
+                copy);
+
+            if(error != FSE_OK) {
+                FuriString* dialog_msg = furi_string_alloc_printf(
+                    "Cannot %s:\n%s", copy ? "copy" : "move", storage_error_get_desc(error));
+                dialog_message_show_storage_error(
+                    archive->dialogs, furi_string_get_cstr(dialog_msg));
+                furi_string_free(dialog_msg);
+            } else {
+                view_dispatcher_send_custom_event(
+                    archive->view_dispatcher, ArchiveBrowserEventListRefresh);
+            }
+
+            furi_string_free(base);
+            furi_string_free(path_dst);
+            archive_browser_clipboard_reset(browser);
+            furi_string_reset(path_src);
+            consumed = true;
+        } break;
         case ArchiveBrowserEventFileMenuDelete:
             if(archive_get_tab(browser) != ArchiveTabFavorites) {
                 archive_show_file_menu(browser, false);
@@ -224,7 +284,17 @@ bool archive_scene_browser_on_event(void* context, SceneManagerEvent event) {
             break;
 
         case ArchiveBrowserEventExit:
-            if(!archive_is_home(browser)) {
+            if(browser->search_active) {
+                if(archive->search_thread) {
+                    scene_manager_set_scene_state(
+                        archive->scene_manager, ArchiveAppSceneSearch, false);
+                    furi_thread_join(archive->search_thread);
+                    furi_thread_free(archive->search_thread);
+                    archive->search_thread = NULL;
+                }
+                browser->search_active = false;
+                archive_refresh_dir(browser);
+            } else if(!archive_is_home(browser)) {
                 archive_leave_dir(browser);
             } else {
                 if(archive->loader_stop_subscription) {

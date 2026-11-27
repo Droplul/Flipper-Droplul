@@ -435,10 +435,12 @@ void archive_show_file_menu(ArchiveBrowserView* browser, bool show) {
         browser->view,
         ArchiveBrowserViewModel * model,
         {
+            menu_array_reset(model->context_menu);
+            model->menu_idx = 0;
             if(show) {
+                model->menu = true;
+                model->menu_file_manage = false;
                 if(archive_is_item_in_array(model, model->item_idx)) {
-                    model->menu = true;
-                    model->menu_idx = 0;
                     ArchiveFile_t* selected =
                         files_array_get(model->files, model->item_idx - model->array_offset);
                     selected->fav =
@@ -446,7 +448,6 @@ void archive_show_file_menu(ArchiveBrowserView* browser, bool show) {
                 }
             } else {
                 model->menu = false;
-                model->menu_idx = 0;
             }
         },
         true);

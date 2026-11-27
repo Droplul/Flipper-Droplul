@@ -4,6 +4,7 @@
 #include <gui/elements.h>
 #include <assets_icons.h>
 #include <toolbox/path.h>
+#include <storage/storage.h>
 
 #include <furi.h>
 #include <furi_hal_resources.h>
@@ -13,10 +14,10 @@
 #include <core/log.h>
 #include <m-array.h>
 
-#define LIST_ITEMS   5u
+#define LIST_ITEMS   4u
 #define MAX_LEN_PX   110
 #define FRAME_HEIGHT 12
-#define Y_OFFSET     3
+#define Y_OFFSET     14
 
 #define ITEM_LIST_LEN_MAX 50
 
@@ -118,6 +119,7 @@ typedef struct {
     const Icon* file_icon;
     bool hide_ext;
     size_t scroll_counter;
+    FuriString* current_path;
 
     uint32_t button_held_for_ticks;
 } FileBrowserModel;
@@ -176,7 +178,13 @@ FileBrowser* file_browser_alloc(FuriString* result_path) {
     browser->result_path = result_path;
 
     with_view_model(
-        browser->view, FileBrowserModel * model, { items_array_init(model->items); }, false);
+        browser->view,
+        FileBrowserModel * model,
+        {
+            items_array_init(model->items);
+            model->current_path = furi_string_alloc();
+        },
+        false);
 
     return browser;
 }
@@ -187,7 +195,13 @@ void file_browser_free(FileBrowser* browser) {
     furi_timer_free(browser->scroll_timer);
 
     with_view_model(
-        browser->view, FileBrowserModel * model, { items_array_clear(model->items); }, false);
+        browser->view,
+        FileBrowserModel * model,
+        {
+            items_array_clear(model->items);
+            furi_string_free(model->current_path);
+        },
+        false);
 
     view_free(browser->view);
     free(browser);
@@ -226,6 +240,27 @@ void file_browser_configure(
 
 void file_browser_start(FileBrowser* browser, FuriString* path) {
     furi_check(browser);
+    with_view_model(
+        browser->view,
+        FileBrowserModel * model,
+        {
+            furi_string_set(model->current_path, path);
+            // Show the folder, not a file that was passed as the start path
+            if(!furi_string_end_with(model->current_path, "/")) {
+                FileInfo info;
+                Storage* storage = furi_record_open(RECORD_STORAGE);
+                if(storage_common_stat(storage, furi_string_get_cstr(model->current_path), &info) ==
+                       FSE_OK &&
+                   !file_info_is_dir(&info)) {
+                    size_t slash = furi_string_search_rchar(model->current_path, '/');
+                    if(slash != FURI_STRING_FAILURE) {
+                        furi_string_left(model->current_path, slash);
+                    }
+                }
+                furi_record_close(RECORD_STORAGE);
+            }
+        },
+        true);
     browser->worker = file_browser_worker_alloc(
         path,
         browser->base_path,
@@ -587,6 +622,14 @@ static void browser_draw_list(Canvas* canvas, FileBrowserModel* model) {
 static void file_browser_view_draw_callback(Canvas* canvas, void* _model) {
     FileBrowserModel* model = _model;
 
+    if(model->current_path && !furi_string_empty(model->current_path)) {
+        canvas_set_color(canvas, ColorBlack);
+        canvas_set_font(canvas, FontSecondary);
+        elements_scrollable_text_line(
+            canvas, 2, 10, 124, model->current_path, model->scroll_counter, false);
+        canvas_draw_line(canvas, 0, 12, 127, 12);
+    }
+
     if(model->folder_loading) {
         browser_draw_loading(canvas, model);
     } else {
@@ -698,7 +741,22 @@ static bool file_browser_view_input_callback(InputEvent* event, void* context) {
             if(selected_item) {
                 if(selected_item->type == BrowserItemTypeBack) {
                     file_browser_worker_folder_exit(browser->worker);
+                    with_view_model(
+                        browser->view,
+                        FileBrowserModel * model,
+                        {
+                            size_t slash = furi_string_search_rchar(model->current_path, '/');
+                            if(slash != FURI_STRING_FAILURE && slash > 0) {
+                                furi_string_left(model->current_path, slash);
+                            }
+                        },
+                        true);
                 } else if(selected_item->type == BrowserItemTypeFolder) {
+                    with_view_model(
+                        browser->view,
+                        FileBrowserModel * model,
+                        { furi_string_set(model->current_path, selected_item->path); },
+                        true);
                     file_browser_worker_folder_enter(
                         browser->worker, selected_item->path, select_index);
                 } else if(selected_item->type == BrowserItemTypeFile) {
@@ -717,6 +775,16 @@ static bool file_browser_view_input_callback(InputEvent* event, void* context) {
                 browser->view, FileBrowserModel * model, { is_root = model->is_root; }, false);
             if(!is_root) {
                 file_browser_worker_folder_exit(browser->worker);
+                with_view_model(
+                    browser->view,
+                    FileBrowserModel * model,
+                    {
+                        size_t slash = furi_string_search_rchar(model->current_path, '/');
+                        if(slash != FURI_STRING_FAILURE && slash > 0) {
+                            furi_string_left(model->current_path, slash);
+                        }
+                    },
+                    true);
             }
             consumed = true;
         }
@@ -729,6 +797,16 @@ static bool file_browser_view_input_callback(InputEvent* event, void* context) {
             if(!is_root && !file_browser_worker_is_in_start_folder(browser->worker)) {
                 consumed = true;
                 file_browser_worker_folder_exit(browser->worker);
+                with_view_model(
+                    browser->view,
+                    FileBrowserModel * model,
+                    {
+                        size_t slash = furi_string_search_rchar(model->current_path, '/');
+                        if(slash != FURI_STRING_FAILURE && slash > 0) {
+                            furi_string_left(model->current_path, slash);
+                        }
+                    },
+                    true);
             }
         }
     }

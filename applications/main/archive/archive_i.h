@@ -9,6 +9,7 @@
 #include <gui/modules/text_input.h>
 #include <gui/modules/widget.h>
 #include <loader/loader.h>
+#include <dialogs/dialogs.h>
 
 #include "views/archive_browser_view.h"
 #include "scenes/archive_scene.h"
@@ -30,6 +31,8 @@ struct ArchiveApp {
     Widget* widget;
     FuriPubSubSubscription* loader_stop_subscription;
     FuriString* fav_move_str;
+    DialogsApp* dialogs;
+    FuriThread* search_thread;
     char text_store[MAX_NAME_LEN];
     char file_extension[MAX_EXT_LEN + 1];
 };

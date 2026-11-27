@@ -44,6 +44,7 @@ struct BrowserWorker {
     int32_t item_sel_idx;
     uint32_t load_offset;
     uint32_t load_count;
+    uint32_t folder_cnt;
     bool skip_assets;
     bool hide_dot_files;
     IdxLastArray_t idx_last;
@@ -176,6 +177,10 @@ static bool browser_folder_init(
     bool state = false;
     FileInfo file_info;
     uint32_t total_files_cnt = 0;
+    uint32_t folder_cnt = 0;
+    uint32_t file_cnt = 0;
+    int32_t found_folder_idx = -1;
+    int32_t found_file_idx = -1;
 
     Storage* storage = furi_record_open(RECORD_STORAGE);
     File* directory = storage_file_alloc(storage);
@@ -186,6 +191,7 @@ static bool browser_folder_init(
 
     *item_cnt = 0;
     *file_idx = -1;
+    browser->folder_cnt = 0;
 
     if(storage_dir_open(directory, furi_string_get_cstr(path))) {
         state = true;
@@ -197,12 +203,19 @@ static bool browser_folder_init(
                 total_files_cnt++;
                 furi_string_set(name_str, name_temp);
                 if(browser_filter_by_name(browser, name_str, file_info_is_dir(&file_info))) {
-                    if(!furi_string_empty(filename)) {
-                        if(furi_string_cmp(name_str, filename) == 0) {
-                            *file_idx = *item_cnt;
+                    if(file_info_is_dir(&file_info)) {
+                        if(!furi_string_empty(filename) &&
+                           (furi_string_cmp(name_str, filename) == 0)) {
+                            found_folder_idx = (int32_t)folder_cnt;
                         }
+                        folder_cnt++;
+                    } else {
+                        if(!furi_string_empty(filename) &&
+                           (furi_string_cmp(name_str, filename) == 0)) {
+                            found_file_idx = (int32_t)file_cnt;
+                        }
+                        file_cnt++;
                     }
-                    (*item_cnt)++;
                 }
                 if(total_files_cnt == LONG_LOAD_THRESHOLD) {
                     // There are too many files in folder and counting them will take some time - send callback to app
@@ -212,6 +225,14 @@ static bool browser_folder_init(
                 }
             }
         }
+    }
+
+    browser->folder_cnt = folder_cnt;
+    *item_cnt = folder_cnt + file_cnt;
+    if(found_folder_idx >= 0) {
+        *file_idx = found_folder_idx;
+    } else if(found_file_idx >= 0) {
+        *file_idx = (int32_t)folder_cnt + found_file_idx;
     }
 
     furi_string_free(name_str);
@@ -224,10 +245,51 @@ static bool browser_folder_init(
     return state;
 }
 
-static bool
-    browser_folder_load(BrowserWorker* browser, FuriString* path, uint32_t offset, uint32_t count) {
+static bool browser_folder_load_emit_range(
+    BrowserWorker* browser,
+    File* directory,
+    FuriString* path,
+    FuriString* name_str,
+    char* name_temp,
+    bool want_folders,
+    uint32_t index_base,
+    uint32_t offset,
+    uint32_t count,
+    uint32_t* emitted) {
     FileInfo file_info;
 
+    while(*emitted < count) {
+        if(!storage_dir_read(directory, &file_info, name_temp, FILE_NAME_LEN_MAX)) {
+            break;
+        }
+        if(storage_file_get_error(directory) != FSE_OK) {
+            break;
+        }
+        furi_string_set(name_str, name_temp);
+        const bool is_dir = file_info_is_dir(&file_info);
+        if(is_dir != want_folders) {
+            continue;
+        }
+        if(!browser_filter_by_name(browser, name_str, is_dir)) {
+            continue;
+        }
+        if(index_base >= offset && index_base < (offset + count)) {
+            furi_string_printf(name_str, "%s/%s", furi_string_get_cstr(path), name_temp);
+            if(browser->list_item_cb) {
+                browser->list_item_cb(browser->cb_ctx, name_str, is_dir, false);
+            }
+            (*emitted)++;
+        }
+        index_base++;
+        if(index_base >= (offset + count)) {
+            break;
+        }
+    }
+    return true;
+}
+
+static bool
+    browser_folder_load(BrowserWorker* browser, FuriString* path, uint32_t offset, uint32_t count) {
     Storage* storage = furi_record_open(RECORD_STORAGE);
     File* directory = storage_file_alloc(storage);
 
@@ -238,51 +300,48 @@ static bool
     uint32_t items_cnt = 0;
 
     do {
-        if(!storage_dir_open(directory, furi_string_get_cstr(path))) {
-            break;
-        }
-
-        items_cnt = 0;
-        while(items_cnt < offset) {
-            if(!storage_dir_read(directory, &file_info, name_temp, FILE_NAME_LEN_MAX)) {
-                break;
-            }
-            if(storage_file_get_error(directory) == FSE_OK) {
-                furi_string_set(name_str, name_temp);
-                if(browser_filter_by_name(browser, name_str, file_info_is_dir(&file_info))) {
-                    items_cnt++;
-                }
-            } else {
-                break;
-            }
-        }
-        if(items_cnt != offset) {
-            break;
-        }
-
         if(browser->list_load_cb) {
             browser->list_load_cb(browser->cb_ctx, offset);
         }
 
-        items_cnt = 0;
-        while(items_cnt < count) {
-            if(!storage_dir_read(directory, &file_info, name_temp, FILE_NAME_LEN_MAX)) {
+        /* First emit folders, then files, so both the widget and Archive list
+         * directories at the top without changing the public worker API. */
+        if(offset < browser->folder_cnt) {
+            if(!storage_dir_open(directory, furi_string_get_cstr(path))) {
                 break;
             }
-            if(storage_file_get_error(directory) == FSE_OK) {
-                furi_string_set(name_str, name_temp);
-                if(browser_filter_by_name(browser, name_str, file_info_is_dir(&file_info))) {
-                    furi_string_printf(name_str, "%s/%s", furi_string_get_cstr(path), name_temp);
-                    if(browser->list_item_cb) {
-                        browser->list_item_cb(
-                            browser->cb_ctx, name_str, file_info_is_dir(&file_info), false);
-                    }
-                    items_cnt++;
-                }
-            } else {
-                break;
-            }
+            browser_folder_load_emit_range(
+                browser,
+                directory,
+                path,
+                name_str,
+                name_temp,
+                true,
+                0,
+                offset,
+                count,
+                &items_cnt);
+            storage_dir_close(directory);
         }
+
+        if(items_cnt < count) {
+            if(!storage_dir_open(directory, furi_string_get_cstr(path))) {
+                break;
+            }
+            browser_folder_load_emit_range(
+                browser,
+                directory,
+                path,
+                name_str,
+                name_temp,
+                false,
+                browser->folder_cnt,
+                offset,
+                count,
+                &items_cnt);
+            storage_dir_close(directory);
+        }
+
         if(browser->list_item_cb) {
             browser->list_item_cb(browser->cb_ctx, NULL, false, true);
         }
@@ -290,7 +349,6 @@ static bool
 
     furi_string_free(name_str);
 
-    storage_dir_close(directory);
     storage_file_free(directory);
 
     furi_record_close(RECORD_STORAGE);

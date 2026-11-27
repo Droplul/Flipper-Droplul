@@ -2,6 +2,7 @@
 
 #include "../helpers/archive_files.h"
 #include "../helpers/archive_favorites.h"
+#include "../helpers/archive_menu.h"
 
 #include <gui/gui_i.h>
 #include <gui/view.h>
@@ -16,6 +17,10 @@
 #define MAX_EXT_LEN  6
 #define FRAME_HEIGHT 12
 #define MENU_ITEMS   4u
+
+#define CLIPBOARD_MODE_OFF  (0U)
+#define CLIPBOARD_MODE_CUT  (1U)
+#define CLIPBOARD_MODE_COPY (2U)
 #define MOVE_OFFSET  5u
 
 typedef enum {
@@ -38,6 +43,11 @@ typedef enum {
     ArchiveBrowserEventFileMenuRun,
     ArchiveBrowserEventFileMenuPin,
     ArchiveBrowserEventFileMenuRename,
+    ArchiveBrowserEventFileMenuCut,
+    ArchiveBrowserEventFileMenuCopy,
+    ArchiveBrowserEventFileMenuPaste_Cut,
+    ArchiveBrowserEventFileMenuPaste_Copy,
+    ArchiveBrowserEventFileMenuSearch,
     ArchiveBrowserEventFileMenuDelete,
 
     ArchiveBrowserEventEnterDir,
@@ -55,13 +65,6 @@ typedef enum {
 
     ArchiveBrowserEventExit,
 } ArchiveBrowserEvent;
-
-static const uint8_t file_menu_actions[MENU_ITEMS] = {
-    [0] = ArchiveBrowserEventFileMenuRun,
-    [1] = ArchiveBrowserEventFileMenuPin,
-    [2] = ArchiveBrowserEventFileMenuRename,
-    [3] = ArchiveBrowserEventFileMenuDelete,
-};
 
 typedef struct ArchiveBrowserView ArchiveBrowserView;
 
@@ -82,6 +85,7 @@ struct ArchiveBrowserView {
     FuriString* path;
     InputKey last_tab_switch_dir;
     bool is_root;
+    bool search_active;
     FuriTimer* scroll_timer;
 };
 
@@ -91,6 +95,12 @@ typedef struct {
 
     uint8_t menu_idx;
     bool menu;
+    menu_array_t context_menu;
+    bool menu_file_manage;
+    bool menu_can_switch;
+    uint8_t clipboard_mode;
+    ArchiveBrowserView* browser;
+
     bool move_fav;
     bool list_loading;
     bool folder_loading;
@@ -113,3 +123,6 @@ View* archive_browser_get_view(ArchiveBrowserView* browser);
 
 ArchiveBrowserView* browser_alloc(void);
 void browser_free(ArchiveBrowserView* browser);
+
+void archive_browser_clipboard_set_mode(ArchiveBrowserView* browser, uint8_t mode);
+void archive_browser_clipboard_reset(ArchiveBrowserView* browser);

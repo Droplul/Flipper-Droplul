@@ -1,6 +1,8 @@
 #include "archive_files.h"
 #include "archive_apps.h"
 #include "archive_browser.h"
+#include "archive_favorites.h"
+#include <toolbox/path.h>
 
 #define TAG "Archive"
 
@@ -109,4 +111,74 @@ void archive_delete_file(void* context, const char* format, ...) {
     }
 
     furi_string_free(filename);
+}
+
+FS_Error archive_rename_copy_file_or_dir(
+    void* context,
+    const char* src_path,
+    const char* dst_path,
+    bool copy) {
+    furi_assert(context);
+    UNUSED(context);
+
+    FURI_LOG_I(TAG, "%s from %s to %s", copy ? "Copy" : "Move", src_path, dst_path);
+
+    Storage* fs_api = furi_record_open(RECORD_STORAGE);
+    FuriString* temp_str = furi_string_alloc_set(dst_path);
+    FS_Error error = FSE_OK;
+
+    if(!path_contains_only_ascii(dst_path)) {
+        error = FSE_INVALID_NAME;
+    } else if(!copy && !strcmp(src_path, dst_path)) {
+        error = FSE_EXIST;
+    } else if(!copy && storage_common_equivalent_path(fs_api, src_path, dst_path)) {
+        error = storage_common_rename(fs_api, src_path, dst_path);
+    } else {
+        if(storage_common_exists(fs_api, dst_path)) {
+            FuriString* filename = furi_string_alloc();
+            char file_ext[MAX_EXT_LEN + 1] = {0};
+
+            path_extract_filename(temp_str, filename, true);
+            path_extract_extension(temp_str, file_ext, MAX_EXT_LEN);
+            path_extract_dirname(dst_path, temp_str);
+
+            storage_get_next_filename(
+                fs_api,
+                furi_string_get_cstr(temp_str),
+                furi_string_get_cstr(filename),
+                file_ext,
+                filename,
+                255);
+
+            furi_string_cat_printf(temp_str, "/%s%s", furi_string_get_cstr(filename), file_ext);
+            dst_path = furi_string_get_cstr(temp_str);
+
+            furi_string_free(filename);
+        }
+
+        if(copy) {
+            error = storage_common_copy(fs_api, src_path, dst_path);
+        } else {
+            error = storage_common_rename(fs_api, src_path, dst_path);
+        }
+    }
+    furi_record_close(RECORD_STORAGE);
+
+    if(!copy && archive_is_favorite("%s", src_path)) {
+        archive_favorites_rename(src_path, dst_path);
+    }
+
+    if(error == FSE_OK) {
+        FURI_LOG_I(TAG, "%s done: %s", copy ? "Copy" : "Move", dst_path);
+    } else {
+        FURI_LOG_E(
+            TAG,
+            "%s failed: %s (%d)",
+            copy ? "Copy" : "Move",
+            storage_error_get_desc(error),
+            error);
+    }
+
+    furi_string_free(temp_str);
+    return error;
 }

@@ -19,6 +19,8 @@ ArchiveApp* archive_alloc(void) {
     archive->loader = furi_record_open(RECORD_LOADER);
     archive->text_input = text_input_alloc();
     archive->fav_move_str = furi_string_alloc();
+    archive->dialogs = furi_record_open(RECORD_DIALOGS);
+    archive->search_thread = NULL;
 
     archive->view_dispatcher = view_dispatcher_alloc();
     archive->scene_manager = scene_manager_alloc(&archive_scene_handlers, archive);
@@ -58,6 +60,13 @@ void archive_free(ArchiveApp* archive) {
     scene_manager_free(archive->scene_manager);
     browser_free(archive->browser);
     furi_string_free(archive->fav_move_str);
+    if(archive->search_thread) {
+        furi_thread_join(archive->search_thread);
+        furi_thread_free(archive->search_thread);
+        archive->search_thread = NULL;
+    }
+    furi_record_close(RECORD_DIALOGS);
+    archive->dialogs = NULL;
 
     text_input_free(archive->text_input);
 
