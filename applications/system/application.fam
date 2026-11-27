@@ -6,5 +6,6 @@ App(
         "updater_app",
         "js_app",
         # "archive",
+        "droplul_pack_assets",
     ],
 )

@@ -1,0 +1,5447 @@
+{
+  "api": "88.2",
+  "target": "f7",
+  "source": "https://catalog.flipperzero.one/api",
+  "official_good_faps": "https://github.com/flipperdevices/flipperzero-good-faps",
+  "official_catalog": "https://github.com/flipperdevices/flipper-application-catalog",
+  "counts": {
+    "ready_in_catalog": 543,
+    "included": 543,
+    "excluded": 0,
+    "failed": 0
+  },
+  "excluded": [],
+  "failed": [],
+  "included": [
+    {
+      "alias": "android_keyboard_bridge",
+      "name": "Android KB Bridge",
+      "category": "Bluetooth",
+      "version": "0.5.8",
+      "author": "andybeg",
+      "description": "BLE Serial bridge: Android phone keyboard/touchpad → USB HID on PC",
+      "path": "resources/apps/Bluetooth/android_keyboard_bridge.fap",
+      "size": 9344
+    },
+    {
+      "alias": "anki_remote",
+      "name": "Anki Remote",
+      "category": "Bluetooth",
+      "version": "1.3",
+      "author": "Blue5GD",
+      "description": "A customizable BLE keyboard remote",
+      "path": "resources/apps/Bluetooth/anki_remote.fap",
+      "size": 37364
+    },
+    {
+      "alias": "ble_beacon",
+      "name": "BLE Beacon",
+      "category": "Bluetooth",
+      "version": "1.0.0",
+      "author": "",
+      "description": "Simulates unencrypted BLE beacons for testing scanners and smart-home apps",
+      "path": "resources/apps/Bluetooth/ble_beacon.fap",
+      "size": 12004
+    },
+    {
+      "alias": "ble_clipboard",
+      "name": "BLE Clipboard",
+      "category": "Bluetooth",
+      "version": "0.5.4",
+      "author": "otcan",
+      "description": "Clipboard and macros from Mac or Windows to USB over Bluetooth",
+      "path": "resources/apps/Bluetooth/ble_clipboard.fap",
+      "size": 44104
+    },
+    {
+      "alias": "bt_trigger",
+      "name": "BT Trigger",
+      "category": "Bluetooth",
+      "version": "1.5",
+      "author": "@Nem0oo",
+      "description": "Control your smartphone camera via your Flipper Zero",
+      "path": "resources/apps/Bluetooth/bt_trigger.fap",
+      "size": 12568
+    },
+    {
+      "alias": "bthome",
+      "name": "BTHome",
+      "category": "Bluetooth",
+      "version": "0.1",
+      "author": "Alessandro Ghedini",
+      "description": "BTHome implementation for the Flipper Zero",
+      "path": "resources/apps/Bluetooth/bthome.fap",
+      "size": 5900
+    },
+    {
+      "alias": "claude_buddy",
+      "name": "Claude Buddy",
+      "category": "Bluetooth",
+      "version": "0.6",
+      "author": "jxw1102",
+      "description": "Claude Code companion - physical remote control with audio feedback",
+      "path": "resources/apps/Bluetooth/claude_buddy.fap",
+      "size": 65804
+    },
+    {
+      "alias": "f0_claude_remote",
+      "name": "Claude Remote",
+      "category": "Bluetooth",
+      "version": "0.4",
+      "author": "Petr Korobeinikov",
+      "description": "Drives Claude Code from the device's buttons over Bluetooth or USB",
+      "path": "resources/apps/Bluetooth/f0_claude_remote.fap",
+      "size": 33300
+    },
+    {
+      "alias": "findmy",
+      "name": "FindMy Flipper",
+      "category": "Bluetooth",
+      "version": "3.0",
+      "author": "@MatthewKuKanich",
+      "description": "BLE FindMy Location Beacon",
+      "path": "resources/apps/Bluetooth/findmy.fap",
+      "size": 25572
+    },
+    {
+      "alias": "flight_monitor",
+      "name": "Flight Monitor",
+      "category": "Bluetooth",
+      "version": "1.0.0",
+      "author": "Dr.Mosfet",
+      "description": "War Thunder flight parameters monitor with BLE connectivity",
+      "path": "resources/apps/Bluetooth/flight_monitor.fap",
+      "size": 15624
+    },
+    {
+      "alias": "fliptok_live_chat",
+      "name": "FlipTok Live",
+      "category": "Bluetooth",
+      "version": "1.0.0",
+      "author": "Dr.Mosfet",
+      "description": "FlipTok Live chat display on Flipper Zero via Bluetooth",
+      "path": "resources/apps/Bluetooth/fliptok_live_chat.fap",
+      "size": 9016
+    },
+    {
+      "alias": "hid_ble",
+      "name": "Bluetooth Remote",
+      "category": "Bluetooth",
+      "version": "1.1",
+      "author": "Momentum Team",
+      "description": "Use Flipper as a HID remote control over Bluetooth",
+      "path": "resources/apps/Bluetooth/hid_ble.fap",
+      "size": 89468
+    },
+    {
+      "alias": "kindle_click",
+      "name": "Kindle Click",
+      "category": "Bluetooth",
+      "version": "0.4",
+      "author": "zuyan9",
+      "description": "Turn Kindle pages: the Flipper acts as a Kindle Click remote",
+      "path": "resources/apps/Bluetooth/kindle_click.fap",
+      "size": 18360
+    },
+    {
+      "alias": "kota",
+      "name": "Kota",
+      "category": "Bluetooth",
+      "version": "0.2",
+      "author": "@cobanov",
+      "description": "Claude plan usage (session and weekly limits) over Bluetooth",
+      "path": "resources/apps/Bluetooth/kota.fap",
+      "size": 6600
+    },
+    {
+      "alias": "magicband_plus_lights",
+      "name": "MagicBand Plus Lights (Unofficial)",
+      "category": "Bluetooth",
+      "version": "1.0.0",
+      "author": "Henry Willis (Haw8411)",
+      "description": "Trigger light effects on compatible bands. Not affiliated with Disney.",
+      "path": "resources/apps/Bluetooth/magicband_plus_lights.fap",
+      "size": 83872
+    },
+    {
+      "alias": "now_playing",
+      "name": "Now Playing",
+      "category": "Bluetooth",
+      "version": "1.2",
+      "author": "Now Playing contributors",
+      "description": "Mac Now Playing display and BLE remote",
+      "path": "resources/apps/Bluetooth/now_playing.fap",
+      "size": 26368
+    },
+    {
+      "alias": "pc_health_remote",
+      "name": "PC Health Remote",
+      "category": "Bluetooth",
+      "version": "1.0",
+      "author": "vladatman",
+      "description": "PC temperatures & load on your Flipper, with vibro/sound alerts and tips",
+      "path": "resources/apps/Bluetooth/pc_health_remote.fap",
+      "size": 36180
+    },
+    {
+      "alias": "pc_monitor",
+      "name": "PC monitor",
+      "category": "Bluetooth",
+      "version": "1.1.3",
+      "author": "Olejka",
+      "description": "Application for monitoring PC resources",
+      "path": "resources/apps/Bluetooth/pc_monitor.fap",
+      "size": 8880
+    },
+    {
+      "alias": "24cxxprog",
+      "name": "24cxxprog",
+      "category": "GPIO",
+      "version": "2.0",
+      "author": "@Dr.Mosfet",
+      "description": "EEPROM 24Cxx programmer via I2C",
+      "path": "resources/apps/GPIO/24cxxprog.fap",
+      "size": 22312
+    },
+    {
+      "alias": "401_digilab",
+      "name": "401/DigiLab",
+      "category": "GPIO",
+      "version": "1.1.1",
+      "author": "Lab401 & tixlegeek",
+      "description": "Companion app for the Lab401 DigiLab",
+      "path": "resources/apps/GPIO/401_digilab.fap",
+      "size": 146236
+    },
+    {
+      "alias": "401_light_msg",
+      "name": "Lab401/Light Messenger",
+      "category": "GPIO",
+      "version": "1.4.1",
+      "author": "Lab401 & tixlegeek",
+      "description": "Companion app for the Lab401 Light Messenger",
+      "path": "resources/apps/GPIO/401_light_msg.fap",
+      "size": 105744
+    },
+    {
+      "alias": "air_mouse",
+      "name": "BMI Air Mouse",
+      "category": "GPIO",
+      "version": "1.4",
+      "author": "@ginkage",
+      "description": "Flipper Air Mouse using BMI160 module",
+      "path": "resources/apps/GPIO/air_mouse.fap",
+      "size": 105856
+    },
+    {
+      "alias": "airmon",
+      "name": "[PMSx003] Airmon",
+      "category": "GPIO",
+      "version": "1.4",
+      "author": "3cky",
+      "description": "Plantower PMSx003 sensor reader",
+      "path": "resources/apps/GPIO/airmon.fap",
+      "size": 10676
+    },
+    {
+      "alias": "alcohol_sensor",
+      "name": "MQ-3 Alcometer",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "serjantlk",
+      "description": "Alcohol meter (breathalyzer) using MQ-3 sensor",
+      "path": "resources/apps/GPIO/alcohol_sensor.fap",
+      "size": 18244
+    },
+    {
+      "alias": "avr_isp",
+      "name": "AVR Flasher",
+      "category": "GPIO",
+      "version": "1.5",
+      "author": "@Skorpionm",
+      "description": "Application for flashing AVR microcontrollers",
+      "path": "resources/apps/GPIO/avr_isp.fap",
+      "size": 91300
+    },
+    {
+      "alias": "avr_updi",
+      "name": "AVR UPDI",
+      "category": "GPIO",
+      "version": "0.2",
+      "author": "gztproject",
+      "description": "Program AVR microcontrollers over UPDI",
+      "path": "resources/apps/GPIO/avr_updi.fap",
+      "size": 56132
+    },
+    {
+      "alias": "bme680_flipper_zero",
+      "name": "BME680",
+      "category": "GPIO",
+      "version": "1.2",
+      "author": "@Dr.Mosfet",
+      "description": "BME680 sensor via I2C",
+      "path": "resources/apps/GPIO/bme680_flipper_zero.fap",
+      "size": 26680
+    },
+    {
+      "alias": "camera_suite",
+      "name": "[ESP32] Camera Suite",
+      "category": "GPIO",
+      "version": "1.9",
+      "author": "@CodyTolene @Z4urce @leedave @rnadyrshin",
+      "description": "A camera suite application for the Flipper Zero ESP32-CAM module.",
+      "path": "resources/apps/GPIO/camera_suite.fap",
+      "size": 29052
+    },
+    {
+      "alias": "catdriver",
+      "name": "[ESP32] CatDriver",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "@Sil333033 & @Emilio",
+      "description": "Full WiFi + BLE Wardriving with GPS for Flipper Zero",
+      "path": "resources/apps/GPIO/catdriver.fap",
+      "size": 27348
+    },
+    {
+      "alias": "co2_detector_mh_z19",
+      "name": "CO2 detector MH-Z19",
+      "category": "GPIO",
+      "version": "1.1",
+      "author": "razerhome",
+      "description": "CO2 detector with MH-Z19 sensor via PWM. Stable readings, history graph, calibration offset.",
+      "path": "resources/apps/GPIO/co2_detector_mh_z19.fap",
+      "size": 12068
+    },
+    {
+      "alias": "co2_logger",
+      "name": "CO2 Logger",
+      "category": "GPIO",
+      "version": "0.4",
+      "author": "Harry O'Brien",
+      "description": "CO2 Logger with CSV export",
+      "path": "resources/apps/GPIO/co2_logger.fap",
+      "size": 14852
+    },
+    {
+      "alias": "dap_link",
+      "name": "DAP Link",
+      "category": "GPIO",
+      "version": "1.4",
+      "author": "@DrZlo13",
+      "description": "Enables use of Flipper as a debug probe for ARM devices, implements the CMSIS-DAP protocol",
+      "path": "resources/apps/GPIO/dap_link.fap",
+      "size": 44312
+    },
+    {
+      "alias": "drmosfet_can",
+      "name": "DrMosfetCan",
+      "category": "GPIO",
+      "version": "1.1",
+      "author": "Dr Mosfet",
+      "description": "USB-CAN bridge using GVRET and an MCP2515 module",
+      "path": "resources/apps/GPIO/drmosfet_can.fap",
+      "size": 15952
+    },
+    {
+      "alias": "esp32_wifi_marauder",
+      "name": "[ESP32] WiFi Marauder",
+      "category": "GPIO",
+      "version": "7.6",
+      "author": "",
+      "description": "Companion app for interfacing with ESP32 WiFi Marauder",
+      "path": "resources/apps/GPIO/esp32_wifi_marauder.fap",
+      "size": 117036
+    },
+    {
+      "alias": "esp_flasher",
+      "name": "ESP Flasher",
+      "category": "GPIO",
+      "version": "1.7",
+      "author": "",
+      "description": "Flipper Zero app to flash ESP chips from the device (no computer connection needed!)",
+      "path": "resources/apps/GPIO/esp_flasher.fap",
+      "size": 34048
+    },
+    {
+      "alias": "eth_troubleshooter",
+      "name": "[W5500] Ethernet",
+      "category": "GPIO",
+      "version": "1.2",
+      "author": "@karasevia & @arag0re & @xMasterX",
+      "description": "Test your Ethernet connection with W5500 module and Flipper",
+      "path": "resources/apps/GPIO/eth_troubleshooter.fap",
+      "size": 44860
+    },
+    {
+      "alias": "fake_chip_detector",
+      "name": "Fake Chip Detector",
+      "category": "GPIO",
+      "version": "0.13",
+      "author": "hleserg",
+      "description": "Check whether an I2C sensor really is the chip it was sold as, before you solder it in.",
+      "path": "resources/apps/GPIO/fake_chip_detector.fap",
+      "size": 123392
+    },
+    {
+      "alias": "fcom",
+      "name": "Digimon F-Com",
+      "category": "GPIO",
+      "version": "1.5",
+      "author": "",
+      "description": "App for interacting with digimon virtual pets",
+      "path": "resources/apps/GPIO/fcom.fap",
+      "size": 57280
+    },
+    {
+      "alias": "fencing_testbox",
+      "name": "Fencing Test Box",
+      "category": "GPIO",
+      "version": "0.1",
+      "author": "@aarjaneiro",
+      "description": "Test box for assessment of fencing blades and body wires.",
+      "path": "resources/apps/GPIO/fencing_testbox.fap",
+      "size": 9676
+    },
+    {
+      "alias": "flashlight",
+      "name": "Flashlight",
+      "category": "GPIO",
+      "version": "1.3",
+      "author": "@xMasterX",
+      "description": "Enables 3.3v on pin 7/C3 when you press Ok and leaves it on when you exit app",
+      "path": "resources/apps/GPIO/flashlight.fap",
+      "size": 3676
+    },
+    {
+      "alias": "flip_downloader",
+      "name": "FlipDownloader",
+      "category": "GPIO",
+      "version": "1.3.5",
+      "author": "JBlanked",
+      "description": "Download apps and assets directly to your Flipper Zero using WiFi.",
+      "path": "resources/apps/GPIO/flip_downloader.fap",
+      "size": 105732
+    },
+    {
+      "alias": "flip_gemini",
+      "name": "FlipGemini",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "JBlanked",
+      "description": "Chat with Google's Gemini AI on your Flipper Zero",
+      "path": "resources/apps/GPIO/flip_gemini.fap",
+      "size": 76060
+    },
+    {
+      "alias": "flip_library",
+      "name": "FlipLibrary",
+      "category": "GPIO",
+      "version": "1.5",
+      "author": "JBlanked",
+      "description": "Utilize WiFi to retrieve data from 20 different APIs.",
+      "path": "resources/apps/GPIO/flip_library.fap",
+      "size": 62976
+    },
+    {
+      "alias": "flip_map",
+      "name": "FlipMap",
+      "category": "GPIO",
+      "version": "0.2.2",
+      "author": "JBlanked",
+      "description": "Find Flipper Zero Users.",
+      "path": "resources/apps/GPIO/flip_map.fap",
+      "size": 70224
+    },
+    {
+      "alias": "flip_rpi",
+      "name": "FlipRPI",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "JBlanked",
+      "description": "Use your Flipper Zero to control your Raspberry Pi.",
+      "path": "resources/apps/GPIO/flip_rpi.fap",
+      "size": 29688
+    },
+    {
+      "alias": "flip_social",
+      "name": "FlipSocial",
+      "category": "GPIO",
+      "version": "2.0.9",
+      "author": "JBlanked",
+      "description": "Social media platform for the Flipper Zero.",
+      "path": "resources/apps/GPIO/flip_social.fap",
+      "size": 122872
+    },
+    {
+      "alias": "flip_telegram",
+      "name": "FlipTelegram",
+      "category": "GPIO",
+      "version": "1.0.1",
+      "author": "JBlanked",
+      "description": "Flipper Zero Telegram Client",
+      "path": "resources/apps/GPIO/flip_telegram.fap",
+      "size": 69264
+    },
+    {
+      "alias": "flip_trader",
+      "name": "FlipTrader",
+      "category": "GPIO",
+      "version": "1.2",
+      "author": "JBlanked",
+      "description": "Use WiFi to get the price of stocks and currency pairs on your Flipper Zero.",
+      "path": "resources/apps/GPIO/flip_trader.fap",
+      "size": 41128
+    },
+    {
+      "alias": "flip_weather",
+      "name": "FlipWeather",
+      "category": "GPIO",
+      "version": "1.4",
+      "author": "JBlanked",
+      "description": "Use WiFi to get GPS and Weather information on your Flipper Zero.",
+      "path": "resources/apps/GPIO/flip_weather.fap",
+      "size": 49660
+    },
+    {
+      "alias": "flip_wifi",
+      "name": "FlipWiFi",
+      "category": "GPIO",
+      "version": "1.6.3",
+      "author": "JBlanked",
+      "description": "FlipperHTTP companion app. Scan, deauth, and save WiFi networks on your Flipper Zero.",
+      "path": "resources/apps/GPIO/flip_wifi.fap",
+      "size": 68564
+    },
+    {
+      "alias": "flip_world",
+      "name": "FlipWorld",
+      "category": "GPIO",
+      "version": "1.0.3",
+      "author": "JBlanked",
+      "description": "The first open-world multiplayer game for the Flipper Zero",
+      "path": "resources/apps/GPIO/flip_world.fap",
+      "size": 131348
+    },
+    {
+      "alias": "flipagotchi",
+      "name": "Flipagotchi",
+      "category": "GPIO",
+      "version": "2.1.1",
+      "author": "Matt-London",
+      "description": "Flipagotchi",
+      "path": "resources/apps/GPIO/flipagotchi.fap",
+      "size": 22148
+    },
+    {
+      "alias": "flipboard_blinky",
+      "name": "FlipBoard Blinky",
+      "category": "GPIO",
+      "version": "3.6",
+      "author": "CodeAllNight (MrDerekJamison)",
+      "description": "FlipBoard Blinky turns your FlipBoard into a blinky badge.",
+      "path": "resources/apps/GPIO/flipboard_blinky.fap",
+      "size": 73548
+    },
+    {
+      "alias": "flipboard_keyboard",
+      "name": "FlipBoard Keyboard",
+      "category": "GPIO",
+      "version": "3.9",
+      "author": "CodeAllNight (MrDerekJamison)",
+      "description": "FlipBoard Keyboard turns your FlipBoard into a keyboard.",
+      "path": "resources/apps/GPIO/flipboard_keyboard.fap",
+      "size": 79524
+    },
+    {
+      "alias": "flipboard_signal",
+      "name": "FlipBoard Signal",
+      "category": "GPIO",
+      "version": "3.12",
+      "author": "CodeAllNight (MrDerekJamison)",
+      "description": "FlipBoard Signal turns your FlipBoard into a signal sender.",
+      "path": "resources/apps/GPIO/flipboard_signal.fap",
+      "size": 75592
+    },
+    {
+      "alias": "flipboard_simon",
+      "name": "FlipBoard Simon",
+      "category": "GPIO",
+      "version": "1.10",
+      "author": "CodeAllNight (MrDerekJamison)",
+      "description": "Simon memory game for the FlipBoard.",
+      "path": "resources/apps/GPIO/flipboard_simon.fap",
+      "size": 66708
+    },
+    {
+      "alias": "flipper_blinker",
+      "name": "Flipper Blinker",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "T3chieJack",
+      "description": "Transmit Morse code with an external LED on GPIO PC3",
+      "path": "resources/apps/GPIO/flipper_blinker.fap",
+      "size": 17540
+    },
+    {
+      "alias": "flipper_gb_printer",
+      "name": "Flipper GB Printer",
+      "category": "GPIO",
+      "version": "0.5",
+      "author": "Kris Bahnsen",
+      "description": "Print from a Game Boy to Flipper Zero saving as PNG",
+      "path": "resources/apps/GPIO/flipper_gb_printer.fap",
+      "size": 36132
+    },
+    {
+      "alias": "flipper_geiger",
+      "name": "[J305] Geiger Counter",
+      "category": "GPIO",
+      "version": "1.5",
+      "author": "@nmrr",
+      "description": "Works with J305 Geiger tube on external board",
+      "path": "resources/apps/GPIO/flipper_geiger.fap",
+      "size": 9792
+    },
+    {
+      "alias": "flipper_http",
+      "name": "FlipperHTTP",
+      "category": "GPIO",
+      "version": "1.1",
+      "author": "JBlanked",
+      "description": "FlipperHTTP Companion App",
+      "path": "resources/apps/GPIO/flipper_http.fap",
+      "size": 88976
+    },
+    {
+      "alias": "flipper_spi_terminal",
+      "name": "SPI-Terminal",
+      "category": "GPIO",
+      "version": "0.4",
+      "author": "Jan Wiesemann",
+      "description": "A Terminal Application for the SPI interface",
+      "path": "resources/apps/GPIO/flipper_spi_terminal.fap",
+      "size": 53512
+    },
+    {
+      "alias": "flipper_wifi_census",
+      "name": "[ESP32] WiFi Census",
+      "category": "GPIO",
+      "version": "0.1.31",
+      "author": "Endika",
+      "description": "Passive Wi-Fi device census over an ESP32 Marauder board - count the devices around you, then compare two places and see who was at both.",
+      "path": "resources/apps/GPIO/flipper_wifi_census.fap",
+      "size": 70236
+    },
+    {
+      "alias": "flipperscope",
+      "name": "flipperscope",
+      "category": "GPIO",
+      "version": "0.4",
+      "author": "anfractuosity",
+      "description": "Oscilloscope application - apply signal to pin 16/PC0, with a voltage ranging from 0V to 2.5V and ground to pin 18/GND",
+      "path": "resources/apps/GPIO/flipperscope.fap",
+      "size": 46724
+    },
+    {
+      "alias": "fm_radio",
+      "name": "FM Radio",
+      "category": "GPIO",
+      "version": "2.2",
+      "author": "Coolshrimp",
+      "description": "FM radio for TEA5767 and Si4703 tuner boards with auto-detection and SD card station presets.",
+      "path": "resources/apps/GPIO/fm_radio.fap",
+      "size": 46284
+    },
+    {
+      "alias": "fn_test",
+      "name": "FN Tester",
+      "category": "GPIO",
+      "version": "0.7.0",
+      "author": "Igor Danilov",
+      "description": "Tester for fiscal drives (FN/FN-M) of Russian cash registers",
+      "path": "resources/apps/GPIO/fn_test.fap",
+      "size": 59724
+    },
+    {
+      "alias": "fred_fm",
+      "name": "FReD FM",
+      "category": "GPIO",
+      "version": "0.11",
+      "author": "pchmielewski1",
+      "description": "FM + RDS radio board app",
+      "path": "resources/apps/GPIO/fred_fm.fap",
+      "size": 82180
+    },
+    {
+      "alias": "free_roam",
+      "name": "Free Roam",
+      "category": "GPIO",
+      "version": "0.6",
+      "author": "JBlanked",
+      "description": "3D Open World Multiplayer Game",
+      "path": "resources/apps/GPIO/free_roam.fap",
+      "size": 139696
+    },
+    {
+      "alias": "gbhobbytech_servo_tester",
+      "name": "Servo Tester+",
+      "category": "GPIO",
+      "version": "0.5",
+      "author": "Enlighten Tech",
+      "description": "Servo tester with wiring help and managed GPIO 5 V",
+      "path": "resources/apps/GPIO/gbhobbytech_servo_tester.fap",
+      "size": 6096
+    },
+    {
+      "alias": "gbhobbytech_sh1106_test",
+      "name": "SH1106 Test",
+      "category": "GPIO",
+      "version": "0.5",
+      "author": "gbhobbytech",
+      "description": "Diagnostic tool for SH1106 128x64 I2C OLED displays",
+      "path": "resources/apps/GPIO/gbhobbytech_sh1106_test.fap",
+      "size": 38976
+    },
+    {
+      "alias": "gemini_ia",
+      "name": "[ESP32] Gemini IA",
+      "category": "GPIO",
+      "version": "1.1",
+      "author": "d4rks1d33 & jamisonderek",
+      "description": "Companion app for interfacing with Gemini IA using the Flipper Zero",
+      "path": "resources/apps/GPIO/gemini_ia.fap",
+      "size": 22252
+    },
+    {
+      "alias": "ghost_esp",
+      "name": "[ESP32] Ghost ESP",
+      "category": "GPIO",
+      "version": "1.8.0",
+      "author": "@Spooks4567, @jaylikesbunda and @tototo31",
+      "description": "Companion app for Ghost ESP Firmware.",
+      "path": "resources/apps/GPIO/ghost_esp.fap",
+      "size": 124928
+    },
+    {
+      "alias": "ghouls",
+      "name": "Ghouls",
+      "category": "GPIO",
+      "version": "0.6",
+      "author": "JBlanked",
+      "description": "3D Round-based survival game",
+      "path": "resources/apps/GPIO/ghouls.fap",
+      "size": 156880
+    },
+    {
+      "alias": "gpio_7segment_output",
+      "name": "7-Segment Output",
+      "category": "GPIO",
+      "version": "1.3",
+      "author": "@jamisonderek",
+      "description": "Control a 7-segment display with GPIO pins",
+      "path": "resources/apps/GPIO/gpio_7segment_output.fap",
+      "size": 5300
+    },
+    {
+      "alias": "gpio_controller",
+      "name": "GPIO Controller",
+      "category": "GPIO",
+      "version": "1.1",
+      "author": "@Lokno",
+      "description": "A visual tool to control the general purpose pins of the Flipper Zero",
+      "path": "resources/apps/GPIO/gpio_controller.fap",
+      "size": 14092
+    },
+    {
+      "alias": "gpio_explorer_app",
+      "name": "GPIO Explorer",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "dun-crop",
+      "description": "The most complete app to start exploring the GPIO functionalities",
+      "path": "resources/apps/GPIO/gpio_explorer_app.fap",
+      "size": 14116
+    },
+    {
+      "alias": "gpio_reader",
+      "name": "[GPIO] Reader",
+      "category": "GPIO",
+      "version": "1.3",
+      "author": "@aureli1c",
+      "description": "Read GPIO pins states, and display them on the screen",
+      "path": "resources/apps/GPIO/gpio_reader.fap",
+      "size": 4724
+    },
+    {
+      "alias": "gpio_sentry_safe",
+      "name": "[GPIO] Sentry Safe",
+      "category": "GPIO",
+      "version": "2.0",
+      "author": "@H4ckd4ddy",
+      "description": "App exploiting vulnerability to open any Sentry Safe and Master Lock electronic safes without pin code.",
+      "path": "resources/apps/GPIO/gpio_sentry_safe.fap",
+      "size": 6576
+    },
+    {
+      "alias": "gps_nmea",
+      "name": "[NMEA] GPS",
+      "category": "GPIO",
+      "version": "1.5",
+      "author": "@ezod & @xMasterX",
+      "description": "Works with GPS modules via UART, using NMEA protocol.",
+      "path": "resources/apps/GPIO/gps_nmea.fap",
+      "size": 14320
+    },
+    {
+      "alias": "hotspot_arcade",
+      "name": "[ESP32] Hotspot Arcade",
+      "category": "GPIO",
+      "version": "1.10.0",
+      "author": "Tarik Caramanico",
+      "description": "Offline multiplayer party games on an ESP32 WiFi board; friends join your WiFi and play in their phone browser.",
+      "path": "resources/apps/GPIO/hotspot_arcade.fap",
+      "size": 3856856
+    },
+    {
+      "alias": "i2c_tools_cli",
+      "name": "I2C Tools CLI",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "@Tristus1er (forked from @NaejEL)",
+      "description": "I2C scanner / sender / sniffer with N-byte read, HEX/ASCII view, and a serial CLI (i2c scan/probe/read/write).",
+      "path": "resources/apps/GPIO/i2c_tools_cli.fap",
+      "size": 19852
+    },
+    {
+      "alias": "i2ctools",
+      "name": "i2c Tools",
+      "category": "GPIO",
+      "version": "1.1",
+      "author": "",
+      "description": "Set of i2c tools",
+      "path": "resources/apps/GPIO/i2ctools.fap",
+      "size": 12472
+    },
+    {
+      "alias": "ina_meter",
+      "name": "INA Meter",
+      "category": "GPIO",
+      "version": "0.8",
+      "author": "cepetr",
+      "description": "Application for reading TI INAxxx sensors.",
+      "path": "resources/apps/GPIO/ina_meter.fap",
+      "size": 42504
+    },
+    {
+      "alias": "lan_tester",
+      "name": "LAN Tester",
+      "category": "GPIO",
+      "version": "2.8.0",
+      "author": "Dok2d",
+      "description": "Portable LAN tester: ARP scan, ping, traceroute, DHCP, LLDP/CDP, port scan, packet capture via W5500",
+      "path": "resources/apps/GPIO/lan_tester.fap",
+      "size": 179756
+    },
+    {
+      "alias": "ld2410_human_detector",
+      "name": "LD2410 Human Detector",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "Oscar Rodriguez",
+      "description": "Human presence detection using HLK-LD2410 mmWave sensor",
+      "path": "resources/apps/GPIO/ld2410_human_detector.fap",
+      "size": 7628
+    },
+    {
+      "alias": "lightmeter",
+      "name": "Lightmeter",
+      "category": "GPIO",
+      "version": "1.3",
+      "author": "Oleksii Kutuzov",
+      "description": "Lightmeter app for photography",
+      "path": "resources/apps/GPIO/lightmeter.fap",
+      "size": 41388
+    },
+    {
+      "alias": "logic_analyzer",
+      "name": "Logic Analyzer",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "@g3gg0",
+      "description": "Use flipper as Openbench Logic Sniffer (ols) logic analyzer in PulseView",
+      "path": "resources/apps/GPIO/logic_analyzer.fap",
+      "size": 10052
+    },
+    {
+      "alias": "longwave_clock",
+      "name": "Longwave Clock",
+      "category": "GPIO",
+      "version": "0.1",
+      "author": "@m7i-org",
+      "description": "Decode or demonstrate long wave time signals",
+      "path": "resources/apps/GPIO/longwave_clock.fap",
+      "size": 37488
+    },
+    {
+      "alias": "magspoof",
+      "name": "[MAG] MagSpoof",
+      "category": "GPIO",
+      "version": "0.10",
+      "author": "Zachary Weiss",
+      "description": "Enables wireless transmission of magstripe data",
+      "path": "resources/apps/GPIO/magspoof.fap",
+      "size": 49176
+    },
+    {
+      "alias": "malveke_gb_cartridge",
+      "name": "GAME BOY Cartridge (GB/GBC) MALVEKE",
+      "category": "GPIO",
+      "version": "2.2",
+      "author": "Esteban Fuentealba",
+      "description": "MALVEKE app, its Interacts with GAME BOY and GAME BOY Color cartridges. You can Dump & Restore RAM and ROM.\n",
+      "path": "resources/apps/GPIO/malveke_gb_cartridge.fap",
+      "size": 55616
+    },
+    {
+      "alias": "malveke_gb_link_camera",
+      "name": "GAME BOY Link-Camera MALVEKE",
+      "category": "GPIO",
+      "version": "2.1",
+      "author": "Esteban Fuentealba",
+      "description": "extract your GAME BOY Camera picture via WIFI, so they can be easily shared with your phone, tablet or pc. Easy to use, just hook up to your GAME BOY and print as usual, the device will store the images and share them on a web server via WIFI. You will need a printer cable or gameboy Color link cable.\n",
+      "path": "resources/apps/GPIO/malveke_gb_link_camera.fap",
+      "size": 22896
+    },
+    {
+      "alias": "malveke_gb_live_camera",
+      "name": "GAME BOY Live Camera MALVEKE",
+      "category": "GPIO",
+      "version": "2.1",
+      "author": "Esteban Fuentealba",
+      "description": "Insert a GAME BOY Camera cartridge, you can use it as a camera and take snapshots from the Flipper Zero.\n",
+      "path": "resources/apps/GPIO/malveke_gb_live_camera.fap",
+      "size": 8744
+    },
+    {
+      "alias": "malveke_gb_photo",
+      "name": "GAME BOY PHOTO MALVEKE",
+      "category": "GPIO",
+      "version": "2.3",
+      "author": "Esteban Fuentealba",
+      "description": "Game Boy Camera save RAM photo to BMP from the Flipper Zero.\n",
+      "path": "resources/apps/GPIO/malveke_gb_photo.fap",
+      "size": 26236
+    },
+    {
+      "alias": "malveke_gba_cartridge",
+      "name": "GAME BOY ADVANCE Cartridge MALVEKE",
+      "category": "GPIO",
+      "version": "2.2",
+      "author": "Esteban Fuentealba",
+      "description": "MALVEKE app, its Interacts with GAME BOY and GAME BOY ADVANCE cartridges. You can read Information.\n",
+      "path": "resources/apps/GPIO/malveke_gba_cartridge.fap",
+      "size": 31628
+    },
+    {
+      "alias": "marauder_gui",
+      "name": "Marauder GUI",
+      "category": "GPIO",
+      "version": "1.1",
+      "author": "mel4mi",
+      "description": "ESP32 Marauder companion app - WiFi/BT attacks, detectors and network tools over UART",
+      "path": "resources/apps/GPIO/marauder_gui.fap",
+      "size": 146216
+    },
+    {
+      "alias": "max31855",
+      "name": "MAX31855",
+      "category": "GPIO",
+      "version": "0.1",
+      "author": "Aku",
+      "description": "MAX31855 Thermocouple Sensor App",
+      "path": "resources/apps/GPIO/max31855.fap",
+      "size": 5676
+    },
+    {
+      "alias": "mh_z19",
+      "name": "[MH-Z19] CO2 sensor",
+      "category": "GPIO",
+      "version": "0.1",
+      "author": "@meshchaninov",
+      "description": "Measuring carbon dioxide (CO2) with mh-z19 \n",
+      "path": "resources/apps/GPIO/mh_z19.fap",
+      "size": 8320
+    },
+    {
+      "alias": "mhz19_uart",
+      "name": "MH-Z19 UART",
+      "category": "GPIO",
+      "version": "0.2",
+      "author": "Aku",
+      "description": "MH-Z19 UART",
+      "path": "resources/apps/GPIO/mhz19_uart.fap",
+      "size": 5272
+    },
+    {
+      "alias": "moisture_sensor",
+      "name": "Moisture Sensor",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "smallwat3r",
+      "description": "Read values from a capacitive moisture sensor v1.2",
+      "path": "resources/apps/GPIO/moisture_sensor.fap",
+      "size": 13828
+    },
+    {
+      "alias": "nearby_files",
+      "name": "Nearby Files",
+      "category": "GPIO",
+      "version": "1.7",
+      "author": "@Stichoza",
+      "description": "GPS-enabled file browser that displays files sorted by distance from your current location.",
+      "path": "resources/apps/GPIO/nearby_files.fap",
+      "size": 44516
+    },
+    {
+      "alias": "noptel_lrf_sampler",
+      "name": "Noptel LRF sampler",
+      "category": "GPIO",
+      "version": "2.4",
+      "author": "Giraut",
+      "description": "Noptel LRF rangefinder sampler",
+      "path": "resources/apps/GPIO/noptel_lrf_sampler.fap",
+      "size": 67148
+    },
+    {
+      "alias": "nrf24channelscanner",
+      "name": "[NRF24] Channel Scan",
+      "category": "GPIO",
+      "version": "1.4",
+      "author": "@htotoo",
+      "description": "Scanning channels for usage with NRF24 \n",
+      "path": "resources/apps/GPIO/nrf24channelscanner.fap",
+      "size": 9128
+    },
+    {
+      "alias": "pir_hc_sr501_alarm",
+      "name": "PIR HC-SR501 Alarm",
+      "category": "GPIO",
+      "version": "0.1",
+      "author": "",
+      "description": "Simple proximity alarm app for Flipper Zero using HC-SR501 PIR sensor.",
+      "path": "resources/apps/GPIO/pir_hc_sr501_alarm.fap",
+      "size": 3292
+    },
+    {
+      "alias": "pokemon",
+      "name": "Pokemon Trade Tool",
+      "category": "GPIO",
+      "version": "2.3",
+      "author": "Kris Bahnsen, Esteban Fuentealba, ProteanReverie, Darryn Cull",
+      "description": "Pokemon exchange from Flipper Zero to Game Boy, supports Generation I & II non-Japanese games",
+      "path": "resources/apps/GPIO/pokemon.fap",
+      "size": 189452
+    },
+    {
+      "alias": "radar_scanner",
+      "name": "[RCWL0516] Radar Scan",
+      "category": "GPIO",
+      "version": "2.0",
+      "author": "@MatthewKuKanich",
+      "description": "Microwave Radar Scanner",
+      "path": "resources/apps/GPIO/radar_scanner.fap",
+      "size": 5084
+    },
+    {
+      "alias": "radsens",
+      "name": "RadSens",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "@sionyx",
+      "description": "App for RadSens module",
+      "path": "resources/apps/GPIO/radsens.fap",
+      "size": 13588
+    },
+    {
+      "alias": "sd_spi_app",
+      "name": "SD SPI",
+      "category": "GPIO",
+      "version": "0.5",
+      "author": "Gl1tchub",
+      "description": "SD SPI Lock Management",
+      "path": "resources/apps/GPIO/sd_spi_app.fap",
+      "size": 22868
+    },
+    {
+      "alias": "servo_motor",
+      "name": "ServoMotor",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "alcdaniel",
+      "description": "Servo tester: angle control, hardware PWM, animated servo",
+      "path": "resources/apps/GPIO/servo_motor.fap",
+      "size": 14776
+    },
+    {
+      "alias": "servotester",
+      "name": "ServoTester",
+      "category": "GPIO",
+      "version": "1.3",
+      "author": "Alexander Semion and ThunderFly s.r.o.",
+      "description": "PWM generator for testing RC servos. Available modes: Manual, Center, Auto.",
+      "path": "resources/apps/GPIO/servotester.fap",
+      "size": 4272
+    },
+    {
+      "alias": "servotesterapp",
+      "name": "Servo Tester",
+      "category": "GPIO",
+      "version": "0.2",
+      "author": "M. Hasbini",
+      "description": "RC Servo PWM generator for hardware tests.",
+      "path": "resources/apps/GPIO/servotesterapp.fap",
+      "size": 6832
+    },
+    {
+      "alias": "signal_generator",
+      "name": "Signal Generator",
+      "category": "GPIO",
+      "version": "1.2",
+      "author": "@nminaylov",
+      "description": "Control GPIO pins to generate digital signals",
+      "path": "resources/apps/GPIO/signal_generator.fap",
+      "size": 11768
+    },
+    {
+      "alias": "simultaneous_rfid_reader",
+      "name": "Simultaneous UHF RFID Reader",
+      "category": "GPIO",
+      "version": "1.1.2",
+      "author": "@Haffnerriley",
+      "description": "Simultaneous UHF RFID Reader that supports the M6E Nano, M7E Hecto, and YRM1000 series Readers. Read up to 150 UHF tags per second [Using ThingMagic Readers]!",
+      "path": "resources/apps/GPIO/simultaneous_rfid_reader.fap",
+      "size": 82912
+    },
+    {
+      "alias": "sio2flip",
+      "name": "Atari SIO Emulator",
+      "category": "GPIO",
+      "version": "0.5",
+      "author": "cepetr",
+      "description": "Atari 8-bit computer SIO peripheral emulator",
+      "path": "resources/apps/GPIO/sio2flip.fap",
+      "size": 56012
+    },
+    {
+      "alias": "smart_home",
+      "name": "Smart Home",
+      "category": "GPIO",
+      "version": "2.0",
+      "author": "Vincenzo",
+      "description": "Control Home Assistant devices through a Wi-Fi Developer Board",
+      "path": "resources/apps/GPIO/smart_home.fap",
+      "size": 46356
+    },
+    {
+      "alias": "spi_mem_manager",
+      "name": "SPI Mem Manager",
+      "category": "GPIO",
+      "version": "1.5",
+      "author": "@drunkbatya",
+      "description": "Application for reading and writing 25-series SPI memory chips",
+      "path": "resources/apps/GPIO/spi_mem_manager.fap",
+      "size": 68292
+    },
+    {
+      "alias": "ssd1306_test",
+      "name": "SSD1306 Test",
+      "category": "GPIO",
+      "version": "1.1",
+      "author": "martin bogomolni",
+      "description": "Diagnostic tool for SSD1306 I2C OLED displays (128x64, yellow-bar and mono variants)",
+      "path": "resources/apps/GPIO/ssd1306_test.fap",
+      "size": 38564
+    },
+    {
+      "alias": "ssh_runner",
+      "name": "SSH Runner",
+      "category": "GPIO",
+      "version": "0.3",
+      "author": "SeanChangX",
+      "description": "Run SSH commands and SD-card scripts through an ESP32-S3 + W5500 (LAN/WiFi) add-on board.",
+      "path": "resources/apps/GPIO/ssh_runner.fap",
+      "size": 182088
+    },
+    {
+      "alias": "swd_probe",
+      "name": "SWD Probe",
+      "category": "GPIO",
+      "version": "1.4",
+      "author": "@g3gg0 & (fixes by @xMasterX)",
+      "description": "ARM SWD (Single Wire Debug) Probe",
+      "path": "resources/apps/GPIO/swd_probe.fap",
+      "size": 134728
+    },
+    {
+      "alias": "telink_sws",
+      "name": "Telink SWS",
+      "category": "GPIO",
+      "version": "0.1",
+      "author": "ngxson",
+      "description": "Telink SWire (SWS) master: probe, read RAM/regs, dump SPI flash",
+      "path": "resources/apps/GPIO/telink_sws.fap",
+      "size": 27668
+    },
+    {
+      "alias": "tesla_mod",
+      "name": "Tesla Mod",
+      "category": "GPIO",
+      "version": "2.16.1",
+      "author": "hypery11",
+      "description": "Tesla CAN bus toolkit — FSD region-gate bypass, nag killer, BMS dashboard, and more. Requires CAN Add-On.",
+      "path": "resources/apps/GPIO/tesla_mod.fap",
+      "size": 51648
+    },
+    {
+      "alias": "uart_logger",
+      "name": "UART Logger",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "2p4g0",
+      "description": "Log UART (USART/LPUART) data to SD card in text or hex",
+      "path": "resources/apps/GPIO/uart_logger.fap",
+      "size": 16644
+    },
+    {
+      "alias": "uart_terminal",
+      "name": "UART Terminal",
+      "category": "GPIO",
+      "version": "1.7",
+      "author": "@cool4uma & @rnadyrshin & (some fixes by @xMasterX)",
+      "description": "Control various devices via the Flipper Zero UART interface.",
+      "path": "resources/apps/GPIO/uart_terminal.fap",
+      "size": 28812
+    },
+    {
+      "alias": "ublox",
+      "name": "u-blox GPS",
+      "category": "GPIO",
+      "version": "0.5",
+      "author": "liamur",
+      "description": "App to display and log data from u-blox GPS modules over I2C",
+      "path": "resources/apps/GPIO/ublox.fap",
+      "size": 39620
+    },
+    {
+      "alias": "uhf_expansion",
+      "name": "UHF Expansion",
+      "category": "GPIO",
+      "version": "1.9",
+      "author": "MTools Tec",
+      "description": "UHF RFID inventory reader over GPIO UART",
+      "path": "resources/apps/GPIO/uhf_expansion.fap",
+      "size": 109816
+    },
+    {
+      "alias": "uhf_rfid",
+      "name": "[YRM100] UHF RFID",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "@frux-c",
+      "description": "The app leverages the YRM100 module to enable UHF RFID functionality",
+      "path": "resources/apps/GPIO/uhf_rfid.fap",
+      "size": 45120
+    },
+    {
+      "alias": "unitemp",
+      "name": "Temp sensors reader",
+      "category": "GPIO",
+      "version": "2.1",
+      "author": "Quenon",
+      "description": "Universal temperature sensors reader",
+      "path": "resources/apps/GPIO/unitemp.fap",
+      "size": 108252
+    },
+    {
+      "alias": "usping",
+      "name": "[USPING] Dist. Sensor",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "@privet971",
+      "description": "Ultrasound measurments with PING))) Parallax sensor SKU 28015 (3 wires)",
+      "path": "resources/apps/GPIO/usping.fap",
+      "size": 7136
+    },
+    {
+      "alias": "uv_meter_as7331",
+      "name": "UV Meter",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "Michael Baisch",
+      "description": "Measure UV radiation using the AS7331 sensor",
+      "path": "resources/apps/GPIO/uv_meter_as7331.fap",
+      "size": 36368
+    },
+    {
+      "alias": "veml7700luxmeter",
+      "name": "VEML7700 Lux Meter",
+      "category": "GPIO",
+      "version": "1.1",
+      "author": "@Dr.Mosfet",
+      "description": "Lux meter app using VEML7700 sensor for Flipper Zero",
+      "path": "resources/apps/GPIO/veml7700luxmeter.fap",
+      "size": 6988
+    },
+    {
+      "alias": "vgm_air_mouse",
+      "name": "Air Mouse",
+      "category": "GPIO",
+      "version": "1.4",
+      "author": "@nminaylov",
+      "description": "Turn Flipper Zero with the Video Game Module into an air mouse",
+      "path": "resources/apps/GPIO/vgm_air_mouse.fap",
+      "size": 30260
+    },
+    {
+      "alias": "vgm_game_remote",
+      "name": "[VGM] Game Remote",
+      "category": "GPIO",
+      "version": "1.1",
+      "author": "JBlanked",
+      "description": "Companion app for the VGM Game Engine",
+      "path": "resources/apps/GPIO/vgm_game_remote.fap",
+      "size": 19892
+    },
+    {
+      "alias": "video_game_module_console",
+      "name": "Video Game Module Console",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "JBlanked",
+      "description": "Flipper Zero console, handling game display rendering and input forwarding",
+      "path": "resources/apps/GPIO/video_game_module_console.fap",
+      "size": 23336
+    },
+    {
+      "alias": "water_sensor_reader",
+      "name": "Water Sensor reader",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "Matvey Strelov",
+      "description": "Reads an analog water sensor on GPIO pin C0 and shows the raw ADC value, voltage in mV, and a progress bar in real time.",
+      "path": "resources/apps/GPIO/water_sensor_reader.fap",
+      "size": 4200
+    },
+    {
+      "alias": "web_crawler",
+      "name": "Web Crawler",
+      "category": "GPIO",
+      "version": "1.0.1",
+      "author": "JBlanked",
+      "description": "Browse the web, fetch API data, and more.",
+      "path": "resources/apps/GPIO/web_crawler.fap",
+      "size": 60160
+    },
+    {
+      "alias": "wiegand_reader",
+      "name": "Wiegand Reader",
+      "category": "GPIO",
+      "version": "1.4",
+      "author": "Derek Jamison (@CodeAllNight)",
+      "description": "Application for reading and sending Wiegand signals. Connect D0, D1, GND wires to Flipper Zero to read signals.",
+      "path": "resources/apps/GPIO/wiegand_reader.fap",
+      "size": 21144
+    },
+    {
+      "alias": "wifi_internet_watch",
+      "name": "WiFi Internet Watch",
+      "category": "GPIO",
+      "version": "1.3",
+      "author": "Pavel Druzhinin",
+      "description": "Select a WiFi network and monitor internet availability through an ESP-AT, GhostESP, Marauder, Bruce or Black Magic devboard",
+      "path": "resources/apps/GPIO/wifi_internet_watch.fap",
+      "size": 28880
+    },
+    {
+      "alias": "wire_tester",
+      "name": "[GPIO] Wire Tester",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "@unixispower",
+      "description": "Beeps if a wire is continuous",
+      "path": "resources/apps/GPIO/wire_tester.fap",
+      "size": 3940
+    },
+    {
+      "alias": "wol_flipper",
+      "name": "WoL Flipper",
+      "category": "GPIO",
+      "version": "1.1",
+      "author": "keetsta",
+      "description": "Wake-on-LAN over the ESP32-S2 WiFi dev board, with a built in flasher",
+      "path": "resources/apps/GPIO/wol_flipper.fap",
+      "size": 747472
+    },
+    {
+      "alias": "ws2812b_tester_app",
+      "name": "[WS2812B] LED Tester",
+      "category": "GPIO",
+      "version": "1.9",
+      "author": "jamisonderek",
+      "description": "WS2812B LED Tester App.  This is intended to test that WS2812B LEDs are functioning correctly.",
+      "path": "resources/apps/GPIO/ws2812b_tester_app.fap",
+      "size": 11960
+    },
+    {
+      "alias": "xbox_postcode_reader",
+      "name": "Xbox POST Code Reader",
+      "category": "GPIO",
+      "version": "0.14",
+      "author": "",
+      "description": "Read Xbox boot POST codes over I2C and decode them offline",
+      "path": "resources/apps/GPIO/xbox_postcode_reader.fap",
+      "size": 71776
+    },
+    {
+      "alias": "yrm100x_pro",
+      "name": "YRM100X_PRO",
+      "category": "GPIO",
+      "version": "1.7",
+      "author": "@AlexeySmirnov74",
+      "description": "UHF RFID reader, writer, clone and tag toolkit.",
+      "path": "resources/apps/GPIO/yrm100x_pro.fap",
+      "size": 166028
+    },
+    {
+      "alias": "z5flip",
+      "name": "Z5Flip",
+      "category": "GPIO",
+      "version": "1.0",
+      "author": "Tobirg",
+      "description": "Z5Flip: IronLogic Z-5R key base editor",
+      "path": "resources/apps/GPIO/z5flip.fap",
+      "size": 53532
+    },
+    {
+      "alias": "zeitraffer",
+      "name": "Zeitraffer",
+      "category": "GPIO",
+      "version": "1.2",
+      "author": "",
+      "description": "Simple intervalometer/timelapse app",
+      "path": "resources/apps/GPIO/zeitraffer.fap",
+      "size": 11280
+    },
+    {
+      "alias": "zeromesh",
+      "name": "ZeroMesh",
+      "category": "GPIO",
+      "version": "3.0",
+      "author": "SAMS0N1TE",
+      "description": "Meshtastic client with offline vector maps, over serial or Bluetooth",
+      "path": "resources/apps/GPIO/zeromesh.fap",
+      "size": 119324
+    },
+    {
+      "alias": "4inrow",
+      "name": "4 in row",
+      "category": "Games",
+      "version": "1.3",
+      "author": "leo-need-more-coffee",
+      "description": "4 in row Game",
+      "path": "resources/apps/Games/4inrow.fap",
+      "size": 5780
+    },
+    {
+      "alias": "air_arkanoid",
+      "name": "Air Arkanoid",
+      "category": "Games",
+      "version": "1.1",
+      "author": "@DrZlo13",
+      "description": "Arkanoid game that supports the Video Game Module motion sensor",
+      "path": "resources/apps/Games/air_arkanoid.fap",
+      "size": 42400
+    },
+    {
+      "alias": "air_labyrinth",
+      "name": "Air Labyrinth",
+      "category": "Games",
+      "version": "0.1",
+      "author": "@CodeAllNight (MrDerekJamison)",
+      "description": "Labyrinth game v0.1 that supports the Video Game Module motion sensor.  Written by @CodeAllNight (https://youtube.com/MrDerekJamison/about)",
+      "path": "resources/apps/Games/air_labyrinth.fap",
+      "size": 29316
+    },
+    {
+      "alias": "apple_grabber",
+      "name": "Apple Grabber",
+      "category": "Games",
+      "version": "0.1",
+      "author": "Julio Rodriguez",
+      "description": "Apple grabber game, default mode is vertical",
+      "path": "resources/apps/Games/apple_grabber.fap",
+      "size": 6080
+    },
+    {
+      "alias": "arddrivin",
+      "name": "Ardudrivin",
+      "category": "Games",
+      "version": "1.0",
+      "author": "@apfxtech",
+      "description": "Race game ported to Flipper Zero.",
+      "path": "resources/apps/Games/arddrivin.fap",
+      "size": 29444
+    },
+    {
+      "alias": "ardugolf",
+      "name": "ArduGolf",
+      "category": "Games",
+      "version": "1.0",
+      "author": "@apfxtech",
+      "description": "3D mini-golf game ported to Flipper Zero.",
+      "path": "resources/apps/Games/ardugolf.fap",
+      "size": 55744
+    },
+    {
+      "alias": "arduventure",
+      "name": "Arduventure",
+      "category": "Games",
+      "version": "1.0",
+      "author": "@apfxtech",
+      "description": "A top-down action adventure ported to Flipper Zero.",
+      "path": "resources/apps/Games/arduventure.fap",
+      "size": 61004
+    },
+    {
+      "alias": "arkanoid",
+      "name": "Arkanoid",
+      "category": "Games",
+      "version": "1.3",
+      "author": "@xMasterX & @gotnull",
+      "description": "Arkanoid Game",
+      "path": "resources/apps/Games/arkanoid.fap",
+      "size": 5936
+    },
+    {
+      "alias": "asteroids",
+      "name": "Asteroids",
+      "category": "Games",
+      "version": "1.2",
+      "author": "@SimplyMinimal",
+      "description": "Asteroids game",
+      "path": "resources/apps/Games/asteroids.fap",
+      "size": 33824
+    },
+    {
+      "alias": "banana",
+      "name": "Banana",
+      "category": "Games",
+      "version": "0.4",
+      "author": "Marcin Sokołowski (@DrEverr)",
+      "description": "Banana. Everyone loves banana.",
+      "path": "resources/apps/Games/banana.fap",
+      "size": 6784
+    },
+    {
+      "alias": "beepback",
+      "name": "BEEPBACK",
+      "category": "Games",
+      "version": "1.0",
+      "author": "Tijnv50",
+      "description": "Simon-style memory game: five modes, changing rules, and a daily run every Flipper in the world plays the same.",
+      "path": "resources/apps/Games/beepback.fap",
+      "size": 48812
+    },
+    {
+      "alias": "bomberduck",
+      "name": "Bomberduck",
+      "category": "Games",
+      "version": "1.3",
+      "author": "@leo-need-more-coffee & @xMasterX",
+      "description": "Bomberduck(Bomberman) Game",
+      "path": "resources/apps/Games/bomberduck.fap",
+      "size": 12908
+    },
+    {
+      "alias": "bounce",
+      "name": "Bounce",
+      "category": "Games",
+      "version": "1.0",
+      "author": "Tom Varghese",
+      "description": "Nokia-style Bounce: roll, jump, collect every ring and reach the exit.",
+      "path": "resources/apps/Games/bounce.fap",
+      "size": 29500
+    },
+    {
+      "alias": "brainy",
+      "name": "Brainy",
+      "category": "Games",
+      "version": "1.1",
+      "author": "@deya-eldeen",
+      "description": "Classic Simon Says memory game. Follow the sequence of flashing buttons and sounds for as long as you can!",
+      "path": "resources/apps/Games/brainy.fap",
+      "size": 10308
+    },
+    {
+      "alias": "bzzbzz",
+      "name": "BzzBzz",
+      "category": "Games",
+      "version": "0.3",
+      "author": "Koray Er",
+      "description": "Haptic rhythm-matching game",
+      "path": "resources/apps/Games/bzzbzz.fap",
+      "size": 11860
+    },
+    {
+      "alias": "catacombs",
+      "name": "Catacombs Of The Damned",
+      "category": "Games",
+      "version": "2.2",
+      "author": "@apfxtech",
+      "description": "A first-person dungeon crawler ported to Flipper Zero.",
+      "path": "resources/apps/Games/catacombs.fap",
+      "size": 53904
+    },
+    {
+      "alias": "cell_lab",
+      "name": "Cell Lab",
+      "category": "Games",
+      "version": "0.4",
+      "author": "PilotOfAsuka",
+      "description": "A tiny pixel-world life simulator for Flipper Zero.",
+      "path": "resources/apps/Games/cell_lab.fap",
+      "size": 15296
+    },
+    {
+      "alias": "checkers",
+      "name": "Checkers",
+      "category": "Games",
+      "version": "1.0",
+      "author": "H4W9",
+      "description": "Checkers for Flipper",
+      "path": "resources/apps/Games/checkers.fap",
+      "size": 28520
+    },
+    {
+      "alias": "chess",
+      "name": "Chess",
+      "category": "Games",
+      "version": "1.12",
+      "author": "@xtruan",
+      "description": "Chess for Flipper",
+      "path": "resources/apps/Games/chess.fap",
+      "size": 62424
+    },
+    {
+      "alias": "cidr_challenge",
+      "name": "CIDR Challenge",
+      "category": "Games",
+      "version": "1.0",
+      "author": "Alastor",
+      "description": "IPv4 subnetting trainer for Flipper Zero",
+      "path": "resources/apps/Games/cidr_challenge.fap",
+      "size": 18184
+    },
+    {
+      "alias": "citybloxx",
+      "name": "City Bloxx",
+      "category": "Games",
+      "version": "1.0",
+      "author": "milk_cool",
+      "description": "A game based on City Bloxx",
+      "path": "resources/apps/Games/citybloxx.fap",
+      "size": 19668
+    },
+    {
+      "alias": "color_guess",
+      "name": "Color Guess",
+      "category": "Games",
+      "version": "1.6",
+      "author": "Leedave",
+      "description": "Color Guessing Game",
+      "path": "resources/apps/Games/color_guess.fap",
+      "size": 29324
+    },
+    {
+      "alias": "countdown",
+      "name": "CountDown",
+      "category": "Games",
+      "version": "1.0",
+      "author": "Oscar Rodriguez",
+      "description": "Solve target number from 6 numbers like the CountDown TV Show",
+      "path": "resources/apps/Games/countdown.fap",
+      "size": 6272
+    },
+    {
+      "alias": "cribbage_calc",
+      "name": "Cribbage Calc",
+      "category": "Games",
+      "version": "1.0",
+      "author": "Dylan Christiansen",
+      "description": "Quickly count a cribbage hand or crib",
+      "path": "resources/apps/Games/cribbage_calc.fap",
+      "size": 6908
+    },
+    {
+      "alias": "deadzone",
+      "name": "DeadZone",
+      "category": "Games",
+      "version": "0.2",
+      "author": "@retrooper",
+      "description": "Fight through tough challenges, dodge enemy fire, and avoid the falling obstacles to survive!",
+      "path": "resources/apps/Games/deadzone.fap",
+      "size": 71560
+    },
+    {
+      "alias": "dice_app",
+      "name": "Dice D&D",
+      "category": "Games",
+      "version": "1.3",
+      "author": "",
+      "description": "Dice rolling, types: Coin, d4, d6, d8, d10, d12, d20, d100",
+      "path": "resources/apps/Games/dice_app.fap",
+      "size": 22504
+    },
+    {
+      "alias": "digital_kaleidoscope",
+      "name": "Digital Kaleidoscope",
+      "category": "Games",
+      "version": "0.1.0",
+      "author": "J. Randall jr3d.co.uk",
+      "description": "Digital Kaleidoscope turns your Flipper Zero into a pocket-sized animated visualizer. Choose from four distinct kaleidoscope styles and adjust the pattern density on the fly.",
+      "path": "resources/apps/Games/digital_kaleidoscope.fap",
+      "size": 8188
+    },
+    {
+      "alias": "dolphin_dash",
+      "name": "Dolphin Dash",
+      "category": "Games",
+      "version": "0.1",
+      "author": "Rasul Kireev",
+      "description": "Chase bubbles and dodge the reef in three lanes.",
+      "path": "resources/apps/Games/dolphin_dash.fap",
+      "size": 5608
+    },
+    {
+      "alias": "doom",
+      "name": "DOOM",
+      "category": "Games",
+      "version": "1.5",
+      "author": "@xMasterX & @Svarich & @hedger (original code by @p4nic4ttack)",
+      "description": "Will it run Doom?",
+      "path": "resources/apps/Games/doom.fap",
+      "size": 48980
+    },
+    {
+      "alias": "dragotchi",
+      "name": "Dragotchi",
+      "category": "Games",
+      "version": "0.4.0",
+      "author": "MrModd (original), fork by willem",
+      "description": "Raise a dragon; hunt the airwaves",
+      "path": "resources/apps/Games/dragotchi.fap",
+      "size": 56644
+    },
+    {
+      "alias": "drifter",
+      "name": "Drifter",
+      "category": "Games",
+      "version": "0.2",
+      "author": "Jed Lejosne",
+      "description": "A boat game",
+      "path": "resources/apps/Games/drifter.fap",
+      "size": 9832
+    },
+    {
+      "alias": "eightball",
+      "name": "Magic 8-ball",
+      "category": "Games",
+      "version": "0.1",
+      "author": "Steven Quinn",
+      "description": "A simple Magic 8-ball",
+      "path": "resources/apps/Games/eightball.fap",
+      "size": 3860
+    },
+    {
+      "alias": "elementis_zeta",
+      "name": "Elementis Zeta",
+      "category": "Games",
+      "version": "1.0",
+      "author": "Daniel Jahziel",
+      "description": "Creature-collecting RPG with 4-level grayscale, 4 languages and an IR link",
+      "path": "resources/apps/Games/elementis_zeta.fap",
+      "size": 4691904
+    },
+    {
+      "alias": "fighterjet",
+      "name": "Fighter Jet",
+      "category": "Games",
+      "version": "0.1",
+      "author": "",
+      "description": "Fighter Jet game.",
+      "path": "resources/apps/Games/fighterjet.fap",
+      "size": 27348
+    },
+    {
+      "alias": "flappy_bird",
+      "name": "Flappy Bird",
+      "category": "Games",
+      "version": "1.3",
+      "author": "@DroomOne & @xMasterX",
+      "description": "Flappy Bird Game",
+      "path": "resources/apps/Games/flappy_bird.fap",
+      "size": 5700
+    },
+    {
+      "alias": "flight_assault",
+      "name": "Flight Assault",
+      "category": "Games",
+      "version": "0.4",
+      "author": "@evillero",
+      "description": "Flight Assault is a dynamic action game where players control a spacecraft engaged in combat against enemy ships approaching from different directions.",
+      "path": "resources/apps/Games/flight_assault.fap",
+      "size": 6168
+    },
+    {
+      "alias": "flipcraft",
+      "name": "Flipcraft",
+      "category": "Games",
+      "version": "2.8",
+      "author": "@apfxtech",
+      "description": "Flipcraft is a real voxel survival sandbox for Flipper Zero",
+      "path": "resources/apps/Games/flipcraft.fap",
+      "size": 124168
+    },
+    {
+      "alias": "flipper_avocado_zero",
+      "name": "Avocado Zero",
+      "category": "Games",
+      "version": "0.1.2",
+      "author": "Endika",
+      "description": "Avocado pit care sim: clean water, grow roots, avoid grime.",
+      "path": "resources/apps/Games/flipper_avocado_zero.fap",
+      "size": 11056
+    },
+    {
+      "alias": "flipper_gurpil",
+      "name": "Gurpil",
+      "category": "Games",
+      "version": "0.1.10",
+      "author": "Endika",
+      "description": "Endless side-scroller: pick your wheel shape, the terrain decides your speed.",
+      "path": "resources/apps/Games/flipper_gurpil.fap",
+      "size": 19072
+    },
+    {
+      "alias": "flipper_hero",
+      "name": "Flipper Hero",
+      "category": "Games",
+      "version": "1.4",
+      "author": "Mentoster",
+      "description": "Arrow Speed Game",
+      "path": "resources/apps/Games/flipper_hero.fap",
+      "size": 81416
+    },
+    {
+      "alias": "flipper_impostor_game",
+      "name": "Impostor Game",
+      "category": "Games",
+      "version": "0.1.3",
+      "author": "Endika",
+      "description": "Undercover-style party game: impostors get a hint, crew gets the secret word.",
+      "path": "resources/apps/Games/flipper_impostor_game.fap",
+      "size": 52612
+    },
+    {
+      "alias": "flipper_pong",
+      "name": "Pong",
+      "category": "Games",
+      "version": "1.4",
+      "author": "@nmrr & @SimplyMinimal",
+      "description": "Simple pong game",
+      "path": "resources/apps/Games/flipper_pong.fap",
+      "size": 4488
+    },
+    {
+      "alias": "flipper_trivia_zero",
+      "name": "Trivia Zero",
+      "category": "Games",
+      "version": "0.1.14",
+      "author": "Endika",
+      "description": "Bilingual flashcard trivia: random questions with reveal-on-OK, two languages shipped.",
+      "path": "resources/apps/Games/flipper_trivia_zero.fap",
+      "size": 88008
+    },
+    {
+      "alias": "flipper_tutu",
+      "name": "Tutu",
+      "category": "Games",
+      "version": "0.1.8",
+      "author": "Endika",
+      "description": "Sliding car puzzle (Rush Hour) with 100 levels of increasing difficulty.",
+      "path": "resources/apps/Games/flipper_tutu.fap",
+      "size": 15516
+    },
+    {
+      "alias": "flipperpose",
+      "name": "Flipper Poser",
+      "category": "Games",
+      "version": "1.0",
+      "author": "mrnullone",
+      "description": "A simple app to pose your flipper buddy for photos!",
+      "path": "resources/apps/Games/flipperpose.fap",
+      "size": 4288
+    },
+    {
+      "alias": "flipperzero_fnaf",
+      "name": "Five Nights at Flipper's",
+      "category": "Games",
+      "version": "1.3",
+      "author": "sillygir1",
+      "description": "Five Nights at Flipper's",
+      "path": "resources/apps/Games/flipperzero_fnaf.fap",
+      "size": 31272
+    },
+    {
+      "alias": "flippy_road",
+      "name": "Flippy Road",
+      "category": "Games",
+      "version": "1.1",
+      "author": "@rkilpadi",
+      "description": "Flippy Road Game",
+      "path": "resources/apps/Games/flippy_road.fap",
+      "size": 7960
+    },
+    {
+      "alias": "fliprogue",
+      "name": "FlipRogue",
+      "category": "Games",
+      "version": "1.2.2",
+      "author": "Abzac",
+      "description": "A tiny roguelike RPG for Flipper Zero: ASCII dungeons, charms, hazards, and monster trouble.",
+      "path": "resources/apps/Games/fliprogue.fap",
+      "size": 117244
+    },
+    {
+      "alias": "fortune_cookie",
+      "name": "Fortune Cookie",
+      "category": "Games",
+      "version": "0.1",
+      "author": "@evillero",
+      "description": "Get inspired with a random motivational quote or fortune each time you open the app.",
+      "path": "resources/apps/Games/fortune_cookie.fap",
+      "size": 5128
+    },
+    {
+      "alias": "fortune_spinner",
+      "name": "Fortune Spinner",
+      "category": "Games",
+      "version": "1.0",
+      "author": "Ugur",
+      "description": "Spin for YES, NO, or MAYBE",
+      "path": "resources/apps/Games/fortune_spinner.fap",
+      "size": 4416
+    },
+    {
+      "alias": "furious_birds",
+      "name": "Furious Birds",
+      "category": "Games",
+      "version": "1.1",
+      "author": "Dmitry Ermashev",
+      "description": "Furious Birds game",
+      "path": "resources/apps/Games/furious_birds.fap",
+      "size": 32156
+    },
+    {
+      "alias": "game15",
+      "name": "Game 15",
+      "category": "Games",
+      "version": "1.3",
+      "author": "@x27",
+      "description": "Logic Game",
+      "path": "resources/apps/Games/game15.fap",
+      "size": 9820
+    },
+    {
+      "alias": "game_2048",
+      "name": "2048",
+      "category": "Games",
+      "version": "1.6",
+      "author": "@eugene-kirzhanov",
+      "description": "Play the port of the 2048 game on Flipper Zero.",
+      "path": "resources/apps/Games/game_2048.fap",
+      "size": 11720
+    },
+    {
+      "alias": "game_connect_wires",
+      "name": "Connect Wires",
+      "category": "Games",
+      "version": "1.2",
+      "author": "@AlexTaran",
+      "description": "A famous puzzle game",
+      "path": "resources/apps/Games/game_connect_wires.fap",
+      "size": 11676
+    },
+    {
+      "alias": "game_hanoi_towers",
+      "name": "Hanoi Towers",
+      "category": "Games",
+      "version": "1.0",
+      "author": "@AlexTaran",
+      "description": "A puzzle game about moving tower of disks to another stick",
+      "path": "resources/apps/Games/game_hanoi_towers.fap",
+      "size": 11496
+    },
+    {
+      "alias": "game_vexed",
+      "name": "Vexed",
+      "category": "Games",
+      "version": "1.1",
+      "author": "Dominik Dzienia",
+      "description": "Vexed - classic Palm.OS puzzle game",
+      "path": "resources/apps/Games/game_vexed.fap",
+      "size": 123912
+    },
+    {
+      "alias": "gameoflife",
+      "name": "Game of Life",
+      "category": "Games",
+      "version": "1.3",
+      "author": "@tgxn (original by @itsyourbedtime)",
+      "description": "Life, is a cellular automaton devised by the British mathematician John Horton Conway in 1970.",
+      "path": "resources/apps/Games/gameoflife.fap",
+      "size": 3992
+    },
+    {
+      "alias": "grimoire",
+      "name": "Grimoire",
+      "category": "Games",
+      "version": "0.1",
+      "author": "rseufert",
+      "description": "A pendulum, a sigil, a talisman and a wand for the Flipper Zero",
+      "path": "resources/apps/Games/grimoire.fap",
+      "size": 56444
+    },
+    {
+      "alias": "guess_the_number",
+      "name": "Guess The Number",
+      "category": "Games",
+      "version": "1.2",
+      "author": "Prevo128",
+      "description": "Guess the computer's number, or let the computer guess yours.",
+      "path": "resources/apps/Games/guess_the_number.fap",
+      "size": 23072
+    },
+    {
+      "alias": "hangman",
+      "name": "Hangman",
+      "category": "Games",
+      "version": "1.4",
+      "author": "@bolknote",
+      "description": "Hangman for Flipper",
+      "path": "resources/apps/Games/hangman.fap",
+      "size": 94264
+    },
+    {
+      "alias": "hazke",
+      "name": "Hazke",
+      "category": "Games",
+      "version": "1.0",
+      "author": "REZOR",
+      "description": "Wireframe 3D space trading and combat across 16 star systems",
+      "path": "resources/apps/Games/hazke.fap",
+      "size": 166128
+    },
+    {
+      "alias": "heap_defence",
+      "name": "Heap Defence",
+      "category": "Games",
+      "version": "1.4",
+      "author": "@xMasterX (original implementation by @wquinoa & @Vedmein)",
+      "description": "Heap Defence game from hackathon (aka Stack Attack)",
+      "path": "resources/apps/Games/heap_defence.fap",
+      "size": 18228
+    },
+    {
+      "alias": "holdem",
+      "name": "Hold 'em",
+      "category": "Games",
+      "version": "1.1",
+      "author": "code-phreak",
+      "description": "Single-player Texas Hold'em with smart bots",
+      "path": "resources/apps/Games/holdem.fap",
+      "size": 41424
+    },
+    {
+      "alias": "ironwyrm",
+      "name": "IRONWYRM",
+      "category": "Games",
+      "version": "1.1.0",
+      "author": "Henry Gurney",
+      "description": "A turn-based modular mech fighting game",
+      "path": "resources/apps/Games/ironwyrm.fap",
+      "size": 16624
+    },
+    {
+      "alias": "jetpack_game",
+      "name": "Jetpack Game",
+      "category": "Games",
+      "version": "1.1",
+      "author": "@timstrasser",
+      "description": "Jetpack Game",
+      "path": "resources/apps/Games/jetpack_game.fap",
+      "size": 15448
+    },
+    {
+      "alias": "lanternfall",
+      "name": "Lanternfall",
+      "category": "Games",
+      "version": "1.0",
+      "author": "Dusk Engineering",
+      "description": "Lantern-lit action RPG: procedural island, villages, day and night, storms.",
+      "path": "resources/apps/Games/lanternfall.fap",
+      "size": 59884
+    },
+    {
+      "alias": "laser_tag",
+      "name": "Laser Tag",
+      "category": "Games",
+      "version": "2.3",
+      "author": "@RocketGod-git & @jamisonderek",
+      "description": "Laser Tag game for Flipper Zero",
+      "path": "resources/apps/Games/laser_tag.fap",
+      "size": 24004
+    },
+    {
+      "alias": "lettercade",
+      "name": "Lettercade",
+      "category": "Games",
+      "version": "1.0",
+      "author": "andreimagic",
+      "description": "ASCII Arcade: Letters Rain, Snake Letters and Tennis Letters.",
+      "path": "resources/apps/Games/lettercade.fap",
+      "size": 24160
+    },
+    {
+      "alias": "lifecounter",
+      "name": "Lifecounter",
+      "category": "Games",
+      "version": "1.0",
+      "author": "@antsy",
+      "description": "Life tracker for collectible card games such as Flesh and Blood, Magic the Gathering, Sorcery, Lorcana etc.",
+      "path": "resources/apps/Games/lifecounter.fap",
+      "size": 13176
+    },
+    {
+      "alias": "mandelbrotset",
+      "name": "Mandelbrot Set",
+      "category": "Games",
+      "version": "1.3",
+      "author": "@Possibly-Matt",
+      "description": "The Mandelbrot set is the set of all so-called (complex) numbers that meet Mandelbrots simple arithmetic criterion.",
+      "path": "resources/apps/Games/mandelbrotset.fap",
+      "size": 3248
+    },
+    {
+      "alias": "matagotchi",
+      "name": "Matagotchi",
+      "category": "Games",
+      "version": "1.0",
+      "author": "MrModd",
+      "description": "Tamagotchi like game",
+      "path": "resources/apps/Games/matagotchi.fap",
+      "size": 41300
+    },
+    {
+      "alias": "minesweeper_redux",
+      "name": "Mine Sweeper",
+      "category": "Games",
+      "version": "1.7",
+      "author": "Alexander Rodriguez",
+      "description": "Flipper Zero Minesweeper Implementation",
+      "path": "resources/apps/Games/minesweeper_redux.fap",
+      "size": 62684
+    },
+    {
+      "alias": "montyhall",
+      "name": "Monty Hall",
+      "category": "Games",
+      "version": "1.3",
+      "author": "@DevMilanIan",
+      "description": "Monty Hall asks you to guess which closed door a prize is behind.",
+      "path": "resources/apps/Games/montyhall.fap",
+      "size": 5912
+    },
+    {
+      "alias": "moon_lander",
+      "name": "Moon Lander",
+      "category": "Games",
+      "version": "1.0",
+      "author": "FToThe3rdPower",
+      "description": "Moon landing game, with tilt controls for the Video Game Module",
+      "path": "resources/apps/Games/moon_lander.fap",
+      "size": 47424
+    },
+    {
+      "alias": "morse_trainer",
+      "name": "Morse Trainer",
+      "category": "Games",
+      "version": "1.0",
+      "author": "Baris Mert",
+      "description": "Learn Morse code from zero through progressive levels",
+      "path": "resources/apps/Games/morse_trainer.fap",
+      "size": 32892
+    },
+    {
+      "alias": "myblab",
+      "name": "Mystic Balloon",
+      "category": "Games",
+      "version": "2.0",
+      "author": "@apfxtech",
+      "description": "A simple fly-platformer where the character hovers through levels using balloons, ported to Flipper Zero.",
+      "path": "resources/apps/Games/myblab.fap",
+      "size": 43512
+    },
+    {
+      "alias": "nupogodi",
+      "name": "Nu pogodi",
+      "category": "Games",
+      "version": "1.3",
+      "author": "",
+      "description": "Elektronika IM-02 - Nu, Pogodi!",
+      "path": "resources/apps/Games/nupogodi.fap",
+      "size": 17036
+    },
+    {
+      "alias": "nw_crawl",
+      "name": "NW Crawl",
+      "category": "Games",
+      "version": "0.4",
+      "author": "rseufert",
+      "description": "Tiny roguelike: walk the alphabet streets of NW Portland to the Witch's Castle",
+      "path": "resources/apps/Games/nw_crawl.fap",
+      "size": 27888
+    },
+    {
+      "alias": "optimal_blackjack",
+      "name": "Optimal Blackjack",
+      "category": "Games",
+      "version": "1.0",
+      "author": "Optimal Blackjack",
+      "description": "Blackjack basic-strategy and card-counting trainer. Your score is how often you match basic strategy, not money.",
+      "path": "resources/apps/Games/optimal_blackjack.fap",
+      "size": 49636
+    },
+    {
+      "alias": "paint",
+      "name": "Paint",
+      "category": "Games",
+      "version": "1.3",
+      "author": "@n-o-T-I-n-s-a-n-e",
+      "description": "A basic Paint app, Click Ok to draw dot, hold Ok to enable drawing continuously, hold Back to clear the screen",
+      "path": "resources/apps/Games/paint.fap",
+      "size": 3020
+    },
+    {
+      "alias": "pinball0",
+      "name": "Pinball0",
+      "category": "Games",
+      "version": "0.5.2",
+      "author": "Roberto De Feo",
+      "description": "Pinball game",
+      "path": "resources/apps/Games/pinball0.fap",
+      "size": 101348
+    },
+    {
+      "alias": "pixel_rps",
+      "name": "Rock Paper Scissors",
+      "category": "Games",
+      "version": "1.0",
+      "author": "Ugur",
+      "description": "Play rock, paper, or scissors",
+      "path": "resources/apps/Games/pixel_rps.fap",
+      "size": 5412
+    },
+    {
+      "alias": "pod",
+      "name": "Pod",
+      "category": "Games",
+      "version": "1.0",
+      "author": "thecoolguy2001",
+      "description": "Meet other Flippers over sub-GHz, log encounters and battle them.",
+      "path": "resources/apps/Games/pod.fap",
+      "size": 25316
+    },
+    {
+      "alias": "portal_putt",
+      "name": "Portal Putt",
+      "category": "Games",
+      "version": "0.1",
+      "author": "rseufert",
+      "description": "Fantasy and sci-fi minigolf: nine holes of portals, gravity wells, lava and dragons",
+      "path": "resources/apps/Games/portal_putt.fap",
+      "size": 27364
+    },
+    {
+      "alias": "princeofarabia",
+      "name": "Prince Of Arabia",
+      "category": "Games",
+      "version": "1.0",
+      "author": "@apfxtech",
+      "description": "Escape the dungeons and free the princess!",
+      "path": "resources/apps/Games/princeofarabia.fap",
+      "size": 754912
+    },
+    {
+      "alias": "quadrastic",
+      "name": "Quadrastic",
+      "category": "Games",
+      "version": "1.0",
+      "author": "@ivanbarsukov",
+      "description": "Quadrastic is a simple addicting game inspired by the Arduboy game of the same name",
+      "path": "resources/apps/Games/quadrastic.fap",
+      "size": 42444
+    },
+    {
+      "alias": "questions",
+      "name": "Questions",
+      "category": "Games",
+      "version": "1.1",
+      "author": "@nikilark",
+      "description": "Questions to better know each other",
+      "path": "resources/apps/Games/questions.fap",
+      "size": 85544
+    },
+    {
+      "alias": "race_game",
+      "name": "Race Game",
+      "category": "Games",
+      "version": "1.0",
+      "author": "mrc19056",
+      "description": "3-lane racing game with power-ups, combos, and night mode",
+      "path": "resources/apps/Games/race_game.fap",
+      "size": 11448
+    },
+    {
+      "alias": "racegame",
+      "name": "Race",
+      "category": "Games",
+      "version": "1.3",
+      "author": "@zyuhel",
+      "description": "Race game inspired by Race game in BrickGame 9999 in 1.",
+      "path": "resources/apps/Games/racegame.fap",
+      "size": 4972
+    },
+    {
+      "alias": "racso_sokoban",
+      "name": "Sokoban",
+      "category": "Games",
+      "version": "1.6",
+      "author": "Racso",
+      "description": "Sokoban on Flipper Zero. Solve your path to victory!",
+      "path": "resources/apps/Games/racso_sokoban.fap",
+      "size": 64148
+    },
+    {
+      "alias": "racso_ultimate_tic_tac_toe",
+      "name": "Ultimate Tic-Tac-Toe",
+      "category": "Games",
+      "version": "1.1",
+      "author": "Racso",
+      "description": "Ultimate Tic-Tac-Toe: play on a big board, where each square is a Tic-Tac-Toe board itself!",
+      "path": "resources/apps/Games/racso_ultimate_tic_tac_toe.fap",
+      "size": 16040
+    },
+    {
+      "alias": "racso_zero",
+      "name": "ZERO!",
+      "category": "Games",
+      "version": "1.4",
+      "author": "Racso",
+      "description": "ZERO! Get rid of all your cards before your opponents do!",
+      "path": "resources/apps/Games/racso_zero.fap",
+      "size": 25776
+    },
+    {
+      "alias": "random_decision_maker",
+      "name": "Decision Maker",
+      "category": "Games",
+      "version": "1.0",
+      "author": "jacki",
+      "description": "Spin a roulette to pick a random option for you.",
+      "path": "resources/apps/Games/random_decision_maker.fap",
+      "size": 7588
+    },
+    {
+      "alias": "reaction",
+      "name": "Reaction test",
+      "category": "Games",
+      "version": "1.3",
+      "author": "@Milk-Cool",
+      "description": "A simple reaction test game",
+      "path": "resources/apps/Games/reaction.fap",
+      "size": 3904
+    },
+    {
+      "alias": "reaction_time",
+      "name": "Reaction Time",
+      "category": "Games",
+      "version": "1.0",
+      "author": "luvrltop",
+      "description": "App to test user response time",
+      "path": "resources/apps/Games/reaction_time.fap",
+      "size": 5192
+    },
+    {
+      "alias": "reversi",
+      "name": "Reversi",
+      "category": "Games",
+      "version": "1.4",
+      "author": "@dimat",
+      "description": "Reversi game, the game controls should be intuitive. Longs press on OK opens the menu to start a new game.",
+      "path": "resources/apps/Games/reversi.fap",
+      "size": 7928
+    },
+    {
+      "alias": "rock_paper_scissors",
+      "name": "Rock Paper Scissors",
+      "category": "Games",
+      "version": "1.5",
+      "author": "",
+      "description": "Play the rock-paper-scissors game with your friends using the Flipper Zero Sub-GHz radio!",
+      "path": "resources/apps/Games/rock_paper_scissors.fap",
+      "size": 35776
+    },
+    {
+      "alias": "roots_of_life",
+      "name": "Roots of Life",
+      "category": "Games",
+      "version": "1.4",
+      "author": "@Xorboo",
+      "description": "A zen-puzzle game for FlipperZero, puzzle made on GlobalGameJam23 (theme: Roots)",
+      "path": "resources/apps/Games/roots_of_life.fap",
+      "size": 8772
+    },
+    {
+      "alias": "roulette",
+      "name": "Roulette",
+      "category": "Games",
+      "version": "1.0",
+      "author": "thecoolguy2001",
+      "description": "Six-chamber revolver roulette with TRNG spins, haptics and sound.",
+      "path": "resources/apps/Games/roulette.fap",
+      "size": 17628
+    },
+    {
+      "alias": "rubiks_cube_scrambler",
+      "name": "Rubik's Cube Scrambler",
+      "category": "Games",
+      "version": "1.4",
+      "author": "@RaZeSloth",
+      "description": "App generates random moves to scramble a Rubik's cube.",
+      "path": "resources/apps/Games/rubiks_cube_scrambler.fap",
+      "size": 4972
+    },
+    {
+      "alias": "scorched_tanks",
+      "name": "Scorched Tanks",
+      "category": "Games",
+      "version": "1.4",
+      "author": "@jasniec",
+      "description": "A Flipper Zero game inspired by scorched earth",
+      "path": "resources/apps/Games/scorched_tanks.fap",
+      "size": 13992
+    },
+    {
+      "alias": "slotmachine",
+      "name": "Slot Machine",
+      "category": "Games",
+      "version": "1.4",
+      "author": "@Daniel-dev-s",
+      "description": "Simple Slots simulator game",
+      "path": "resources/apps/Games/slotmachine.fap",
+      "size": 12452
+    },
+    {
+      "alias": "snake20",
+      "name": "Snake 2.0",
+      "category": "Games",
+      "version": "2.4",
+      "author": "@Willzvul",
+      "description": "Advanced Snake Game (Remake of original Snake)",
+      "path": "resources/apps/Games/snake20.fap",
+      "size": 10276
+    },
+    {
+      "alias": "solitaire",
+      "name": "Solitaire",
+      "category": "Games",
+      "version": "2.0.2",
+      "author": "doofy-dev",
+      "description": "Klondike Solitaire card game",
+      "path": "resources/apps/Games/solitaire.fap",
+      "size": 44700
+    },
+    {
+      "alias": "spaceimpactii985e",
+      "name": "Space Impact II",
+      "category": "Games",
+      "version": "1.0.2",
+      "author": "Eero Prittinen",
+      "description": "Space Impact II clone",
+      "path": "resources/apps/Games/spaceimpactii985e.fap",
+      "size": 31220
+    },
+    {
+      "alias": "spectre",
+      "name": "Spectre",
+      "category": "Games",
+      "version": "0.1",
+      "author": "rseufert",
+      "description": "Ghost hunting kit: EMF meter, spirit box, spirit voice and radar",
+      "path": "resources/apps/Games/spectre.fap",
+      "size": 26572
+    },
+    {
+      "alias": "stack_attack",
+      "name": "Stack Attack",
+      "category": "Games",
+      "version": "1.0",
+      "author": "@Negenii",
+      "description": "Push crates, fill rows, don't get crushed. A remake of the legendary Siemens mobile game",
+      "path": "resources/apps/Games/stack_attack.fap",
+      "size": 22700
+    },
+    {
+      "alias": "stack_game",
+      "name": "Stack",
+      "category": "Games",
+      "version": "1.0",
+      "author": "bergr22",
+      "description": "Classic skill and timing game where you layer falling blocks to build the highest tower.",
+      "path": "resources/apps/Games/stack_game.fap",
+      "size": 9472
+    },
+    {
+      "alias": "stratahero",
+      "name": "Stratagem Hero",
+      "category": "Games",
+      "version": "1.0.1",
+      "author": "Maxim Kulkin",
+      "description": "Helldivers 2 Stratagem Hero game for Flipper Zero",
+      "path": "resources/apps/Games/stratahero.fap",
+      "size": 93444
+    },
+    {
+      "alias": "sudoku",
+      "name": "Sudoku",
+      "category": "Games",
+      "version": "1.2",
+      "author": "@profelis",
+      "description": "Sudoku game",
+      "path": "resources/apps/Games/sudoku.fap",
+      "size": 8476
+    },
+    {
+      "alias": "swimmy_fish",
+      "name": "Swimmy Fish",
+      "category": "Games",
+      "version": "3.0",
+      "author": "Invizabel",
+      "description": "A game about a fish",
+      "path": "resources/apps/Games/swimmy_fish.fap",
+      "size": 6992
+    },
+    {
+      "alias": "t_rex_runner",
+      "name": "T-Rex runner",
+      "category": "Games",
+      "version": "1.5",
+      "author": "@Rrycbarm",
+      "description": "Play the port of the Chrome browser T-Rex game on your Flipper Zero.",
+      "path": "resources/apps/Games/t_rex_runner.fap",
+      "size": 5524
+    },
+    {
+      "alias": "tarot",
+      "name": "Tarot",
+      "category": "Games",
+      "version": "0.2",
+      "author": "pionaiki & tihyltew",
+      "description": "Tarot spread for Flipper Zero",
+      "path": "resources/apps/Games/tarot.fap",
+      "size": 29096
+    },
+    {
+      "alias": "tetris",
+      "name": "Tetris",
+      "category": "Games",
+      "version": "1.7",
+      "author": "@xMasterX & @jeffplang & @noiob",
+      "description": "Tetris Game",
+      "path": "resources/apps/Games/tetris.fap",
+      "size": 8200
+    },
+    {
+      "alias": "tictactoe",
+      "name": "Tic Tac Toe",
+      "category": "Games",
+      "version": "1.3",
+      "author": "@xMasterX & @gotnull",
+      "description": "Tic Tac Toe game, for 2 players, play on one device",
+      "path": "resources/apps/Games/tictactoe.fap",
+      "size": 5444
+    },
+    {
+      "alias": "twentyq",
+      "name": "20 Questions",
+      "category": "Games",
+      "version": "1.0",
+      "author": "Cheesedog223",
+      "description": "Think of anything. Your Flipper guesses it in 20 questions. Fully offline.",
+      "path": "resources/apps/Games/twentyq.fap",
+      "size": 142000
+    },
+    {
+      "alias": "umpire_indicator",
+      "name": "Umpire Indicator",
+      "category": "Games",
+      "version": "0.1",
+      "author": "@RocketGod-git",
+      "description": "Baseball and Softball balls, strikes, and outs tracker for umpires",
+      "path": "resources/apps/Games/umpire_indicator.fap",
+      "size": 3520
+    },
+    {
+      "alias": "videopoker",
+      "name": "Video Poker",
+      "category": "Games",
+      "version": "1.3",
+      "author": "@PixlEmly",
+      "description": "Video poker is a casino game based on five-card draw poker",
+      "path": "resources/apps/Games/videopoker.fap",
+      "size": 11684
+    },
+    {
+      "alias": "volorsavanna",
+      "name": "Volor Savanna",
+      "category": "Games",
+      "version": "1.0",
+      "author": "Invizabel",
+      "description": "A text adventure game",
+      "path": "resources/apps/Games/volorsavanna.fap",
+      "size": 35856
+    },
+    {
+      "alias": "wave",
+      "name": "Wave",
+      "category": "Games",
+      "version": "0.2",
+      "author": "sergo",
+      "description": "AI generated game that replicates gameplay for a wave from Geometry Dash",
+      "path": "resources/apps/Games/wave.fap",
+      "size": 32528
+    },
+    {
+      "alias": "wolfenduino",
+      "name": "Wolfenduino",
+      "category": "Games",
+      "version": "1.0",
+      "author": "@apfxtech",
+      "description": "Wolfenduino is a demake of id Software's Wolfenstein 3D originally created for the Arduboy FX and ported to Flipper Zero.",
+      "path": "resources/apps/Games/wolfenduino.fap",
+      "size": 328036
+    },
+    {
+      "alias": "xyz_vh8t_slots",
+      "name": "Slots",
+      "category": "Games",
+      "version": "1.0",
+      "author": "vh8t",
+      "description": "81-way slot machine",
+      "path": "resources/apps/Games/xyz_vh8t_slots.fap",
+      "size": 11564
+    },
+    {
+      "alias": "yatzee",
+      "name": "Yatzee",
+      "category": "Games",
+      "version": "1.3",
+      "author": "@emfleak",
+      "description": "Yahtzee game",
+      "path": "resources/apps/Games/yatzee.fap",
+      "size": 10204
+    },
+    {
+      "alias": "yulia_cats",
+      "name": "Yulia's Cats",
+      "category": "Games",
+      "version": "0.8",
+      "author": "rseufert",
+      "description": "Cozy virtual pet: Yulia and her cats Nugget and Baby",
+      "path": "resources/apps/Games/yulia_cats.fap",
+      "size": 122844
+    },
+    {
+      "alias": "zombiez",
+      "name": "Zombiez",
+      "category": "Games",
+      "version": "1.3",
+      "author": "@DevMilanIan & @xMasterX, (original By @Dooskington)",
+      "description": "Defend your walls from the zombies",
+      "path": "resources/apps/Games/zombiez.fap",
+      "size": 5504
+    },
+    {
+      "alias": "ac_fujitsu_general_indoor_ir_remote",
+      "name": "AC Fujitsu General Remote",
+      "category": "Infrared",
+      "version": "1.0",
+      "author": "Z. Nikolov",
+      "description": "Remote Control for Indoor AC Fujitsu General ASHG12KPCE. Check the details for compatibillity with other ACs",
+      "path": "resources/apps/Infrared/ac_fujitsu_general_indoor_ir_remote.fap",
+      "size": 25212
+    },
+    {
+      "alias": "daikin64_ac_remote",
+      "name": "Daikin64 AC Remote",
+      "category": "Infrared",
+      "version": "0.1",
+      "author": "mrcalifornium",
+      "description": "Daikin64 APGS02-compatible AC remote",
+      "path": "resources/apps/Infrared/daikin64_ac_remote.fap",
+      "size": 12560
+    },
+    {
+      "alias": "flame_rng",
+      "name": "Flipper Flame RNG",
+      "category": "Infrared",
+      "version": "0.3",
+      "author": "OrionW06",
+      "description": "An RNG intended for use with flames and other IR sources.",
+      "path": "resources/apps/Infrared/flame_rng.fap",
+      "size": 5364
+    },
+    {
+      "alias": "flipirfreq",
+      "name": "FlipIRFreq",
+      "category": "Infrared",
+      "version": "0.2",
+      "author": "",
+      "description": "Send IR in carrier or low-frequency pulse modes with adjustable frequency, duty cycle, and output.",
+      "path": "resources/apps/Infrared/flipirfreq.fap",
+      "size": 8296
+    },
+    {
+      "alias": "flipper_share_ir",
+      "name": "Flipper Share IR",
+      "category": "Infrared",
+      "version": "1.5",
+      "author": "@lomalkin",
+      "description": "Direct file transfer between flippers via IR",
+      "path": "resources/apps/Infrared/flipper_share_ir.fap",
+      "size": 39688
+    },
+    {
+      "alias": "flipper_tv_remote",
+      "name": "TV Remote",
+      "category": "Infrared",
+      "version": "1.1",
+      "author": "@jmanion0139",
+      "description": "Record TV remote buttons and use Flipper as a TV remote",
+      "path": "resources/apps/Infrared/flipper_tv_remote.fap",
+      "size": 28004
+    },
+    {
+      "alias": "flipper_xremote",
+      "name": "XRemote",
+      "category": "Infrared",
+      "version": "1.4",
+      "author": "@kala13x",
+      "description": "Advanced infrared remote application",
+      "path": "resources/apps/Infrared/flipper_xremote.fap",
+      "size": 66124
+    },
+    {
+      "alias": "hitachi_ac_remote",
+      "name": "Hitachi AC Remote",
+      "category": "Infrared",
+      "version": "1.1",
+      "author": "",
+      "description": "Hitachi Air Conditioner remote controller",
+      "path": "resources/apps/Infrared/hitachi_ac_remote.fap",
+      "size": 42480
+    },
+    {
+      "alias": "htw_ac_remote",
+      "name": "HTW AC Remote",
+      "category": "Infrared",
+      "version": "1.2",
+      "author": "sokogen",
+      "description": "HTW air conditioner IR remote control",
+      "path": "resources/apps/Infrared/htw_ac_remote.fap",
+      "size": 47024
+    },
+    {
+      "alias": "infrafi",
+      "name": "InfraFi",
+      "category": "Infrared",
+      "version": "2.0",
+      "author": "amd989",
+      "description": "Transmit WiFi credentials via IR to a Linux server",
+      "path": "resources/apps/Infrared/infrafi.fap",
+      "size": 45508
+    },
+    {
+      "alias": "ir_builder",
+      "name": "IR Builder",
+      "category": "Infrared",
+      "version": "3.2",
+      "author": "@sanoobis",
+      "description": "Create saved TV remotes from Universal Remote signal positions.",
+      "path": "resources/apps/Infrared/ir_builder.fap",
+      "size": 397324
+    },
+    {
+      "alias": "ir_intervalometer",
+      "name": "Intervalometer",
+      "category": "Infrared",
+      "version": "2.2",
+      "author": "@Nitepone",
+      "description": "Intervalometer for Canon, Nikon, and Sony cameras. Uses IR shutter release.",
+      "path": "resources/apps/Infrared/ir_intervalometer.fap",
+      "size": 8260
+    },
+    {
+      "alias": "ir_raw_edit",
+      "name": "IR RAW Edit",
+      "category": "Infrared",
+      "version": "1.0",
+      "author": "Lechnio",
+      "description": "A tiny on-device waveform editor for Flipper Zero that trims, decodes and merges infrared .ir signals.",
+      "path": "resources/apps/Infrared/ir_raw_edit.fap",
+      "size": 33820
+    },
+    {
+      "alias": "ir_scope",
+      "name": "IR Scope",
+      "category": "Infrared",
+      "version": "1.4",
+      "author": "@kallanreed",
+      "description": "App allows to see incoming IR signals.",
+      "path": "resources/apps/Infrared/ir_scope.fap",
+      "size": 4592
+    },
+    {
+      "alias": "irpad",
+      "name": "IR Pad",
+      "category": "Infrared",
+      "version": "1.0",
+      "author": "tbelbek",
+      "description": "Customizable portrait IR remote with an on-device editor.",
+      "path": "resources/apps/Infrared/irpad.fap",
+      "size": 26636
+    },
+    {
+      "alias": "lasko_automator",
+      "name": "Lasko 2519 Timer",
+      "category": "Infrared",
+      "version": "1.0",
+      "author": "LN4CY",
+      "description": "Automates Lasko 2519 fans with a configurable ON/OFF timer cycle.",
+      "path": "resources/apps/Infrared/lasko_automator.fap",
+      "size": 5088
+    },
+    {
+      "alias": "lidar_emulator",
+      "name": "LIDAR Emulator",
+      "category": "Infrared",
+      "version": "0.2",
+      "author": "regaly",
+      "description": "This app can be used to emulate infrared signals of different LIDARs.",
+      "path": "resources/apps/Infrared/lidar_emulator.fap",
+      "size": 12968
+    },
+    {
+      "alias": "midea_ac_remote",
+      "name": "Midea AC Remote",
+      "category": "Infrared",
+      "version": "1.0",
+      "author": "",
+      "description": "Midea Electric Air Conditioner remote control",
+      "path": "resources/apps/Infrared/midea_ac_remote.fap",
+      "size": 27456
+    },
+    {
+      "alias": "miele_scout",
+      "name": "Miele Scout RX2",
+      "category": "Infrared",
+      "version": "1.0",
+      "author": "Kalle H. Väravas",
+      "description": "Remote control for Miele Scout RX2 robot vacuum with Drive and Menu modes",
+      "path": "resources/apps/Infrared/miele_scout.fap",
+      "size": 4812
+    },
+    {
+      "alias": "mitsubishi_ac_remote",
+      "name": "Mitsubishi AC Remote",
+      "category": "Infrared",
+      "version": "1.0",
+      "author": "",
+      "description": "Mitsubishi Electric Air Conditioner remote control",
+      "path": "resources/apps/Infrared/mitsubishi_ac_remote.fap",
+      "size": 25616
+    },
+    {
+      "alias": "mitsubishi_ac_remote_new_protocol",
+      "name": "Mitsubishi AC Remote(New)",
+      "category": "Infrared",
+      "version": "1.0",
+      "author": "Str4ch",
+      "description": "Mitsubishi AC Remote for newer models",
+      "path": "resources/apps/Infrared/mitsubishi_ac_remote_new_protocol.fap",
+      "size": 25336
+    },
+    {
+      "alias": "onkyo_remote",
+      "name": "Onkyo Remote",
+      "category": "Infrared",
+      "version": "1.0",
+      "author": "gergely-xyz",
+      "description": "IR remote for the Onkyo GX-30ARC",
+      "path": "resources/apps/Infrared/onkyo_remote.fap",
+      "size": 8876
+    },
+    {
+      "alias": "pause_timer",
+      "name": "Pause Timer",
+      "category": "Infrared",
+      "version": "1.0",
+      "author": "",
+      "description": "Pause your show when the ad break ends",
+      "path": "resources/apps/Infrared/pause_timer.fap",
+      "size": 16392
+    },
+    {
+      "alias": "polk_magnifimini_remote",
+      "name": "Polk MagnifiMini Remote",
+      "category": "Infrared",
+      "version": "1.0",
+      "author": "",
+      "description": "IR remote for the Polk MagnifiMini soundbar",
+      "path": "resources/apps/Infrared/polk_magnifimini_remote.fap",
+      "size": 11184
+    },
+    {
+      "alias": "roku_app",
+      "name": "Roku App",
+      "category": "Infrared",
+      "version": "1.0",
+      "author": "Sifi11",
+      "description": "Control your Roku TV from one interface",
+      "path": "resources/apps/Infrared/roku_app.fap",
+      "size": 5456
+    },
+    {
+      "alias": "samsung_ac_remote",
+      "name": "Samsung AC Remote",
+      "category": "Infrared",
+      "version": "1.0",
+      "author": "@dappermint",
+      "description": "Samsung Electric Air Conditioner remote control",
+      "path": "resources/apps/Infrared/samsung_ac_remote.fap",
+      "size": 23856
+    },
+    {
+      "alias": "tama_connect",
+      "name": "TamaConnect",
+      "category": "Infrared",
+      "version": "1.0",
+      "author": "sp2013",
+      "description": "Infrared companion for virtual pet devices",
+      "path": "resources/apps/Infrared/tama_connect.fap",
+      "size": 19900
+    },
+    {
+      "alias": "tamagometer_companion",
+      "name": "Tamagometer",
+      "category": "Infrared",
+      "version": "0.3",
+      "author": "zacharesmer",
+      "description": "Talk to your Tamagotchi Connection (2024) with the tamagometer website and your Flipper",
+      "path": "resources/apps/Infrared/tamagometer_companion.fap",
+      "size": 5568
+    },
+    {
+      "alias": "timed_remote",
+      "name": "Timed Remote",
+      "category": "Infrared",
+      "version": "0.1",
+      "author": "A. Damsgaard",
+      "description": "Send IR commands after timed duration.",
+      "path": "resources/apps/Infrared/timed_remote.fap",
+      "size": 41072
+    },
+    {
+      "alias": "xbox_controller",
+      "name": "Xbox Controller",
+      "category": "Infrared",
+      "version": "1.5",
+      "author": "@gebeto",
+      "description": "Infrared remote control for Xbox One",
+      "path": "resources/apps/Infrared/xbox_controller.fap",
+      "size": 9832
+    },
+    {
+      "alias": "xremote",
+      "name": "Cross Remote",
+      "category": "Infrared",
+      "version": "3.5",
+      "author": "Leedave",
+      "description": "One-Click, sends multiple commands",
+      "path": "resources/apps/Infrared/xremote.fap",
+      "size": 76752
+    },
+    {
+      "alias": "ai_composer",
+      "name": "AI Composer",
+      "category": "Media",
+      "version": "1.0",
+      "author": "TheProductAgency",
+      "description": "A tiny neural network that writes new melodies on the Flipper",
+      "path": "resources/apps/Media/ai_composer.fap",
+      "size": 59112
+    },
+    {
+      "alias": "atm",
+      "name": "ATM player",
+      "category": "Media",
+      "version": "1.0",
+      "author": "@apfxtech",
+      "description": "ATM player",
+      "path": "resources/apps/Media/atm.fap",
+      "size": 32716
+    },
+    {
+      "alias": "bible_bsb",
+      "name": "Bible [BSB]",
+      "category": "Media",
+      "version": "1.2",
+      "author": "dpshde",
+      "description": "Browse and save BSB scripture passages with route.bible NFC sharing",
+      "path": "resources/apps/Media/bible_bsb.fap",
+      "size": 2365756
+    },
+    {
+      "alias": "bpm_tapper",
+      "name": "BPM Tapper",
+      "category": "Media",
+      "version": "1.3",
+      "author": "@panki27",
+      "description": "Tap center button to measure BPM",
+      "path": "resources/apps/Media/bpm_tapper.fap",
+      "size": 7060
+    },
+    {
+      "alias": "dvd_screensaver",
+      "name": "DVD Screensaver",
+      "category": "Media",
+      "version": "1.1",
+      "author": "shantih19",
+      "description": "DVD Screensaver clone",
+      "path": "resources/apps/Media/dvd_screensaver.fap",
+      "size": 2976
+    },
+    {
+      "alias": "ear_trainer",
+      "name": "Ear Trainer",
+      "category": "Media",
+      "version": "1.1",
+      "author": "Baris Mert",
+      "description": "Learn intervals, chords and scales by ear",
+      "path": "resources/apps/Media/ear_trainer.fap",
+      "size": 32980
+    },
+    {
+      "alias": "executor_keychain",
+      "name": "Flipper Keyller",
+      "category": "Media",
+      "version": "0.1",
+      "author": "Esteban Fuentealba",
+      "description": "Flipper Keyller is an app for the Flipper Zero that emulates the iconic sounds of the classic 80s keychain.",
+      "path": "resources/apps/Media/executor_keychain.fap",
+      "size": 6172
+    },
+    {
+      "alias": "flippiano",
+      "name": "FlipPiano",
+      "category": "Media",
+      "version": "1.0",
+      "author": "bergrfpv",
+      "description": "14-key 2-octave mini piano app with frequency display and volume controls.",
+      "path": "resources/apps/Media/flippiano.fap",
+      "size": 6276
+    },
+    {
+      "alias": "flizzer_tracker",
+      "name": "Flizzer Tracker",
+      "category": "Media",
+      "version": "0.11",
+      "author": "LTVA",
+      "description": "An advanced Flipper Zero chiptune tracker with 4 channels",
+      "path": "resources/apps/Media/flizzer_tracker.fap",
+      "size": 66908
+    },
+    {
+      "alias": "fzspground",
+      "name": "Space Playground",
+      "category": "Media",
+      "version": "0.1",
+      "author": "Alan Silva",
+      "description": "Space Playground for Flipper Zero",
+      "path": "resources/apps/Media/fzspground.fap",
+      "size": 30540
+    },
+    {
+      "alias": "handpan_chords",
+      "name": "Handpan Chords",
+      "category": "Media",
+      "version": "1.0",
+      "author": "KingBoa (NoodleNugget.com)",
+      "description": "See which pads to strike for any chord on your handpan",
+      "path": "resources/apps/Media/handpan_chords.fap",
+      "size": 19076
+    },
+    {
+      "alias": "image_viewer",
+      "name": "Image viewer",
+      "category": "Media",
+      "version": "0.1",
+      "author": "@polioan",
+      "description": "Image viewer for flipper zero!",
+      "path": "resources/apps/Media/image_viewer.fap",
+      "size": 4532
+    },
+    {
+      "alias": "metronome",
+      "name": "Metronome",
+      "category": "Media",
+      "version": "1.4",
+      "author": "@panki27 & @xMasterX",
+      "description": "Metronome app",
+      "path": "resources/apps/Media/metronome.fap",
+      "size": 11816
+    },
+    {
+      "alias": "morse_code",
+      "name": "Morse Code",
+      "category": "Media",
+      "version": "1.3",
+      "author": "@wh00hw & @xMasterX",
+      "description": "Simple Morse Code parser",
+      "path": "resources/apps/Media/morse_code.fap",
+      "size": 8440
+    },
+    {
+      "alias": "morse_master",
+      "name": "Morse Master",
+      "category": "Media",
+      "version": "1.0",
+      "author": "Krzysztof Krystian Jankowski",
+      "description": "Learn Morse code using this toolkit.",
+      "path": "resources/apps/Media/morse_master.fap",
+      "size": 16480
+    },
+    {
+      "alias": "mp3_player",
+      "name": "MP3 Player",
+      "category": "Media",
+      "version": "3.5",
+      "author": "Coolshrimp",
+      "description": "Play any MP3 from the SD card through the internal speaker, a MAX98357A amplifier, or a filtered PAM8403 board.",
+      "path": "resources/apps/Media/mp3_player.fap",
+      "size": 44220
+    },
+    {
+      "alias": "music_player",
+      "name": "Music Player",
+      "category": "Media",
+      "version": "1.4",
+      "author": "@DrZlo13",
+      "description": "An app to play RTTL music files",
+      "path": "resources/apps/Media/music_player.fap",
+      "size": 18356
+    },
+    {
+      "alias": "ocarina",
+      "name": "Ocarina",
+      "category": "Media",
+      "version": "1.3",
+      "author": "@invalidna-me",
+      "description": "A basic Ocarina (of Time), Controls are the same as the N64 version of the Ocarina of Time",
+      "path": "resources/apps/Media/ocarina.fap",
+      "size": 7944
+    },
+    {
+      "alias": "step_seq",
+      "name": "Step Seq",
+      "category": "Media",
+      "version": "0.3",
+      "author": "rseufert",
+      "description": "Melody and drum step sequencer for the piezo speaker, with songs, chords and Music Player export",
+      "path": "resources/apps/Media/step_seq.fap",
+      "size": 17684
+    },
+    {
+      "alias": "taiko_player",
+      "name": "Taiko Player",
+      "category": "Media",
+      "version": "0.5",
+      "author": "ZeroNinx",
+      "description": "Play TJA charts with PCM audio from the SD card",
+      "path": "resources/apps/Media/taiko_player.fap",
+      "size": 54220
+    },
+    {
+      "alias": "text2sam",
+      "name": "Text to SAM",
+      "category": "Media",
+      "version": "1.5",
+      "author": "@Round-Pi & (Fixes by @Willy-JL)",
+      "description": "Convert text to speech on your Flipper Zero with SAM (Software Automatic Mouth).",
+      "path": "resources/apps/Media/text2sam.fap",
+      "size": 28988
+    },
+    {
+      "alias": "tuning_fork",
+      "name": "Tuning Fork",
+      "category": "Media",
+      "version": "2.1",
+      "author": "@besya",
+      "description": "Tuning fork for tuning musical instruments and more",
+      "path": "resources/apps/Media/tuning_fork.fap",
+      "size": 24712
+    },
+    {
+      "alias": "usb_midi",
+      "name": "USB-MIDI",
+      "category": "Media",
+      "version": "1.0",
+      "author": "@Kribesk (forked from @DrZlo13)",
+      "description": "Turn Flipper into MIDI instrument",
+      "path": "resources/apps/Media/usb_midi.fap",
+      "size": 10992
+    },
+    {
+      "alias": "video_player",
+      "name": "Video Player",
+      "category": "Media",
+      "version": "0.4",
+      "author": "LTVA",
+      "description": "An app that plays video along with sound on Flipper Zero.",
+      "path": "resources/apps/Media/video_player.fap",
+      "size": 11264
+    },
+    {
+      "alias": "wav_player",
+      "name": "WAV Player",
+      "category": "Media",
+      "version": "1.4",
+      "author": "@DrZlo13 & (ported, fixed by @xMasterX), (improved by @LTVA1)",
+      "description": "Audio player for WAV files, recommended to convert files to unsigned 8-bit PCM stereo, but it may work with others too",
+      "path": "resources/apps/Media/wav_player.fap",
+      "size": 14616
+    },
+    {
+      "alias": "zero_tracker",
+      "name": "Zero Tracker",
+      "category": "Media",
+      "version": "1.5",
+      "author": "@DrZlo13",
+      "description": "App plays hardcoded tracker song",
+      "path": "resources/apps/Media/zero_tracker.fap",
+      "size": 11956
+    },
+    {
+      "alias": "biovault",
+      "name": "BioVault",
+      "category": "NFC",
+      "version": "0.1",
+      "author": "Shain Lakin",
+      "description": "Read/write an enclave-encrypted vault on an NTAG I2C Plus 2K NFC implant (xSIID), Sector 1.",
+      "path": "resources/apps/NFC/biovault.fap",
+      "size": 81284
+    },
+    {
+      "alias": "cfs_tag_writer",
+      "name": "CFS Tag Writer",
+      "category": "NFC",
+      "version": "1.0",
+      "author": "P. Schattenberg",
+      "description": "Read, write & clone CFS filament spool NFC tags",
+      "path": "resources/apps/NFC/cfs_tag_writer.fap",
+      "size": 61512
+    },
+    {
+      "alias": "cfs_tag_writer_plus",
+      "name": "CFS Tag Writer+",
+      "category": "NFC",
+      "version": "1.5",
+      "author": "BaniMun",
+      "description": "Read, write & clone CFS filament spool NFC tags",
+      "path": "resources/apps/NFC/cfs_tag_writer_plus.fap",
+      "size": 87248
+    },
+    {
+      "alias": "chaos_id",
+      "name": "ChaosID",
+      "category": "NFC",
+      "version": "0.6",
+      "author": "cybersantana83 (Cristiano Santana, Cafe com Solda)",
+      "description": "Card forensics + risk classification + MIFARE Classic dictionary attack",
+      "path": "resources/apps/NFC/chaos_id.fap",
+      "size": 24956
+    },
+    {
+      "alias": "cyborg_detector",
+      "name": "Cyborg Detector",
+      "category": "NFC",
+      "version": "1.1",
+      "author": "@RocketGod-git",
+      "description": "App generates a continous NFC field to make body mod implant LEDs glow. Tested on a Dangerous Things xSIID.",
+      "path": "resources/apps/NFC/cyborg_detector.fap",
+      "size": 3688
+    },
+    {
+      "alias": "dfc",
+      "name": "DFC",
+      "category": "NFC",
+      "version": "1.1.1",
+      "author": "CinderSocket",
+      "description": "DFC: reader/emulator for compatible NFC credentials",
+      "path": "resources/apps/NFC/dfc.fap",
+      "size": 165052
+    },
+    {
+      "alias": "dnie_reader",
+      "name": "IDentity",
+      "category": "NFC",
+      "version": "0.22",
+      "author": "Dani",
+      "description": "Read eIDs and ePassports and verify that they are genuine",
+      "path": "resources/apps/NFC/dnie_reader.fap",
+      "size": 222208
+    },
+    {
+      "alias": "emrtd",
+      "name": "eMRTD Reader",
+      "category": "NFC",
+      "version": "1.0",
+      "author": "Filip Sedivy",
+      "description": "Reads electronic passports, ID cards and residence permits over NFC, with PACE and BAC, and exports every data group.",
+      "path": "resources/apps/NFC/emrtd.fap",
+      "size": 173732
+    },
+    {
+      "alias": "flibuddy",
+      "name": "FliBuddy",
+      "category": "NFC",
+      "version": "1.0",
+      "author": "Gennady Sokolachko",
+      "description": "Reads Bambu Lab spool NFC tags; logs spools and weights to Bambuddy via the FliBuddy iPhone app",
+      "path": "resources/apps/NFC/flibuddy.fap",
+      "size": 93460
+    },
+    {
+      "alias": "flipncgm",
+      "name": "flipnCGM",
+      "category": "NFC",
+      "version": "1.1",
+      "author": "Daren Darrow",
+      "description": "Read Abbott FreeStyle Libre CGM serial numbers via NFC",
+      "path": "resources/apps/NFC/flipncgm.fap",
+      "size": 8364
+    },
+    {
+      "alias": "flipper_share_nfc",
+      "name": "Flipper Share NFC",
+      "category": "NFC",
+      "version": "1.5",
+      "author": "@lomalkin",
+      "description": "Direct file transfer between flippers via NFC",
+      "path": "resources/apps/NFC/flipper_share_nfc.fap",
+      "size": 41524
+    },
+    {
+      "alias": "k2_rfid",
+      "name": "CFS RFID",
+      "category": "NFC",
+      "version": "1.0",
+      "author": "mitchsurp",
+      "description": "Creality K2/K1/CFS RFID Spool Reader, Writer & Emulator",
+      "path": "resources/apps/NFC/k2_rfid.fap",
+      "size": 43444
+    },
+    {
+      "alias": "metroflip",
+      "name": "Metroflip",
+      "category": "NFC",
+      "version": "2.0",
+      "author": "luu176",
+      "description": "Read public transport cards from around the world",
+      "path": "resources/apps/NFC/metroflip.fap",
+      "size": 611344
+    },
+    {
+      "alias": "mfc_editor",
+      "name": "MIFARE Classic Editor",
+      "category": "NFC",
+      "version": "1.0",
+      "author": "TollyH",
+      "description": "Application for viewing and editing MIFARE Classic .nfc files",
+      "path": "resources/apps/NFC/mfc_editor.fap",
+      "size": 24760
+    },
+    {
+      "alias": "mfkey",
+      "name": "MFKey",
+      "category": "NFC",
+      "version": "4.1",
+      "author": "@noproto",
+      "description": "MIFARE Classic key recovery tool",
+      "path": "resources/apps/NFC/mfkey.fap",
+      "size": 38548
+    },
+    {
+      "alias": "mfp_reader",
+      "name": "MFP Reader",
+      "category": "NFC",
+      "version": "1.1",
+      "author": "Defensor7",
+      "description": "MIFARE Plus SL3 reader, dumper and emulator",
+      "path": "resources/apps/NFC/mfp_reader.fap",
+      "size": 60032
+    },
+    {
+      "alias": "miband_nfc",
+      "name": "Mi Band NFC",
+      "category": "NFC",
+      "version": "1.0.0",
+      "author": "Luca Tomei",
+      "description": "Read, write and emulate NFC data on Xiaomi Mi Band devices using Flipper Zero.",
+      "path": "resources/apps/NFC/miband_nfc.fap",
+      "size": 58420
+    },
+    {
+      "alias": "mifare_fuzzer",
+      "name": "Mifare Fuzzer",
+      "category": "NFC",
+      "version": "1.5",
+      "author": "@spheeere98 & (Fixes for new API by @Sil333033)",
+      "description": "App emulates Mifare Classic cards with various UIDs to check how reader reacts on them",
+      "path": "resources/apps/NFC/mifare_fuzzer.fap",
+      "size": 17396
+    },
+    {
+      "alias": "mtools",
+      "name": "MTools",
+      "category": "NFC",
+      "version": "1.2",
+      "author": "MTools Tec",
+      "description": "Magic tag tools for MIFARE Classic, Ultralight, and ISO15693",
+      "path": "resources/apps/NFC/mtools.fap",
+      "size": 62100
+    },
+    {
+      "alias": "networking_nfc_qr_app",
+      "name": "Networking NFC + QR",
+      "category": "NFC",
+      "version": "2.0",
+      "author": "",
+      "description": "Emulate NFC and display QR codes simultaneously",
+      "path": "resources/apps/NFC/networking_nfc_qr_app.fap",
+      "size": 22664
+    },
+    {
+      "alias": "nfc_apdu_runner",
+      "name": "NFC APDU Runner",
+      "category": "NFC",
+      "version": "0.3",
+      "author": "SpenserCai",
+      "description": "Run APDU commands from script files",
+      "path": "resources/apps/NFC/nfc_apdu_runner.fap",
+      "size": 30252
+    },
+    {
+      "alias": "nfc_eink",
+      "name": "NFC-Eink",
+      "category": "NFC",
+      "version": "1.0",
+      "author": "RebornedBrain",
+      "description": "Application for emulation and writing to NFC Eink tags",
+      "path": "resources/apps/NFC/nfc_eink.fap",
+      "size": 65276
+    },
+    {
+      "alias": "nfc_login",
+      "name": "NFC Login",
+      "category": "NFC",
+      "version": "1.1.3",
+      "author": "Play2BReal",
+      "description": "NFC based desktop login using USB HID or BLE HID",
+      "path": "resources/apps/NFC/nfc_login.fap",
+      "size": 67644
+    },
+    {
+      "alias": "nfc_magic",
+      "name": "Nfc Magic",
+      "category": "NFC",
+      "version": "1.15",
+      "author": "@AloneLiberty",
+      "description": "Application for writing to NFC tags with modifiable sector 0",
+      "path": "resources/apps/NFC/nfc_magic.fap",
+      "size": 94604
+    },
+    {
+      "alias": "nfc_maker",
+      "name": "NFC Maker",
+      "category": "NFC",
+      "version": "2.1",
+      "author": "@Willy-JL",
+      "description": "Create NFC files for BT MACs, Contacts, Links, Emails, Phones, Text and WiFis",
+      "path": "resources/apps/NFC/nfc_maker.fap",
+      "size": 38412
+    },
+    {
+      "alias": "nfc_stock_manager",
+      "name": "NFC Stock Manager",
+      "category": "NFC",
+      "version": "0.1.7",
+      "author": "Endika",
+      "description": "NFC-based inventory: scan a tag to open or create an item, edit stock, location and minimum, with multi-warehouse DB and CSV export.",
+      "path": "resources/apps/NFC/nfc_stock_manager.fap",
+      "size": 31268
+    },
+    {
+      "alias": "nfc_tools",
+      "name": "NFC Tools",
+      "category": "NFC",
+      "version": "1.3",
+      "author": "Wakdev",
+      "description": "NFC Tools can read and write your NFC tags",
+      "path": "resources/apps/NFC/nfc_tools.fap",
+      "size": 123756
+    },
+    {
+      "alias": "nfcurl",
+      "name": "NFC URL",
+      "category": "NFC",
+      "version": "1.0",
+      "author": "Yasper De Jong",
+      "description": "Create NFC tags that direct you to a URL",
+      "path": "resources/apps/NFC/nfcurl.fap",
+      "size": 23348
+    },
+    {
+      "alias": "openprinttag",
+      "name": "OpenPrintTag",
+      "category": "NFC",
+      "version": "1.0",
+      "author": "Houzvicka",
+      "description": "Read, update and create OpenPrintTag NFC tags for 3D printing filament",
+      "path": "resources/apps/NFC/openprinttag.fap",
+      "size": 57520
+    },
+    {
+      "alias": "passy",
+      "name": "Passport Reader",
+      "category": "NFC",
+      "version": "1.6",
+      "author": "bettse",
+      "description": "eMRTD Reader",
+      "path": "resources/apps/NFC/passy.fap",
+      "size": 86088
+    },
+    {
+      "alias": "picopass",
+      "name": "PicoPass",
+      "category": "NFC",
+      "version": "1.23",
+      "author": "@bettse",
+      "description": "App to communicate with PicoPass(iClass) tags",
+      "path": "resources/apps/NFC/picopass.fap",
+      "size": 153184
+    },
+    {
+      "alias": "seader",
+      "name": "Seader",
+      "category": "NFC",
+      "version": "4.2",
+      "author": "bettse",
+      "description": "Allows for reading credential from HID iClass, iClass SE, Desfire EV1/EV2, and Seos",
+      "path": "resources/apps/NFC/seader.fap",
+      "size": 197528
+    },
+    {
+      "alias": "seos",
+      "name": "Seos compatible",
+      "category": "NFC",
+      "version": "1.3",
+      "author": "bettse",
+      "description": "Seos compatible reader/emulator",
+      "path": "resources/apps/NFC/seos.fap",
+      "size": 133364
+    },
+    {
+      "alias": "specter",
+      "name": "Specter",
+      "category": "NFC",
+      "version": "3.1.1",
+      "author": "at0m-b0mb",
+      "description": "Passively sense active 13.56 MHz NFC readers and skimmers with the onboard NFC chip. No extra hardware, never transmits.",
+      "path": "resources/apps/NFC/specter.fap",
+      "size": 63316
+    },
+    {
+      "alias": "tonuino_writer",
+      "name": "TonUINO Writer",
+      "category": "NFC",
+      "version": "2.0.0",
+      "author": "",
+      "description": "NFC card writer for TonUINO audio boxes",
+      "path": "resources/apps/NFC/tonuino_writer.fap",
+      "size": 19912
+    },
+    {
+      "alias": "udecard",
+      "name": "UDECard",
+      "category": "NFC",
+      "version": "1.0.3",
+      "author": "Alexander Hahn (github.com/hahnworks)",
+      "description": "Analyse student ID cards from the University of Duisburg-Essen (Intercard).",
+      "path": "resources/apps/NFC/udecard.fap",
+      "size": 20080
+    },
+    {
+      "alias": "uk_mbirth_sonicare",
+      "name": "Sonicare Head ID",
+      "category": "NFC",
+      "version": "1.0",
+      "author": "mbirth.uk",
+      "description": "Philips Sonicare brush head NFC reader and resetter",
+      "path": "resources/apps/NFC/uk_mbirth_sonicare.fap",
+      "size": 15756
+    },
+    {
+      "alias": "vk_thermo",
+      "name": "VK Thermo",
+      "category": "NFC",
+      "version": "1.0",
+      "author": "VivoKey Technologies",
+      "description": "Read temperature from your VivoKey Thermo via NFC. Supports multi-Thermo tracking, history, and graph views.",
+      "path": "resources/apps/NFC/vk_thermo.fap",
+      "size": 56676
+    },
+    {
+      "alias": "weebo",
+      "name": "Weebo",
+      "category": "NFC",
+      "version": "0.5",
+      "author": "bettse",
+      "description": "An NTAG215 parser, writer, emulator, remixer, duplicator",
+      "path": "resources/apps/NFC/weebo.fap",
+      "size": 59832
+    },
+    {
+      "alias": "xiaomi_filter_reset",
+      "name": "Xiaomi Filter Reset",
+      "category": "NFC",
+      "version": "1.0",
+      "author": "@khmm12",
+      "description": "Reset or check the filter-life counter on Xiaomi air purifier NFC filters.",
+      "path": "resources/apps/NFC/xiaomi_filter_reset.fap",
+      "size": 15280
+    },
+    {
+      "alias": "fdxb_maker",
+      "name": "FDX-B Maker",
+      "category": "RFID",
+      "version": "1.0",
+      "author": "Skye Gibbs",
+      "description": "FDX-B format file maker for animal microchips",
+      "path": "resources/apps/RFID/fdxb_maker.fap",
+      "size": 36692
+    },
+    {
+      "alias": "fuzzer_rfid",
+      "name": "RFID Fuzzer",
+      "category": "RFID",
+      "version": "1.4",
+      "author": "",
+      "description": "Fuzzer for lfrfid readers",
+      "path": "resources/apps/RFID/fuzzer_rfid.fap",
+      "size": 37520
+    },
+    {
+      "alias": "h10301_writer",
+      "name": "H10301 Writer",
+      "category": "RFID",
+      "version": "1.3",
+      "author": "ZacVR",
+      "description": "Sequential HID Burner with Memory",
+      "path": "resources/apps/RFID/h10301_writer.fap",
+      "size": 7364
+    },
+    {
+      "alias": "key_generator",
+      "name": "EM4100 Key generator",
+      "category": "RFID",
+      "version": "1.1",
+      "author": "",
+      "description": "RFID potential universal keys generator",
+      "path": "resources/apps/RFID/key_generator.fap",
+      "size": 6620
+    },
+    {
+      "alias": "rfid_maker",
+      "name": "RFID Maker",
+      "category": "RFID",
+      "version": "0.9",
+      "author": "KindaCharming",
+      "description": "Create RFID files from decimal facility codes and card numbers",
+      "path": "resources/apps/RFID/rfid_maker.fap",
+      "size": 28776
+    },
+    {
+      "alias": "t5577_multiwriter",
+      "name": "T5577 multiwriter",
+      "category": "RFID",
+      "version": "0.2",
+      "author": "@Leptopt1los",
+      "description": "Application for writing several keys to one t5577",
+      "path": "resources/apps/RFID/t5577_multiwriter.fap",
+      "size": 19632
+    },
+    {
+      "alias": "t5577_writer",
+      "name": "T5577 Raw Writer",
+      "category": "RFID",
+      "version": "1.2",
+      "author": "Torron",
+      "description": "@README.md",
+      "path": "resources/apps/RFID/t5577_writer.fap",
+      "size": 16404
+    },
+    {
+      "alias": "aprstx",
+      "name": "Flipper ham APRS TX",
+      "category": "Sub-GHz",
+      "version": "1.3.24",
+      "author": "@yo3gnd",
+      "description": "An APRS transmitter using the internal or external Sub-GHz CC1101",
+      "path": "resources/apps/Sub-GHz/aprstx.fap",
+      "size": 75652
+    },
+    {
+      "alias": "esubghz_chat",
+      "name": "Enhanced Sub-Ghz Chat",
+      "category": "Sub-GHz",
+      "version": "1.6",
+      "author": "@twisted-pear & @xMasterX & more in ReadMe",
+      "description": "Send text messages over Sub-GHz radio to another Flippers",
+      "path": "resources/apps/Sub-GHz/esubghz_chat.fap",
+      "size": 41588
+    },
+    {
+      "alias": "flipper_share",
+      "name": "Flipper Share",
+      "category": "Sub-GHz",
+      "version": "1.5",
+      "author": "@lomalkin",
+      "description": "Direct file transfer between flippers via Sub-GHz",
+      "path": "resources/apps/Sub-GHz/flipper_share.fap",
+      "size": 39264
+    },
+    {
+      "alias": "fmf_to_sub",
+      "name": "Music to Sub-GHz Radio",
+      "category": "Sub-GHz",
+      "version": "1.2",
+      "author": "CodeAllNight (MrDerekJamison)",
+      "description": "Converts Flipper music files (.FMF and .TXT) into Sub-GHz files (.SUB).",
+      "path": "resources/apps/Sub-GHz/fmf_to_sub.fap",
+      "size": 18316
+    },
+    {
+      "alias": "fmtx",
+      "name": "FM TX",
+      "category": "Sub-GHz",
+      "version": "0.0.10",
+      "author": "@yo3gnd",
+      "description": "Experimental MP3 audio over CC1101 FM.",
+      "path": "resources/apps/Sub-GHz/fmtx.fap",
+      "size": 508508
+    },
+    {
+      "alias": "genie_record",
+      "name": "Genie Door Recorder",
+      "category": "Sub-GHz",
+      "version": "3.1",
+      "author": "CodeAllNight (MrDerekJamison)",
+      "description": "This application extracts the codes from a Genie garage door remote into a .GNE file.  It also plays back a .GNE file to a Genie garage door opener.",
+      "path": "resources/apps/Sub-GHz/genie_record.fap",
+      "size": 40316
+    },
+    {
+      "alias": "hc11_modem",
+      "name": "HC-11 modem",
+      "category": "Sub-GHz",
+      "version": "1.2",
+      "author": "Giraut",
+      "description": "HC-11 wireless modem",
+      "path": "resources/apps/Sub-GHz/hc11_modem.fap",
+      "size": 36212
+    },
+    {
+      "alias": "morse_beacon",
+      "name": "Morse Beacon",
+      "category": "Sub-GHz",
+      "version": "1.0",
+      "author": "jdmills",
+      "description": "Sub-GHz Morse station ID and text beacon",
+      "path": "resources/apps/Sub-GHz/morse_beacon.fap",
+      "size": 46964
+    },
+    {
+      "alias": "pocsag_pager",
+      "name": "POCSAG Pager",
+      "category": "Sub-GHz",
+      "version": "1.4",
+      "author": "@xMasterX & @Shmuma & (Improved decoder by @htotoo)",
+      "description": "App can capture POCSAG 1200 messages on CC1101 supported frequencies.",
+      "path": "resources/apps/Sub-GHz/pocsag_pager.fap",
+      "size": 42684
+    },
+    {
+      "alias": "protoview",
+      "name": "ProtoView",
+      "category": "Sub-GHz",
+      "version": "1.3",
+      "author": "@antirez & (fixes by @xMasterX)",
+      "description": "Digital signal detection, visualization, editing and reply tool",
+      "path": "resources/apps/Sub-GHz/protoview.fap",
+      "size": 53792
+    },
+    {
+      "alias": "radio_scanner",
+      "name": "Radio Scanner",
+      "category": "Sub-GHz",
+      "version": "0.2",
+      "author": "@RocketGod-git",
+      "description": "Sub-GHz Radio Scanner with audio output to internal speaker",
+      "path": "resources/apps/Sub-GHz/radio_scanner.fap",
+      "size": 9036
+    },
+    {
+      "alias": "rfsurvey",
+      "name": "RF Survey",
+      "category": "Sub-GHz",
+      "version": "1.1",
+      "author": "tbelbek",
+      "description": "Sweep a frequency range, log RSSI to CSV, locate a source and capture it.",
+      "path": "resources/apps/Sub-GHz/rfsurvey.fap",
+      "size": 31740
+    },
+    {
+      "alias": "rs41_tracker",
+      "name": "RS41 Tracker",
+      "category": "Sub-GHz",
+      "version": "1.1",
+      "author": "OK1CHP",
+      "description": "RS41 radiosonde receiver & decoder",
+      "path": "resources/apps/Sub-GHz/rs41_tracker.fap",
+      "size": 26012
+    },
+    {
+      "alias": "spectrum_analyzer",
+      "name": "Spectrum Analyzer",
+      "category": "Sub-GHz",
+      "version": "1.4",
+      "author": "@xMasterX & @theY4Kman & @ALEEF02 (original by @jolcese)",
+      "description": "Displays a spectrogram chart to visually represent RF signals around you.",
+      "path": "resources/apps/Sub-GHz/spectrum_analyzer.fap",
+      "size": 14128
+    },
+    {
+      "alias": "sub_analyzer",
+      "name": "Sub Analyzer",
+      "category": "Sub-GHz",
+      "version": "1.0",
+      "author": "RocketGod",
+      "description": "Analyze SubGhz .sub files to extract all signal properties",
+      "path": "resources/apps/Sub-GHz/sub_analyzer.fap",
+      "size": 16028
+    },
+    {
+      "alias": "sub_dup_finder",
+      "name": "Sub Duplicate Finder",
+      "category": "Sub-GHz",
+      "version": "1.3.1",
+      "author": "Endika",
+      "description": "A Flipper Zero application to identify, manage, and safely clean up duplicate Sub-GHz (.sub) files.",
+      "path": "resources/apps/Sub-GHz/sub_dup_finder.fap",
+      "size": 15972
+    },
+    {
+      "alias": "subghz_editor",
+      "name": "Sub-GHz Editor",
+      "category": "Sub-GHz",
+      "version": "1.1",
+      "author": "Vazgen Grigoryan",
+      "description": "Sub-GHz Editor: Edit frequency presets, custom frequencies, and key codes in saved Sub-GHz files",
+      "path": "resources/apps/Sub-GHz/subghz_editor.fap",
+      "size": 16868
+    },
+    {
+      "alias": "subghz_raw_edit",
+      "name": "Sub-GHz RAW Edit",
+      "category": "Sub-GHz",
+      "version": "1.8",
+      "author": "Lechnio",
+      "description": "A tiny on-device waveform editor for Flipper Zero that trims RAW .sub captures down to just the part you care about.",
+      "path": "resources/apps/Sub-GHz/subghz_raw_edit.fap",
+      "size": 32564
+    },
+    {
+      "alias": "subghz_remote_ofw",
+      "name": "Sub-GHz Remote",
+      "category": "Sub-GHz",
+      "version": "1.7",
+      "author": "@gid9798 and @xMasterX",
+      "description": "SubGhz Remote, uses up to 5 .sub files",
+      "path": "resources/apps/Sub-GHz/subghz_remote_ofw.fap",
+      "size": 50468
+    },
+    {
+      "alias": "subghz_scheduler",
+      "name": "Sub-GHz Scheduler",
+      "category": "Sub-GHz",
+      "version": "3.5",
+      "author": "Patrick Edwards",
+      "description": "Send a single or repeated Sub-GHz signal at a given interval.",
+      "path": "resources/apps/Sub-GHz/subghz_scheduler.fap",
+      "size": 51696
+    },
+    {
+      "alias": "subhound",
+      "name": "Subhound",
+      "category": "Sub-GHz",
+      "version": "1.2",
+      "author": "maxwalks",
+      "description": "Classify Flipper SubGhz BinRAW captures on-device",
+      "path": "resources/apps/Sub-GHz/subhound.fap",
+      "size": 49328
+    },
+    {
+      "alias": "tpms",
+      "name": "TPMS Reader",
+      "category": "Sub-GHz",
+      "version": "1.0",
+      "author": "@wosk",
+      "description": "Use SubGHz and RFID to read or activate TPMS sensors",
+      "path": "resources/apps/Sub-GHz/tpms.fap",
+      "size": 47272
+    },
+    {
+      "alias": "tpms_bridge",
+      "name": "TPMS Bridge",
+      "category": "Sub-GHz",
+      "version": "1.1",
+      "author": "Vishov Vladimir",
+      "description": "Reads car tyre pressure sensors: 39 protocols, pressure, temperature, signal",
+      "path": "resources/apps/Sub-GHz/tpms_bridge.fap",
+      "size": 40680
+    },
+    {
+      "alias": "walkie_talkie",
+      "name": "Walkie Talkie",
+      "category": "Sub-GHz",
+      "version": "1.1",
+      "author": "coolshrimp",
+      "description": "Receive-only FRS channel activity and RSSI scanner",
+      "path": "resources/apps/Sub-GHz/walkie_talkie.fap",
+      "size": 10112
+    },
+    {
+      "alias": "weather_station",
+      "name": "Weather Station",
+      "category": "Sub-GHz",
+      "version": "2.0",
+      "author": "@Skorpionm",
+      "description": "Receive weather data from a wide range of supported Sub-1GHz remote sensor",
+      "path": "resources/apps/Sub-GHz/weather_station.fap",
+      "size": 104296
+    },
+    {
+      "alias": "access_audit",
+      "name": "Access Audit",
+      "category": "Tools",
+      "version": "1.13",
+      "author": "Matthew Kayne",
+      "description": "Audit NFC, RFID, and HID iCLASS access-control cards. Detects DESFire EV1/EV2/EV3, MIFARE Classic/Plus SL1-SL3, NTAG, EM4100, HID iCLASS Legacy, HID Seos, and more. Instant risk score with per-card advice.",
+      "path": "resources/apps/Tools/access_audit.fap",
+      "size": 34992
+    },
+    {
+      "alias": "ai_dashboard",
+      "name": "AI Radar",
+      "category": "Tools",
+      "version": "0.1",
+      "author": "T-Damer",
+      "description": "Track AI usage windows on Flipper Zero",
+      "path": "resources/apps/Tools/ai_dashboard.fap",
+      "size": 20160
+    },
+    {
+      "alias": "analog_clock",
+      "name": "Analog Clock",
+      "category": "Tools",
+      "version": "1.4",
+      "author": "@scrolltex",
+      "description": "Shows analog clock on Flipper screen",
+      "path": "resources/apps/Tools/analog_clock.fap",
+      "size": 15460
+    },
+    {
+      "alias": "anim_previewer",
+      "name": "Anim Previewer",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "",
+      "description": "Browse and preview Flipper Zero dolphin animations directly on the device.",
+      "path": "resources/apps/Tools/anim_previewer.fap",
+      "size": 8448
+    },
+    {
+      "alias": "animation_switcher",
+      "name": "Animation Switcher",
+      "category": "Tools",
+      "version": "1.1",
+      "author": "@lsalik2",
+      "description": "Change your background animations on the fly!",
+      "path": "resources/apps/Tools/animation_switcher.fap",
+      "size": 24692
+    },
+    {
+      "alias": "appsearch",
+      "name": "App Search",
+      "category": "Tools",
+      "version": "0.2",
+      "author": "tbelbek",
+      "description": "Launch any installed app or built-in tool, most-used first.",
+      "path": "resources/apps/Tools/appsearch.fap",
+      "size": 11660
+    },
+    {
+      "alias": "barcode_app",
+      "name": "Barcode App",
+      "category": "Tools",
+      "version": "1.4",
+      "author": "@Kingal1337",
+      "description": "App allows you to display various barcodes on flipper screen",
+      "path": "resources/apps/Tools/barcode_app.fap",
+      "size": 36424
+    },
+    {
+      "alias": "blinker",
+      "name": "LED Blinker",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "@Cupprum",
+      "description": "App that blinks LEDs with a decreasing frequency over time",
+      "path": "resources/apps/Tools/blinker.fap",
+      "size": 5344
+    },
+    {
+      "alias": "brainfuck",
+      "name": "Brainfuck",
+      "category": "Tools",
+      "version": "1.4",
+      "author": "@nymda",
+      "description": "Brainfuck language interpreter",
+      "path": "resources/apps/Tools/brainfuck.fap",
+      "size": 21704
+    },
+    {
+      "alias": "caesar_cipher",
+      "name": "Caesar Cipher",
+      "category": "Tools",
+      "version": "1.3",
+      "author": "@panki27",
+      "description": "Encrypt and decrypt text using Caesar Cipher",
+      "path": "resources/apps/Tools/caesar_cipher.fap",
+      "size": 3780
+    },
+    {
+      "alias": "calculator",
+      "name": "Calculator",
+      "category": "Tools",
+      "version": "1.3",
+      "author": "@n-o-T-I-n-s-a-n-e",
+      "description": "Calculator, that can calculate simple expressions",
+      "path": "resources/apps/Tools/calculator.fap",
+      "size": 50468
+    },
+    {
+      "alias": "can_tools",
+      "name": "CAN Tools",
+      "category": "Tools",
+      "version": "1.1",
+      "author": "@MatthewKuKanich",
+      "description": "CAN Tools, DBC management, Data decoding",
+      "path": "resources/apps/Tools/can_tools.fap",
+      "size": 43096
+    },
+    {
+      "alias": "ck42x_passvault",
+      "name": "CK42X PassVault",
+      "category": "Tools",
+      "version": "0.4",
+      "author": "CK42X",
+      "description": "CK42X.com PIN-gated encrypted password vault with RNG generation and opt-in HID password typing.",
+      "path": "resources/apps/Tools/ck42x_passvault.fap",
+      "size": 17680
+    },
+    {
+      "alias": "clock",
+      "name": "Clock",
+      "category": "Tools",
+      "version": "1.2",
+      "author": "@kowalski7cc",
+      "description": "Simple clock app",
+      "path": "resources/apps/Tools/clock.fap",
+      "size": 3812
+    },
+    {
+      "alias": "clock_o_dial",
+      "name": "Clock'o'Dial",
+      "category": "Tools",
+      "version": "1.1",
+      "author": "Ilia Petrov-Komotskii (Mane Function)",
+      "description": "A tiny app that helps you keep track of your workday and avoid overtime.",
+      "path": "resources/apps/Tools/clock_o_dial.fap",
+      "size": 40660
+    },
+    {
+      "alias": "cntdown_tim",
+      "name": "Count Down Timer",
+      "category": "Tools",
+      "version": "1.5",
+      "author": "@0w0mewo",
+      "description": "Simple count down timer",
+      "path": "resources/apps/Tools/cntdown_tim.fap",
+      "size": 6728
+    },
+    {
+      "alias": "coach_watch",
+      "name": "Coach Watch",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "iz1poz",
+      "description": "Coach stopwatch: start/stop/reset, splits, and session log on SD",
+      "path": "resources/apps/Tools/coach_watch.fap",
+      "size": 7796
+    },
+    {
+      "alias": "combo_cracker",
+      "name": "Combo Cracker",
+      "category": "Tools",
+      "version": "0.5",
+      "author": "@CharlesTheGreat77",
+      "description": "Crack combo locks in 8 attempts or less",
+      "path": "resources/apps/Tools/combo_cracker.fap",
+      "size": 10448
+    },
+    {
+      "alias": "counter",
+      "name": "Counter",
+      "category": "Tools",
+      "version": "1.5",
+      "author": "@Krulknul",
+      "description": "Simple counter",
+      "path": "resources/apps/Tools/counter.fap",
+      "size": 3788
+    },
+    {
+      "alias": "cube_timer",
+      "name": "Cube Timer",
+      "category": "Tools",
+      "version": "0.1",
+      "author": "navarr393",
+      "description": "3x3 scrambler and speedcubing timer with WCA inspection",
+      "path": "resources/apps/Tools/cube_timer.fap",
+      "size": 10292
+    },
+    {
+      "alias": "dcf77",
+      "name": "DCF77 Transmitter",
+      "category": "Tools",
+      "version": "2.0",
+      "author": "@arha",
+      "description": "Radio clock emulator lab with DCF77, MSF, WWVB, JJY and others, plus many debugging features",
+      "path": "resources/apps/Tools/dcf77.fap",
+      "size": 72928
+    },
+    {
+      "alias": "dcf77_clock_spoof",
+      "name": "DCF77 Clock Spoof",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "Molodos",
+      "description": "Spoof a DCF77 time signal with a selectable time on the RFID antenna and the A4 GPIO pin",
+      "path": "resources/apps/Tools/dcf77_clock_spoof.fap",
+      "size": 6372
+    },
+    {
+      "alias": "dcf77_clock_sync",
+      "name": "DCF77 Clock Sync",
+      "category": "Tools",
+      "version": "1.3",
+      "author": "@mdaskalov",
+      "description": "Emulate DCF77 time signal on the RFID antenna and the A4 GPIO pin",
+      "path": "resources/apps/Tools/dcf77_clock_sync.fap",
+      "size": 5780
+    },
+    {
+      "alias": "dtmf_dolphin",
+      "name": "DTMF Dolphin",
+      "category": "Tools",
+      "version": "1.4",
+      "author": "@litui & @xMasterX",
+      "description": "DTMF (Dual-Tone Multi-Frequency) dialer, Bluebox, and Redbox.",
+      "path": "resources/apps/Tools/dtmf_dolphin.fap",
+      "size": 30468
+    },
+    {
+      "alias": "enigma",
+      "name": "Enigma",
+      "category": "Tools",
+      "version": "1.1",
+      "author": "@xtruan",
+      "description": "Enigma for Flipper",
+      "path": "resources/apps/Tools/enigma.fap",
+      "size": 22280
+    },
+    {
+      "alias": "eye_saver",
+      "name": "Eye Saver",
+      "category": "Tools",
+      "version": "0.1",
+      "author": "@paul-sopin",
+      "description": "Simple eye strain prevention tool using the 20-20-20 rule.",
+      "path": "resources/apps/Tools/eye_saver.fap",
+      "size": 4076
+    },
+    {
+      "alias": "faraday",
+      "name": "Faraday",
+      "category": "Tools",
+      "version": "1.3",
+      "author": "at0m-b0mb",
+      "description": "Measure how much a signal-blocking pouch actually blocks, in real decibels, and grade it A+ to F. Sub-GHz key fob and NFC card, plus a leak hunt.",
+      "path": "resources/apps/Tools/faraday.fap",
+      "size": 42736
+    },
+    {
+      "alias": "fast_js_app",
+      "name": "FastJS",
+      "category": "Tools",
+      "version": "1.3",
+      "author": "JBlanked",
+      "description": "Pre-save your JavaScript files for quick execution.",
+      "path": "resources/apps/Tools/fast_js_app.fap",
+      "size": 34332
+    },
+    {
+      "alias": "financial_calc",
+      "name": "Financial Calculator",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "schaene",
+      "description": "Solve TVM Problems with this calculator",
+      "path": "resources/apps/Tools/financial_calc.fap",
+      "size": 22324
+    },
+    {
+      "alias": "fire_string",
+      "name": "Fire String",
+      "category": "Tools",
+      "version": "2.0",
+      "author": "Ryan Aboueljoud",
+      "description": "Generate truly random strings using IR noise as entropy.",
+      "path": "resources/apps/Tools/fire_string.fap",
+      "size": 75756
+    },
+    {
+      "alias": "flauncher",
+      "name": "Fav Launcher",
+      "category": "Tools",
+      "version": "0.8",
+      "author": "tbelbek",
+      "description": "Icon-grid launcher for your Flipper favorites.",
+      "path": "resources/apps/Tools/flauncher.fap",
+      "size": 14040
+    },
+    {
+      "alias": "flip_crypt",
+      "name": "FlipCrypt",
+      "category": "Tools",
+      "version": "0.7",
+      "author": "@Tyl3rA",
+      "description": "Encrypt, decrypt, and hash text using a wide variety of classic and modern crypto tools.",
+      "path": "resources/apps/Tools/flip_crypt.fap",
+      "size": 117084
+    },
+    {
+      "alias": "flipbip",
+      "name": "FlipBIP Crypto Wallet",
+      "category": "Tools",
+      "version": "2.1",
+      "author": "@xtruan",
+      "description": "Crypto wallet for Flipper",
+      "path": "resources/apps/Tools/flipbip.fap",
+      "size": 132520
+    },
+    {
+      "alias": "flipflash",
+      "name": "FlipFlash",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "@Mushi0",
+      "description": "A Flipper Zero flashcard app",
+      "path": "resources/apps/Tools/flipflash.fap",
+      "size": 13636
+    },
+    {
+      "alias": "flipnote",
+      "name": "FlipNote",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "morty517",
+      "description": "Real text editor for Flipper Zero",
+      "path": "resources/apps/Tools/flipnote.fap",
+      "size": 16632
+    },
+    {
+      "alias": "flipp_pomodoro",
+      "name": "Flipp Pomodoro",
+      "category": "Tools",
+      "version": "1.5",
+      "author": "@Th3Un1q3",
+      "description": "Boost Your Productivity with the Pomodoro Timer",
+      "path": "resources/apps/Tools/flipp_pomodoro.fap",
+      "size": 21812
+    },
+    {
+      "alias": "flippar",
+      "name": "FlipPar",
+      "category": "Tools",
+      "version": "0.1",
+      "author": "",
+      "description": "Track golf and disc golf rounds on Flipper Zero.",
+      "path": "resources/apps/Tools/flippar.fap",
+      "size": 16488
+    },
+    {
+      "alias": "flippass",
+      "name": "FlipPass",
+      "category": "Tools",
+      "version": "2.0",
+      "author": "Arckanos",
+      "description": "KeePass-based password manager with HID writing via USB and Bluetooth.",
+      "path": "resources/apps/Tools/flippass.fap",
+      "size": 406540
+    },
+    {
+      "alias": "flipper95",
+      "name": "Flipper95",
+      "category": "Tools",
+      "version": "1.1",
+      "author": "Silent",
+      "description": "Stress test your Flipper by crunching prime numbers",
+      "path": "resources/apps/Tools/flipper95.fap",
+      "size": 19912
+    },
+    {
+      "alias": "flipper_dhikr",
+      "name": "Flipper Dhikr",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "NirochiCode",
+      "description": "Digital tasbih counter with multiple dhikr profiles, targets, persistent progress and vibration/sound feedback.",
+      "path": "resources/apps/Tools/flipper_dhikr.fap",
+      "size": 50216
+    },
+    {
+      "alias": "flipper_elements",
+      "name": "Flipper Elements",
+      "category": "Tools",
+      "version": "2.0",
+      "author": "Siarhei Besarab (@steanlab)",
+      "description": "Periodic Table of Elements for Flipper Zero",
+      "path": "resources/apps/Tools/flipper_elements.fap",
+      "size": 107588
+    },
+    {
+      "alias": "flipper_habit_flow",
+      "name": "HabitFlow",
+      "category": "Tools",
+      "version": "0.1.4",
+      "author": "Endika",
+      "description": "Offline habit tracker for Flipper Zero — goals, streaks, progress, automatic saves, and optional prompts when the calendar advances.",
+      "path": "resources/apps/Tools/flipper_habit_flow.fap",
+      "size": 27412
+    },
+    {
+      "alias": "flipper_hyper_focus_calc",
+      "name": "HyperFocus Calc",
+      "category": "Tools",
+      "version": "0.1.3",
+      "author": "Endika",
+      "description": "Hyperfocal calculator for Flipper Zero — focal length, full-stop aperture, and per-sensor circle of confusion (CoC), with optional manual CoC editing.",
+      "path": "resources/apps/Tools/flipper_hyper_focus_calc.fap",
+      "size": 19060
+    },
+    {
+      "alias": "flipper_lotto",
+      "name": "Flipper Lotto",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "molykima",
+      "description": "Pick random numbers for lottery tickets",
+      "path": "resources/apps/Tools/flipper_lotto.fap",
+      "size": 8148
+    },
+    {
+      "alias": "flipper_prime_factors",
+      "name": "Prime Factorization",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "gbritoda",
+      "description": "Prime factorization of an integer by trial division",
+      "path": "resources/apps/Tools/flipper_prime_factors.fap",
+      "size": 4288
+    },
+    {
+      "alias": "flipper_track",
+      "name": "FlipperTrack",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "@pinkpwningclub",
+      "description": "HID activity simulator for productivity monitoring research",
+      "path": "resources/apps/Tools/flipper_track.fap",
+      "size": 4860
+    },
+    {
+      "alias": "flipper_wedge",
+      "name": "Flipper Wedge",
+      "category": "Tools",
+      "version": "1.1",
+      "author": "Dangerous Things",
+      "description": "Read RFID/NFC tags and type UIDs as HID keyboard input via USB or Bluetooth. Supports NDEF text records. Inspired by the Dangerous Things KBR1",
+      "path": "resources/apps/Tools/flipper_wedge.fap",
+      "size": 76604
+    },
+    {
+      "alias": "flipper_wifi_radio",
+      "name": "Flipper WiFi Radio",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "thecoolguy2001",
+      "description": "Stream MP3s from the SD card as a live WiFi radio station anyone nearby can tune into with a browser",
+      "path": "resources/apps/Tools/flipper_wifi_radio.fap",
+      "size": 23644
+    },
+    {
+      "alias": "flipperzero_clock",
+      "name": "FlipperZero Clock",
+      "category": "Tools",
+      "version": "1.3",
+      "author": "mdaskalov",
+      "description": "FlipperZero Customizable Clock",
+      "path": "resources/apps/Tools/flipperzero_clock.fap",
+      "size": 23480
+    },
+    {
+      "alias": "fmatrix",
+      "name": "fmatrix",
+      "category": "Tools",
+      "version": "0.3.5",
+      "author": "misterwaztaken",
+      "description": "The 'matrix rain' effect for the Flipper Zero.",
+      "path": "resources/apps/Tools/fmatrix.fap",
+      "size": 5540
+    },
+    {
+      "alias": "fordradiocode",
+      "name": "Ford Radio Codes",
+      "category": "Tools",
+      "version": "0.1",
+      "author": "@DavidB445",
+      "description": "Ford Radio 'M' & 'V' Unlock Code Generator!",
+      "path": "resources/apps/Tools/fordradiocode.fap",
+      "size": 5068
+    },
+    {
+      "alias": "fzreader",
+      "name": "FZReader",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "@leptopt1los",
+      "description": "Book reader for EPUB files",
+      "path": "resources/apps/Tools/fzreader.fap",
+      "size": 59656
+    },
+    {
+      "alias": "ghost_tracker",
+      "name": "Ghost Tracker",
+      "category": "Tools",
+      "version": "1.1",
+      "author": "Zinetick",
+      "description": "Paranormal investigation instrument - EMF meter, Spirit Box and REM Pod",
+      "path": "resources/apps/Tools/ghost_tracker.fap",
+      "size": 23468
+    },
+    {
+      "alias": "gitphin",
+      "name": "Gitphin",
+      "category": "Tools",
+      "version": "1.2",
+      "author": "Kazuki Kimura (@Adhamura)",
+      "description": "Git hosting in your pocket: a Git server and web UI for your repos, used from the PC over USB",
+      "path": "resources/apps/Tools/gitphin.fap",
+      "size": 441864
+    },
+    {
+      "alias": "guitar_chords",
+      "name": "Guitar Chords",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "KingBoa / NoodleNugget.com",
+      "description": "Browse guitar chord diagrams and practice chord progressions with a built-in metronome.",
+      "path": "resources/apps/Tools/guitar_chords.fap",
+      "size": 29876
+    },
+    {
+      "alias": "hamcram",
+      "name": "Ham Cram",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "NicPWNs",
+      "description": "Offline study for the US ham radio license exams",
+      "path": "resources/apps/Tools/hamcram.fap",
+      "size": 405068
+    },
+    {
+      "alias": "hanzi_cards",
+      "name": "Hanzi Cards",
+      "category": "Tools",
+      "version": "0.5",
+      "author": "rseufert",
+      "description": "Mandarin flashcards: HSK 1-6, simplified or traditional, pinyin, tone sounds and a tone quiz",
+      "path": "resources/apps/Tools/hanzi_cards.fap",
+      "size": 1219376
+    },
+    {
+      "alias": "hex_editor",
+      "name": "HEX Editor",
+      "category": "Tools",
+      "version": "1.4",
+      "author": "@dunaevai135",
+      "description": "Read text files line by line and edit them without a computer or smartphone.",
+      "path": "resources/apps/Tools/hex_editor.fap",
+      "size": 6208
+    },
+    {
+      "alias": "hex_viewer",
+      "name": "Hex Viewer",
+      "category": "Tools",
+      "version": "2.0",
+      "author": "",
+      "description": "App allows to view various files as HEX",
+      "path": "resources/apps/Tools/hex_viewer.fap",
+      "size": 19916
+    },
+    {
+      "alias": "iconedit",
+      "name": "IconEdit",
+      "category": "Tools",
+      "version": "0.7",
+      "author": "Roberto De Feo",
+      "description": "Icon editor",
+      "path": "resources/apps/Tools/iconedit.fap",
+      "size": 83872
+    },
+    {
+      "alias": "internet_time_screen",
+      "name": "Internet Time",
+      "category": "Tools",
+      "version": "0.2",
+      "author": "inernet-time-screen",
+      "description": "Swatch Internet Time (@beats), local clock, optional DCF77 sync",
+      "path": "resources/apps/Tools/internet_time_screen.fap",
+      "size": 20040
+    },
+    {
+      "alias": "key_copier",
+      "name": "Key Copier",
+      "category": "Tools",
+      "version": "1.5",
+      "author": "Torron",
+      "description": "@README.md",
+      "path": "resources/apps/Tools/key_copier.fap",
+      "size": 30080
+    },
+    {
+      "alias": "key_copier_italia",
+      "name": "Key Copier Italia",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "Maranello89",
+      "description": "Experimental CISA-style key profiles with finer depth display",
+      "path": "resources/apps/Tools/key_copier_italia.fap",
+      "size": 36500
+    },
+    {
+      "alias": "key_wizard",
+      "name": "Key Wizard",
+      "category": "Tools",
+      "version": "1.3",
+      "author": "Vazgen Grigoryan",
+      "description": "Universal Key Wizard: Auto-detect & save RFID, NFC, and iButton keys with instant sorted storage",
+      "path": "resources/apps/Tools/key_wizard.fap",
+      "size": 17696
+    },
+    {
+      "alias": "kneeflip_rehab",
+      "name": "KneeFlip Rehab",
+      "category": "Tools",
+      "version": "0.1",
+      "author": "Darya Lok",
+      "description": "Timer and counter for clinician-prescribed knee rehab routines",
+      "path": "resources/apps/Tools/kneeflip_rehab.fap",
+      "size": 9408
+    },
+    {
+      "alias": "knit_counter",
+      "name": "Knit Counter",
+      "category": "Tools",
+      "version": "1.0.2",
+      "author": "@fridgepoet",
+      "description": "Counter that saves after exiting",
+      "path": "resources/apps/Tools/knit_counter.fap",
+      "size": 4332
+    },
+    {
+      "alias": "lishi",
+      "name": "Lishi",
+      "category": "Tools",
+      "version": "0.3",
+      "author": "@evillero",
+      "description": "App for saving obtained vaules from lishi tool.",
+      "path": "resources/apps/Tools/lishi.fap",
+      "size": 9316
+    },
+    {
+      "alias": "mayan_decoder",
+      "name": "Mayan Decoder",
+      "category": "Tools",
+      "version": "1.1",
+      "author": "Roger F5",
+      "description": "Decimal to Mayan numeral converter with direct numeric input",
+      "path": "resources/apps/Tools/mayan_decoder.fap",
+      "size": 5052
+    },
+    {
+      "alias": "moon_phases",
+      "name": "Moon Phases",
+      "category": "Tools",
+      "version": "1.1",
+      "author": "Krzysztof Krystian Jankowski",
+      "description": "A simple application to display the current phase of the moon",
+      "path": "resources/apps/Tools/moon_phases.fap",
+      "size": 12168
+    },
+    {
+      "alias": "morse_flipper",
+      "name": "Morse Flipper",
+      "category": "Tools",
+      "version": "0.1.76",
+      "author": "@yo3gnd",
+      "description": "Learn, practise, send, and experiment with Morse code on Flipper Zero.",
+      "path": "resources/apps/Tools/morse_flipper.fap",
+      "size": 202272
+    },
+    {
+      "alias": "motion_lab",
+      "name": "Motion Lab",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "Monte Walker",
+      "description": "Measure motion with the Video Game Module: peak g-force, rotation rate and swing tempo, plus a CSV logger",
+      "path": "resources/apps/Tools/motion_lab.fap",
+      "size": 21072
+    },
+    {
+      "alias": "multi_converter",
+      "name": "Multi Converter",
+      "category": "Tools",
+      "version": "1.3",
+      "author": "@theisolinearchip",
+      "description": "A multi-unit converter written with an easy and expandable system for adding new units and conversion methods",
+      "path": "resources/apps/Tools/multi_converter.fap",
+      "size": 14208
+    },
+    {
+      "alias": "multi_tally",
+      "name": "Multi Tally",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "ziper",
+      "description": "Six independent tally counters, one per hardware button",
+      "path": "resources/apps/Tools/multi_tally.fap",
+      "size": 18164
+    },
+    {
+      "alias": "net_calculator",
+      "name": "Net Calculator",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "WolfRor",
+      "description": "Offline IPv4 VLSM subnet calculator",
+      "path": "resources/apps/Tools/net_calculator.fap",
+      "size": 6880
+    },
+    {
+      "alias": "network_subnet",
+      "name": "Network Subnet Helper",
+      "category": "Tools",
+      "version": "0.1",
+      "author": "aaumkar",
+      "description": "A tool to view network subnets and other details.",
+      "path": "resources/apps/Tools/network_subnet.fap",
+      "size": 13232
+    },
+    {
+      "alias": "nfc_rfid_detector",
+      "name": "RFID detector",
+      "category": "Tools",
+      "version": "1.4",
+      "author": "@SkorP",
+      "description": "Identify the reader type: NFC (13 MHz) and/or RFID (125 KHz).",
+      "path": "resources/apps/Tools/nfc_rfid_detector.fap",
+      "size": 11964
+    },
+    {
+      "alias": "ntag5_thermometer",
+      "name": "Pet Thermometer",
+      "category": "Tools",
+      "version": "0.3",
+      "author": "",
+      "description": "Reads temperature patches (NTAG 5 link + TMP117) and FDX-B animal chips with temperature",
+      "path": "resources/apps/Tools/ntag5_thermometer.fap",
+      "size": 20060
+    },
+    {
+      "alias": "orgasmotron",
+      "name": "Orgasmotron",
+      "category": "Tools",
+      "version": "1.1",
+      "author": "Leedave",
+      "description": "Vibrate Flipper in different modes",
+      "path": "resources/apps/Tools/orgasmotron.fap",
+      "size": 9296
+    },
+    {
+      "alias": "package_tracker",
+      "name": "Pack Track",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "thecoolguy2001",
+      "description": "Track shipments on the device, with live status over a WiFi devboard.",
+      "path": "resources/apps/Tools/package_tracker.fap",
+      "size": 27640
+    },
+    {
+      "alias": "passgen",
+      "name": "Password Generator",
+      "category": "Tools",
+      "version": "1.4",
+      "author": "@anakod & @henrygab",
+      "description": "Simple password generator",
+      "path": "resources/apps/Tools/passgen.fap",
+      "size": 6992
+    },
+    {
+      "alias": "password_manager",
+      "name": "Password Manager",
+      "category": "Tools",
+      "version": "1.2",
+      "author": "Rrycbarm",
+      "description": "This app stores your usernames and password and can write them on your PC acting as a keyboard",
+      "path": "resources/apps/Tools/password_manager.fap",
+      "size": 12036
+    },
+    {
+      "alias": "period_tracker",
+      "name": "Period Tracker",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "Roman Gorshunov",
+      "description": "Track menstrual cycles for multiple people with predictions and alerts",
+      "path": "resources/apps/Tools/period_tracker.fap",
+      "size": 77744
+    },
+    {
+      "alias": "persian_calendar",
+      "name": "Persian Calendar",
+      "category": "Tools",
+      "version": "1.1",
+      "author": "amir",
+      "description": "Persian (Jalali) calendar with date converter and weekday display",
+      "path": "resources/apps/Tools/persian_calendar.fap",
+      "size": 9856
+    },
+    {
+      "alias": "pet_your_dolphin",
+      "name": "Pet Your Dolphin",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "David White",
+      "description": "Pet your dolphin to keep it happy and earn XP",
+      "path": "resources/apps/Tools/pet_your_dolphin.fap",
+      "size": 13824
+    },
+    {
+      "alias": "pocket_cvss",
+      "name": "Pocket CVSS",
+      "category": "Tools",
+      "version": "0.3",
+      "author": "vavkamil",
+      "description": "Offline CVSS v3.1 base calculator",
+      "path": "resources/apps/Tools/pocket_cvss.fap",
+      "size": 11572
+    },
+    {
+      "alias": "pocketlab",
+      "name": "PocketLab",
+      "category": "Tools",
+      "version": "1.6",
+      "author": "PerfectoWeb",
+      "description": "Learn your Flipper with short, gamified hands-on labs.",
+      "path": "resources/apps/Tools/pocketlab.fap",
+      "size": 143636
+    },
+    {
+      "alias": "pomodoro_timer",
+      "name": "Pomodoro Timer",
+      "category": "Tools",
+      "version": "1.5",
+      "author": "@sbrin",
+      "description": "Use your Flipper Zero as a Pomodoro Timer.",
+      "path": "resources/apps/Tools/pomodoro_timer.fap",
+      "size": 11640
+    },
+    {
+      "alias": "programmercalc",
+      "name": "Programmer Calculator",
+      "category": "Tools",
+      "version": "0.9.2",
+      "author": "@armixz",
+      "description": "Calculator, for Programmers!",
+      "path": "resources/apps/Tools/programmercalc.fap",
+      "size": 10520
+    },
+    {
+      "alias": "pulse_bpm",
+      "name": "Pulse BPM",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "iz1poz",
+      "description": "Tap along a pulse to measure heart rate; live BPM, locks after 20 seconds",
+      "path": "resources/apps/Tools/pulse_bpm.fap",
+      "size": 5404
+    },
+    {
+      "alias": "qrcode",
+      "name": "QRCode",
+      "category": "Tools",
+      "version": "2.1",
+      "author": "Bob Matcuk",
+      "description": "Display qrcodes",
+      "path": "resources/apps/Tools/qrcode.fap",
+      "size": 15408
+    },
+    {
+      "alias": "qrcode_generator",
+      "name": "QRCode Generator",
+      "category": "Tools",
+      "version": "0.1",
+      "author": "Thomas Schwarz (aka qw3rtty)",
+      "description": "Generates and displays QRCodes on flipper zero.",
+      "path": "resources/apps/Tools/qrcode_generator.fap",
+      "size": 16788
+    },
+    {
+      "alias": "quac",
+      "name": "Quac!",
+      "category": "Tools",
+      "version": "0.10.0",
+      "author": "Roberto De Feo",
+      "description": "Quick Action remote control app",
+      "path": "resources/apps/Tools/quac.fap",
+      "size": 80172
+    },
+    {
+      "alias": "quadratic_solver",
+      "name": "Quadratic Solver",
+      "category": "Tools",
+      "version": "0.1",
+      "author": "@paul-sopin",
+      "description": "A simple quadratic equation solver app",
+      "path": "resources/apps/Tools/quadratic_solver.fap",
+      "size": 6208
+    },
+    {
+      "alias": "resistors",
+      "name": "Resistance calculator",
+      "category": "Tools",
+      "version": "1.4",
+      "author": "Lewis Westbury",
+      "description": "Resistor calculations",
+      "path": "resources/apps/Tools/resistors.fap",
+      "size": 24396
+    },
+    {
+      "alias": "roman_decoder",
+      "name": "Roman decoder",
+      "category": "Tools",
+      "version": "0.2",
+      "author": "@evillero",
+      "description": "An app that converts Roman numerals to decimal values.",
+      "path": "resources/apps/Tools/roman_decoder.fap",
+      "size": 5056
+    },
+    {
+      "alias": "rot13_app",
+      "name": "ROT13",
+      "category": "Tools",
+      "version": "0.1",
+      "author": "nothingbutlucas",
+      "description": "Cipher text with ROT13",
+      "path": "resources/apps/Tools/rot13_app.fap",
+      "size": 6780
+    },
+    {
+      "alias": "san_morse",
+      "name": "San Morse",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "sanjorge",
+      "description": "Morse code trainer with a decision-tree guide and text-to-Morse playback",
+      "path": "resources/apps/Tools/san_morse.fap",
+      "size": 23992
+    },
+    {
+      "alias": "segment_clock",
+      "name": "Segment Clock",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "sergo",
+      "description": "Display simple segment clock on Flipper screen",
+      "path": "resources/apps/Tools/segment_clock.fap",
+      "size": 4204
+    },
+    {
+      "alias": "skid_city",
+      "name": "SKIDcity",
+      "category": "Tools",
+      "version": "1.2",
+      "author": "H4W9",
+      "description": "Educational: Don't be a SKID!",
+      "path": "resources/apps/Tools/skid_city.fap",
+      "size": 22924
+    },
+    {
+      "alias": "smoke_free",
+      "name": "Smoke Free",
+      "category": "Tools",
+      "version": "0.1",
+      "author": "Dr.Mosfet",
+      "description": "Tracks time without smoking with persistent SD card logging",
+      "path": "resources/apps/Tools/smoke_free.fap",
+      "size": 7408
+    },
+    {
+      "alias": "sub_counter",
+      "name": "Subscriber Counter",
+      "category": "Tools",
+      "version": "1.3",
+      "author": "TheProductAgency",
+      "description": "Live YouTube subscriber count via Internet Bridge or Wi-Fi board",
+      "path": "resources/apps/Tools/sub_counter.fap",
+      "size": 90876
+    },
+    {
+      "alias": "talk_timer",
+      "name": "Talk Timer",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "Manoah Ruiz Rodriguez",
+      "description": "Presentation clicker with discreet talk timer via USB or Bluetooth HID",
+      "path": "resources/apps/Tools/talk_timer.fap",
+      "size": 38516
+    },
+    {
+      "alias": "tasks",
+      "name": "Tasks",
+      "category": "Tools",
+      "version": "1.2",
+      "author": "Stanislav Vasilev(Madman10K)",
+      "description": "A simple to-do application.",
+      "path": "resources/apps/Tools/tasks.fap",
+      "size": 59960
+    },
+    {
+      "alias": "techart_calendar",
+      "name": "Calendar",
+      "category": "Tools",
+      "version": "1.1",
+      "author": "TechArtDev",
+      "description": "Calendar application",
+      "path": "resources/apps/Tools/techart_calendar.fap",
+      "size": 4400
+    },
+    {
+      "alias": "telemetro",
+      "name": "Telemeter",
+      "category": "Tools",
+      "version": "1.1",
+      "author": "iz1poz",
+      "description": "Measure distance from lightning-to-thunder or muzzle-flash-to-boom delay",
+      "path": "resources/apps/Tools/telemetro.fap",
+      "size": 5764
+    },
+    {
+      "alias": "text_viewer",
+      "name": "Text Viewer",
+      "category": "Tools",
+      "version": "1.7",
+      "author": "@Willy-JL (Original by @kowalski7cc & @kyhwana)",
+      "description": "Text viewer application",
+      "path": "resources/apps/Tools/text_viewer.fap",
+      "size": 6036
+    },
+    {
+      "alias": "theme_manager",
+      "name": "Theme Manager",
+      "category": "Tools",
+      "version": "1.6",
+      "author": "Hoasker",
+      "description": "Manage dolphin animation themes from SD card",
+      "path": "resources/apps/Tools/theme_manager.fap",
+      "size": 24656
+    },
+    {
+      "alias": "timeclock",
+      "name": "Staff Time Clock",
+      "category": "Tools",
+      "version": "2.16",
+      "author": "Vladyslav Pereverzyev",
+      "description": "Staff time-clock using NFC, RFID or iButton badges, logging to a CSV timesheet.",
+      "path": "resources/apps/Tools/timeclock.fap",
+      "size": 79056
+    },
+    {
+      "alias": "tone_gen",
+      "name": "Tone Generator",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "@gemisis",
+      "description": "A simple app to generate sound tones.",
+      "path": "resources/apps/Tools/tone_gen.fap",
+      "size": 24148
+    },
+    {
+      "alias": "totp",
+      "name": "Authenticator",
+      "category": "Tools",
+      "version": "5.190",
+      "author": "Alexander Kopachov (@akopachov)",
+      "description": "Software-based TOTP/HOTP authenticator for Flipper Zero device",
+      "path": "resources/apps/Tools/totp.fap",
+      "size": 172364
+    },
+    {
+      "alias": "trackerflipx",
+      "name": "Flipper Time Tracker",
+      "category": "Tools",
+      "version": "1.1",
+      "author": "@MassivDash (https://spaceout.pl)",
+      "description": "Flipper Time Tracker is an application for flipperzero device that allows the user to track multiple tasks at the same time. Application uses csv file to store and handle task data that can be easily exported to excel or similar for further analysis. This also allows to track tasks time in the background or even if the device is switched off !",
+      "path": "resources/apps/Tools/trackerflipx.fap",
+      "size": 40028
+    },
+    {
+      "alias": "tree_ident",
+      "name": "Tree Identification",
+      "category": "Tools",
+      "version": "0.0.4",
+      "author": "",
+      "description": "Identify a tree by answering questions about the leave shapes",
+      "path": "resources/apps/Tools/tree_ident.fap",
+      "size": 12824
+    },
+    {
+      "alias": "tricorder",
+      "name": "Tricorder",
+      "category": "Tools",
+      "version": "0.3",
+      "author": "rseufert",
+      "description": "Handheld scanner: Sub-GHz, infrared, NFC, RFID, iButton, GPIO voltage and power",
+      "path": "resources/apps/Tools/tricorder.fap",
+      "size": 40524
+    },
+    {
+      "alias": "upython",
+      "name": "uPython",
+      "category": "Tools",
+      "version": "1.8",
+      "author": "Oliver Fabel",
+      "description": "Compile and execute MicroPython scripts",
+      "path": "resources/apps/Tools/upython.fap",
+      "size": 259620
+    },
+    {
+      "alias": "usb_internet_bridge",
+      "name": "Internet Bridge",
+      "category": "Tools",
+      "version": "0.5.0",
+      "author": "mete888",
+      "description": "HTTPS bridge over USB or Bluetooth",
+      "path": "resources/apps/Tools/usb_internet_bridge.fap",
+      "size": 107016
+    },
+    {
+      "alias": "vaultflipper",
+      "name": "VaultFlipper",
+      "category": "Tools",
+      "version": "0.1",
+      "author": "@its-sven",
+      "description": "Offline Bitwarden/Vaultwarden vault that types logins over USB",
+      "path": "resources/apps/Tools/vaultflipper.fap",
+      "size": 81604
+    },
+    {
+      "alias": "video_game_module_tool",
+      "name": "Video Game Module Tool",
+      "category": "Tools",
+      "version": "1.3",
+      "author": "@gsurkov",
+      "description": "This app is a standalone firmware updater/installer for the Video Game Module",
+      "path": "resources/apps/Tools/video_game_module_tool.fap",
+      "size": 329612
+    },
+    {
+      "alias": "vin_decoder",
+      "name": "VIN decoder",
+      "category": "Tools",
+      "version": "0.2",
+      "author": "@evillero",
+      "description": "Vehicle Identification Number decoder",
+      "path": "resources/apps/Tools/vin_decoder.fap",
+      "size": 53564
+    },
+    {
+      "alias": "voltcalc_app",
+      "name": "Voltage Calculator",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "@HappyAmos",
+      "description": "A simple Ohms Law calculator",
+      "path": "resources/apps/Tools/voltcalc_app.fap",
+      "size": 12484
+    },
+    {
+      "alias": "wch_swio_flasher",
+      "name": "WHC SWIO Flasher",
+      "category": "Tools",
+      "version": "1.1",
+      "author": "Vojtech Suk",
+      "description": "A WHC CH32V003 debugger/flasher tool",
+      "path": "resources/apps/Tools/wch_swio_flasher.fap",
+      "size": 49120
+    },
+    {
+      "alias": "wikiflip",
+      "name": "WikiFlip",
+      "category": "Tools",
+      "version": "1.3",
+      "author": "Roger Arana",
+      "description": "Offline cybersecurity dictionary for Flipper Zero",
+      "path": "resources/apps/Tools/wikiflip.fap",
+      "size": 60904
+    },
+    {
+      "alias": "zerofido",
+      "name": "ZeroFIDO",
+      "category": "Tools",
+      "version": "0.8",
+      "author": "Alex Stoyanov",
+      "description": "FIDO2 for Flipper Zero",
+      "path": "resources/apps/Tools/zerofido.fap",
+      "size": 155364
+    },
+    {
+      "alias": "zoom_remote",
+      "name": "Zoom Remote",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "Manoah Ruiz Rodriguez",
+      "description": "Remote control for Zoom Workplace on macOS and Windows via USB or Bluetooth HID",
+      "path": "resources/apps/Tools/zoom_remote.fap",
+      "size": 40836
+    },
+    {
+      "alias": "bc_scanner",
+      "name": "BarCode ScannerE",
+      "category": "USB",
+      "version": "0.5",
+      "author": "Igor Danilov",
+      "description": "Emulates a barcode scanner for testing cash registers. Why buy a scanner when you have a flipper?",
+      "path": "resources/apps/USB/bc_scanner.fap",
+      "size": 20352
+    },
+    {
+      "alias": "bettermouse",
+      "name": "Better Mouse",
+      "category": "USB",
+      "version": "1.2",
+      "author": "timon",
+      "description": "USB mouse remote with a real motion engine: smooth acceleration, true diagonals, scroll mode and optional momentum",
+      "path": "resources/apps/USB/bettermouse.fap",
+      "size": 22172
+    },
+    {
+      "alias": "ccid_test",
+      "name": "CCID",
+      "category": "USB",
+      "version": "1.0",
+      "author": "Filipe Rodrigues",
+      "description": "Emulates a USB smart card reader (CCID) with an ISO7816 T=0 card",
+      "path": "resources/apps/USB/ccid_test.fap",
+      "size": 10988
+    },
+    {
+      "alias": "claude_remote_usb",
+      "name": "Agentic Remote USB",
+      "category": "USB",
+      "version": "0.28",
+      "author": "Kasen Sansonetti",
+      "description": "One-handed remote for AI coding agents (Claude Code). D-pad control, macros, offline manual + quiz.",
+      "path": "resources/apps/USB/claude_remote_usb.fap",
+      "size": 39904
+    },
+    {
+      "alias": "flip_tdi",
+      "name": "FlipTDI",
+      "category": "USB",
+      "version": "1.1",
+      "author": "SkorP",
+      "description": "Flipper FTDI232H emulator.",
+      "path": "resources/apps/USB/flip_tdi.fap",
+      "size": 37064
+    },
+    {
+      "alias": "flipbase",
+      "name": "FlipBase",
+      "category": "USB",
+      "version": "0.1",
+      "author": "",
+      "description": "USB toy-to-life base emulator (Disney Infinity portal)",
+      "path": "resources/apps/USB/flipbase.fap",
+      "size": 36452
+    },
+    {
+      "alias": "ham",
+      "name": "HAM",
+      "category": "USB",
+      "version": "0.6",
+      "author": "lumen-rot",
+      "description": "Human Activity Mimic: coordinated typing, movement and pauses",
+      "path": "resources/apps/USB/ham.fap",
+      "size": 26652
+    },
+    {
+      "alias": "hid_usb",
+      "name": "USB Remote",
+      "category": "USB",
+      "version": "1.1",
+      "author": "Momentum Team",
+      "description": "Use Flipper as a HID remote control over USB",
+      "path": "resources/apps/USB/hid_usb.fap",
+      "size": 78820
+    },
+    {
+      "alias": "jiggler",
+      "name": "Jiggler",
+      "category": "USB",
+      "version": "0.1",
+      "author": "rseufert",
+      "description": "Mouse jiggler with invisible net-zero moves, random timing, and a desktop helper that pauses it while you work",
+      "path": "resources/apps/USB/jiggler.fap",
+      "size": 15048
+    },
+    {
+      "alias": "ldtoypad",
+      "name": "LEGO Dimensions Toy Pad",
+      "category": "USB",
+      "version": "0.4",
+      "author": "Seger",
+      "description": "Toy Pad emulator for Lego Dimensions via USB",
+      "path": "resources/apps/USB/ldtoypad.fap",
+      "size": 44952
+    },
+    {
+      "alias": "mass_storage",
+      "name": "Mass Storage",
+      "category": "USB",
+      "version": "1.5",
+      "author": "@nminaylov @kevinwallace",
+      "description": "Implements a mass storage device over USB for disk images",
+      "path": "resources/apps/USB/mass_storage.fap",
+      "size": 26788
+    },
+    {
+      "alias": "mouse_click_recorder",
+      "name": "Click Recorder",
+      "category": "USB",
+      "version": "1.2",
+      "author": "undeƒined (@0x78f1935)",
+      "description": "Turn your Flipper Zero into a powerful mouse automation tool. Record, replay, randomize, or spam mouse clicks over USB or Bluetooth. No software needed on the target computer thanks to HID, just connect your flipper zero.\n",
+      "path": "resources/apps/USB/mouse_click_recorder.fap",
+      "size": 23224
+    },
+    {
+      "alias": "mouse_jiggler",
+      "name": "Mouse Jiggler",
+      "category": "USB",
+      "version": "1.1",
+      "author": "David Berdik",
+      "description": "A simple mouse jiggler for the Flipper Zero",
+      "path": "resources/apps/USB/mouse_jiggler.fap",
+      "size": 4392
+    },
+    {
+      "alias": "pc_monitor_usb",
+      "name": "PC Monitor USB",
+      "category": "USB",
+      "version": "2.0",
+      "author": "DonJulve",
+      "description": "PC resource monitor & USB soundboard pad",
+      "path": "resources/apps/USB/pc_monitor_usb.fap",
+      "size": 7808
+    },
+    {
+      "alias": "portal_of_flipper",
+      "name": "Portal Of Flipper",
+      "category": "USB",
+      "version": "1.3",
+      "author": "sanjay900",
+      "description": "USB emulator",
+      "path": "resources/apps/USB/portal_of_flipper.fap",
+      "size": 42708
+    },
+    {
+      "alias": "usb_ccb",
+      "name": "USB Consumer Control",
+      "category": "USB",
+      "version": "1.0",
+      "author": "piraija",
+      "description": "USB Consumer Control",
+      "path": "resources/apps/USB/usb_ccb.fap",
+      "size": 23748
+    },
+    {
+      "alias": "usb_cdrom",
+      "name": "USB CD-ROM",
+      "category": "USB",
+      "version": "0.1.2",
+      "author": "",
+      "description": "Emulates a USB CD/DVD-ROM drive from .iso images on the SD card",
+      "path": "resources/apps/USB/usb_cdrom.fap",
+      "size": 33776
+    },
+    {
+      "alias": "usb_floppy",
+      "name": "USB Floppy",
+      "category": "USB",
+      "version": "0.1.3",
+      "author": "",
+      "description": "Emulates a USB floppy drive (UFI) from a 720K or 1.44M disk image",
+      "path": "resources/apps/USB/usb_floppy.fap",
+      "size": 29348
+    },
+    {
+      "alias": "usb_hid_autofire",
+      "name": "USB HID Autofire",
+      "category": "USB",
+      "version": "1.1",
+      "author": "@pbek",
+      "description": "This is a simple Flipper Zero application to send left-clicks as a USB HID device.",
+      "path": "resources/apps/USB/usb_hid_autofire.fap",
+      "size": 15488
+    },
+    {
+      "alias": "usb_purplecheck",
+      "name": "USB PurpleCheck",
+      "category": "USB",
+      "version": "0.3",
+      "author": "RogerF5",
+      "description": "Standalone USB keyboard and isolated storage checks; reports on SD",
+      "path": "resources/apps/USB/usb_purplecheck.fap",
+      "size": 30676
+    },
+    {
+      "alias": "xinput_controller",
+      "name": "USB Game Controller",
+      "category": "USB",
+      "version": "0.1",
+      "author": "crapbass",
+      "description": "An app that emulates XInput controllers",
+      "path": "resources/apps/USB/xinput_controller.fap",
+      "size": 9496
+    },
+    {
+      "alias": "fuzzer_ibtn",
+      "name": "iButton Fuzzer",
+      "category": "iButton",
+      "version": "1.4",
+      "author": "",
+      "description": "Fuzzer for ibutton readers",
+      "path": "resources/apps/iButton/fuzzer_ibtn.fap",
+      "size": 36528
+    },
+    {
+      "alias": "ibutton_converter",
+      "name": "iButton Converter",
+      "category": "iButton",
+      "version": "1.1",
+      "author": "@leptopt1los",
+      "description": "Cyfral and Metakom to Dallas converter",
+      "path": "resources/apps/iButton/ibutton_converter.fap",
+      "size": 19848
+    }
+  ]
+}

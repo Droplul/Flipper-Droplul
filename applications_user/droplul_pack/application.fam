@@ -1,0 +1,21 @@
+App(
+    appid="droplul_pack",
+    name="App Pack Info",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="droplul_pack_app",
+    requires=["gui"],
+    stack_size=1 * 1024,
+    fap_version="1.0",
+    fap_description="Overview of bundled catalog apps shipped with this firmware",
+    fap_icon="pack_10px.png",
+    fap_category="Tools",
+)
+
+# Built-in metapackage so prebuilt catalog FAPs are copied into the SD update resources.
+# FlipperAppType.EXTERNAL cannot use the 'resources' field (those go via fap_file_assets).
+App(
+    appid="droplul_pack_assets",
+    name="Bundled catalog app pack",
+    apptype=FlipperAppType.METAPACKAGE,
+    resources="resources",
+)

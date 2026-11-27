@@ -1,1 +1,7 @@
+# Keep user app sources untracked by default, except the bundled pack metadata.
 *
+!README.md
+!.gitignore
+!droplul_pack/
+!droplul_pack/**
+droplul_pack/resources/apps/**/*.fap
