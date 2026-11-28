@@ -159,15 +159,15 @@ limiet blijft. Korte handleiding: `INSTALLEER-v3.txt` in dezelfde map.
 Bestanden (elk onder 25 MB / 26214400 bytes), in `flipper-artifacts/`
 naast de build, gebouwd vanaf een schone tree (`BUILD_DIRTY 0`):
 
-- firmware-updater: `/workspace/flipper-artifacts/flipper-z-f7-update-droplul-v3-fw.tgz` (24574448 bytes, 23,44 MiB)
-- SD-thema's en animaties: `/workspace/flipper-artifacts/flipper-z-f7-sd-dolphin-v3.zip` (9557511 bytes, 9,11 MiB)
-- DFU (herstel): `/workspace/flipper-artifacts/flipper-z-f7-full-droplul-v3.dfu` (794297 bytes, 0,76 MiB)
+- firmware-updater: `/workspace/flipper-artifacts/flipper-z-f7-update-droplul-v3-fw.tgz` (24286162 bytes, 23,16 MiB)
+- SD-thema's en animaties: `/workspace/flipper-artifacts/flipper-z-f7-sd-dolphin-v3.zip` (9558803 bytes, 9,12 MiB; inclusief `LICENSE-ASSETS`)
+- DFU (herstel): `/workspace/flipper-artifacts/flipper-z-f7-full-droplul-v3.dfu` (794201 bytes, 0,76 MiB)
 
-Catalog-apps blijven compatibel met API 88.2.
+Firmware-commit: `c449d109` (`BUILD_DIRTY 0`). Catalog-apps blijven compatibel met API 88.2.
 
-Interne flash na deze build (COMPACT=1 DEBUG=0): `.text` 623476 (608.86 K),
-`.rodata` 169548 (165.57 K), **254588 bytes vrij (248.62 K)**. Firmware: 194
-flash-pagina's (laatste pagina 84,47% vol).
+Interne flash na deze build (COMPACT=1 DEBUG=0): `.text` 623292 (608.68 K),
+`.rodata` 169636 (165.66 K), **254684 bytes vrij (248.71 K)**. Firmware: 194
+flash-pagina's (laatste pagina 82,13% vol).
 
 
 
