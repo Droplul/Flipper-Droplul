@@ -88,14 +88,16 @@ App(
     sources=["plugins/supported_cards/troika.c"],
 )
 
-App(
-    appid="social_moscow_parser",
-    apptype=FlipperAppType.PLUGIN,
-    entry_point="social_moscow_plugin_ep",
-    targets=["f7"],
-    requires=["nfc"],
-    sources=["plugins/supported_cards/social_moscow.c"],
-)
+# Droplul: not built. Loading this parser needs 5-12 KB of heap at the moment a card is
+# parsed, which is what ran the NFC app out of memory. See nfc_supported_cards.c.
+# App(
+#     appid="social_moscow_parser",
+#     apptype=FlipperAppType.PLUGIN,
+#     entry_point="social_moscow_plugin_ep",
+#     targets=["f7"],
+#     requires=["nfc"],
+#     sources=["plugins/supported_cards/social_moscow.c"],
+# )
 
 App(
     appid="washcity_parser",
@@ -106,14 +108,16 @@ App(
     sources=["plugins/supported_cards/washcity.c"],
 )
 
-App(
-    appid="plantain_parser",
-    apptype=FlipperAppType.PLUGIN,
-    entry_point="plantain_plugin_ep",
-    targets=["f7"],
-    requires=["nfc"],
-    sources=["plugins/supported_cards/plantain.c"],
-)
+# Droplul: not built. Loading this parser needs 5-12 KB of heap at the moment a card is
+# parsed, which is what ran the NFC app out of memory. See nfc_supported_cards.c.
+# App(
+#     appid="plantain_parser",
+#     apptype=FlipperAppType.PLUGIN,
+#     entry_point="plantain_plugin_ep",
+#     targets=["f7"],
+#     requires=["nfc"],
+#     sources=["plugins/supported_cards/plantain.c"],
+# )
 
 App(
     appid="two_cities_parser",
@@ -223,15 +227,17 @@ App(
     requires=["nfc"],
     sources=["plugins/supported_cards/ndef.c"],
 )
-App(
-    appid="ndef_mfc_parser",
-    apptype=FlipperAppType.PLUGIN,
-    cdefines=[("NDEF_PROTO", "NDEF_PROTO_MFC")],
-    entry_point="ndef_plugin_ep",
-    targets=["f7"],
-    requires=["nfc"],
-    sources=["plugins/supported_cards/ndef.c"],
-)
+# Droplul: not built. Loading this parser needs 5-12 KB of heap at the moment a card is
+# parsed, which is what ran the NFC app out of memory. See nfc_supported_cards.c.
+# App(
+#     appid="ndef_mfc_parser",
+#     apptype=FlipperAppType.PLUGIN,
+#     cdefines=[("NDEF_PROTO", "NDEF_PROTO_MFC")],
+#     entry_point="ndef_plugin_ep",
+#     targets=["f7"],
+#     requires=["nfc"],
+#     sources=["plugins/supported_cards/ndef.c"],
+# )
 
 App(
     appid="ndef_slix_parser",
@@ -243,15 +249,17 @@ App(
     sources=["plugins/supported_cards/ndef.c"],
 )
 
-App(
-    appid="disney_infinity_parser",
-    apptype=FlipperAppType.PLUGIN,
-    entry_point="disney_infinity_plugin_ep",
-    targets=["f7"],
-    requires=["nfc"],
-    fap_libs=["mbedtls"],
-    sources=["plugins/supported_cards/disney_infinity.c"],
-)
+# Droplul: not built. Loading this parser needs 5-12 KB of heap at the moment a card is
+# parsed, which is what ran the NFC app out of memory. See nfc_supported_cards.c.
+# App(
+#     appid="disney_infinity_parser",
+#     apptype=FlipperAppType.PLUGIN,
+#     entry_point="disney_infinity_plugin_ep",
+#     targets=["f7"],
+#     requires=["nfc"],
+#     fap_libs=["mbedtls"],
+#     sources=["plugins/supported_cards/disney_infinity.c"],
+# )
 
 App(
     appid="cli_nfc",
@@ -310,14 +318,16 @@ App(
     sources=["plugins/supported_cards/banapass.c"],
 )
 
-App(
-    appid="aic_parser",
-    apptype=FlipperAppType.PLUGIN,
-    entry_point="aic_plugin_ep",
-    targets=["f7"],
-    requires=["nfc"],
-    sources=["plugins/supported_cards/aic.c"],
-)
+# Droplul: not built. Loading this parser needs 5-12 KB of heap at the moment a card is
+# parsed, which is what ran the NFC app out of memory. See nfc_supported_cards.c.
+# App(
+#     appid="aic_parser",
+#     apptype=FlipperAppType.PLUGIN,
+#     entry_point="aic_plugin_ep",
+#     targets=["f7"],
+#     requires=["nfc"],
+#     sources=["plugins/supported_cards/aic.c"],
+# )
 
 App(
     appid="hotels_parser",

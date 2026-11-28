@@ -1,4 +1,5 @@
 #include "nfc_supported_cards.h"
+#include "nfc_supported_cards_logic.h"
 #include "../api/nfc_app_api_interface.h"
 
 #include "../plugins/supported_cards/nfc_supported_card_plugin.h"
@@ -116,7 +117,16 @@ static const NfcSupportedCardsPlugin* nfc_supported_cards_get_plugin(
     FuriString* plugin_path = furi_string_alloc_printf(
         "%s/%s%s", NFC_SUPPORTED_CARDS_PLUGINS_PATH, name, NFC_SUPPORTED_CARDS_PLUGIN_SUFFIX);
     do {
-        if(instance->app) flipper_application_free(instance->app);
+        if(instance->app) {
+            flipper_application_free(instance->app);
+            instance->app = NULL;
+        }
+        /* Droplul: never load a parser into a nearly full heap (see nfc_supported_cards_logic.h) */
+        const size_t free_heap = memmgr_get_free_heap();
+        if(!nfc_supported_cards_heap_ok(free_heap)) {
+            FURI_LOG_W(TAG, "Low memory (%zu B free): skipping parser '%s'", free_heap, name);
+            break;
+        }
         instance->app = flipper_application_alloc(instance->storage, api_interface);
 
         if(flipper_application_preload(instance->app, furi_string_get_cstr(plugin_path)) !=
@@ -138,6 +148,24 @@ static const NfcSupportedCardsPlugin* nfc_supported_cards_get_plugin(
     furi_string_free(plugin_path);
 
     return plugin;
+}
+
+/* Parsers that are not built any more (see application.fam): their heap need while loading is what
+ * ran the NFC app out of memory on a MIFARE Classic 1K. A copy left on the SD card by an older
+ * update is skipped too, so it can never be loaded. */
+static const char* const nfc_supported_cards_skipped[] = {
+    "social_moscow",
+    "plantain",
+    "disney_infinity",
+    "aic",
+    "ndef_mfc",
+};
+
+static bool nfc_supported_cards_is_skipped(const char* name) {
+    for(size_t i = 0; i < COUNT_OF(nfc_supported_cards_skipped); i++) {
+        if(strcmp(name, nfc_supported_cards_skipped[i]) == 0) return true;
+    }
+    return false;
 }
 
 static const NfcSupportedCardsPlugin* nfc_supported_cards_get_next_plugin(
@@ -164,6 +192,8 @@ static const NfcSupportedCardsPlugin* nfc_supported_cards_get_next_plugin(
 
         // Trim suffix from file_name to save memory. The suffix will be concatenated on plugin load.
         instance->file_name[suffix_start_pos] = '\0';
+
+        if(nfc_supported_cards_is_skipped(instance->file_name)) continue;
 
         plugin = nfc_supported_cards_get_plugin(instance, instance->file_name, api_interface);
     } while(plugin == NULL); //-V654
