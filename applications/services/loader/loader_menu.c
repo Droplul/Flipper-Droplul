@@ -5,6 +5,7 @@
 #include <assets_icons.h>
 #include <applications.h>
 #include <archive/helpers/archive_favorites.h>
+#include <theme/theme.h>
 
 #include "loader.h"
 #include "loader_menu.h"
@@ -60,6 +61,7 @@ typedef struct {
     char favorite_names[FAVORITE_APPS_MAX][MAINMENU_APP_NAME_MAX];
     size_t favorite_count;
     bool favorites_is_root;
+    ThemeMenuIcons* theme_icons;
 } LoaderMenuApp;
 
 static void loader_menu_start(const char* name) {
@@ -148,6 +150,7 @@ static void loader_menu_build_menu(LoaderMenuApp* app, LoaderMenu* menu) {
             continue;
         }
         strlcpy(app->app_names[app->app_count], app->favorite_names[i], MAINMENU_APP_NAME_MAX);
+        icon = theme_menu_icons_get(app->theme_icons, app->app_names[app->app_count], icon);
         menu_add_item(
             app->primary_menu, start_name, icon, app->app_count, loader_menu_apps_callback, app);
         app->app_count++;
@@ -163,6 +166,7 @@ static void loader_menu_build_menu(LoaderMenuApp* app, LoaderMenu* menu) {
             continue;
         }
         strlcpy(app->app_names[app->app_count], menu_names[i], MAINMENU_APP_NAME_MAX);
+        icon = theme_menu_icons_get(app->theme_icons, app->app_names[app->app_count], icon);
         menu_add_item(
             app->primary_menu, start_name, icon, app->app_count, loader_menu_apps_callback, app);
         app->app_count++;
@@ -170,11 +174,16 @@ static void loader_menu_build_menu(LoaderMenuApp* app, LoaderMenu* menu) {
 
     size_t tail = app->app_count;
     menu_add_item(
-        app->primary_menu, "Settings", &A_Settings_14, tail++, loader_menu_switch_to_settings, app);
+        app->primary_menu,
+        "Settings",
+        theme_menu_icons_get(app->theme_icons, "Settings", &A_Settings_14),
+        tail++,
+        loader_menu_switch_to_settings,
+        app);
     menu_add_item(
         app->primary_menu,
         LOADER_APPLICATIONS_NAME,
-        &A_Plugins_14,
+        theme_menu_icons_get(app->theme_icons, LOADER_APPLICATIONS_NAME, &A_Plugins_14),
         tail++,
         loader_menu_applications_callback,
         (void*)menu);
@@ -218,6 +227,7 @@ static LoaderMenuApp* loader_menu_app_alloc(LoaderMenu* loader_menu) {
     app->primary_menu = menu_alloc();
     app->settings_menu = submenu_alloc();
     app->favorites_menu = submenu_alloc();
+    app->theme_icons = theme_menu_icons_alloc();
     app->favorites_is_root = loader_menu->open_favorites;
 
     loader_menu_build_menu(app, loader_menu);
@@ -255,6 +265,7 @@ static void loader_menu_app_free(LoaderMenuApp* app) {
     menu_free(app->primary_menu);
     submenu_free(app->settings_menu);
     submenu_free(app->favorites_menu);
+    theme_menu_icons_free(app->theme_icons);
     furi_record_close(RECORD_GUI);
     free(app);
 }

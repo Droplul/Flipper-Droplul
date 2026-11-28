@@ -10,12 +10,20 @@
 #include "animation_storage.h"
 #include <assets_dolphin_internal.h>
 #include <assets_dolphin_blocking.h>
+#include <theme/theme.h>
 
 #define TAG "AnimationStorage"
 
 #define ANIMATION_META_FILE     "meta.txt"
-#define ANIMATION_DIR           EXT_PATH("dolphin")
-#define ANIMATION_MANIFEST_FILE ANIMATION_DIR "/manifest.txt"
+#define ANIMATION_MANIFEST_FILE "manifest.txt"
+
+/* Theme engine: animation folder follows Settings -> Theme (default /ext/dolphin) */
+static FuriString* animation_storage_path(const char* relative) {
+    FuriString* path = furi_string_alloc();
+    theme_get_animation_dir(path);
+    furi_string_cat_printf(path, "/%s", relative);
+    return path;
+}
 
 static void animation_storage_free_bubbles(BubbleAnimation* animation);
 static void animation_storage_free_frames(BubbleAnimation* animation);
@@ -33,11 +41,12 @@ static bool animation_storage_load_single_manifest_info(
     flipper_format_set_strict_mode(file, true);
     FuriString* read_string;
     read_string = furi_string_alloc();
+    FuriString* manifest_path = animation_storage_path(ANIMATION_MANIFEST_FILE);
 
     do {
         uint32_t u32value;
         if(FSE_OK != storage_sd_status(storage)) break;
-        if(!flipper_format_file_open_existing(file, ANIMATION_MANIFEST_FILE)) break;
+        if(!flipper_format_file_open_existing(file, furi_string_get_cstr(manifest_path))) break;
 
         if(!flipper_format_read_header(file, read_string, &u32value)) break;
         if(furi_string_cmp_str(read_string, "Flipper Animation Manifest")) break;
@@ -70,6 +79,7 @@ static bool animation_storage_load_single_manifest_info(
     if(!result && manifest_info->name) {
         free((void*)manifest_info->name);
     }
+    furi_string_free(manifest_path);
     furi_string_free(read_string);
     flipper_format_free(file);
 
@@ -88,13 +98,14 @@ void animation_storage_fill_animation_list(StorageAnimationList_t* animation_lis
     flipper_format_set_strict_mode(file, true);
     FuriString* read_string;
     read_string = furi_string_alloc();
+    FuriString* manifest_path = animation_storage_path(ANIMATION_MANIFEST_FILE);
 
     do {
         uint32_t u32value;
         StorageAnimation* storage_animation = NULL;
 
         if(FSE_OK != storage_sd_status(storage)) break;
-        if(!flipper_format_file_open_existing(file, ANIMATION_MANIFEST_FILE)) break;
+        if(!flipper_format_file_open_existing(file, furi_string_get_cstr(manifest_path))) break;
         if(!flipper_format_read_header(file, read_string, &u32value)) break;
         if(furi_string_cmp_str(read_string, "Flipper Animation Manifest")) break;
         do {
@@ -123,6 +134,7 @@ void animation_storage_fill_animation_list(StorageAnimationList_t* animation_lis
         animation_storage_free_storage_animation(&storage_animation);
     } while(0);
 
+    furi_string_free(manifest_path);
     furi_string_free(read_string);
     flipper_format_free(file);
 
@@ -290,11 +302,14 @@ static bool animation_storage_load_frames(
     FileInfo file_info;
     FuriString* filename;
     filename = furi_string_alloc();
+    FuriString* animation_dir = furi_string_alloc();
+    theme_get_animation_dir(animation_dir);
     size_t max_filesize = ROUND_UP_TO(width, 8) * height + 1;
 
     for(int i = 0; i < icon->frame_count; ++i) {
         frames_ok = false;
-        furi_string_printf(filename, ANIMATION_DIR "/%s/frame_%d.bm", name, i);
+        furi_string_printf(
+            filename, "%s/%s/frame_%d.bm", furi_string_get_cstr(animation_dir), name, i);
 
         if(storage_common_stat(storage, furi_string_get_cstr(filename), &file_info) != FSE_OK)
             break;
@@ -340,6 +355,7 @@ static bool animation_storage_load_frames(
     }
 
     storage_file_free(file);
+    furi_string_free(animation_dir);
     furi_string_free(filename);
 
     return frames_ok;
@@ -445,7 +461,8 @@ static BubbleAnimation* animation_storage_load_animation(const char* name) {
 
         if(FSE_OK != storage_sd_status(storage)) break;
 
-        furi_string_printf(str, ANIMATION_DIR "/%s/" ANIMATION_META_FILE, name);
+        theme_get_animation_dir(str);
+        furi_string_cat_printf(str, "/%s/" ANIMATION_META_FILE, name);
         if(!flipper_format_file_open_existing(ff, furi_string_get_cstr(str))) break;
         if(!flipper_format_read_header(ff, str, &u32value)) break;
         if(furi_string_cmp_str(str, "Flipper Animation")) break;

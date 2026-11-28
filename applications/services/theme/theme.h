@@ -1,0 +1,103 @@
+/**
+ * @file theme.h
+ * Theme engine: per-theme animation set, boot screen, main-menu icons,
+ * passport background, level-up animation and sounds, loaded from
+ * /ext/dolphin_themes/<id>/. Data driven: any number of packs, no recompile.
+ *
+ * All functions are safe to call before the theme service started or when it
+ * is not running: they then behave like stock firmware (Off).
+ */
+#pragma once
+
+#include <furi.h>
+#include <gui/icon.h>
+#include <storage/storage.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define RECORD_THEME "theme"
+
+#define THEME_ROOT_DIR              EXT_PATH("dolphin_themes")
+#define THEME_DEFAULT_ANIMATION_DIR EXT_PATH("dolphin")
+#define THEME_SETTINGS_PATH         INT_PATH(".theme.settings")
+#define THEME_INFO_FILE             "theme.txt"
+#define THEME_SOUNDS_FILE           "sounds.txt"
+#define THEME_NIGHT_ID              "night"
+#define THEME_ID_SIZE               32
+#define THEME_CHAIN_MAX             3
+
+typedef struct Theme Theme;
+
+typedef struct {
+    char theme_id[THEME_ID_SIZE]; /**< folder name in THEME_ROOT_DIR, "" = Off (stock) */
+    bool holidays; /**< auto holiday packs (RTC date) */
+    bool night; /**< auto night pack 23:00-07:00 */
+    bool sounds; /**< boot jingle (sound_theme service) + level-up sound */
+    bool boot_screen; /**< themed boot splash */
+    uint8_t app_sounds; /**< SoundThemeAppsMode: 0 off, 1 launch, 2 launch+exit */
+} ThemeSettings;
+
+typedef enum {
+    ThemeEventChanged, /**< active packs changed: re-select animation */
+} ThemeEvent;
+
+/* Boot jingle and app-launch/exit blips are played by the sound_theme service
+ * (flipper-sounds patch); the theme engine drives its settings. */
+typedef enum {
+    ThemeSoundLevelup,
+    ThemeSoundCount,
+} ThemeSound;
+
+/** Opaque set of themed main-menu icons, owned by the menu that uses them */
+typedef struct ThemeMenuIcons ThemeMenuIcons;
+
+/* ---- settings ---- */
+void theme_settings_load(ThemeSettings* settings);
+bool theme_settings_save(const ThemeSettings* settings);
+void theme_get_settings(ThemeSettings* settings);
+/** Apply immediately (rebuild active pack chain, notify desktop). Does not save. */
+void theme_set_settings(const ThemeSettings* settings);
+
+/* ---- state ---- */
+FuriPubSub* theme_get_pubsub(Theme* theme);
+/** Increments whenever the active pack chain changes (settings, night, holiday) */
+uint32_t theme_get_generation(void);
+/** Human readable active chain, e.g. "xmas > matrix" or "Off" */
+void theme_get_active_description(FuriString* out);
+
+/* ---- assets ---- */
+/** Directory with manifest.txt for the dolphin animations (default /ext/dolphin) */
+void theme_get_animation_dir(FuriString* out_dir);
+/** Find relative asset (e.g. "passport_0.bm") in the active chain. */
+bool theme_find_asset(const char* relative_path, FuriString* out_path);
+
+/** Load "<base>_0.bm", "<base>_1.bm"... (max_frames) from the active chain.
+ * @return Icon (free with theme_icon_free) or NULL when not themed */
+Icon* theme_icon_alloc(
+    const char* base,
+    uint16_t width,
+    uint16_t height,
+    uint8_t frame_rate,
+    uint8_t max_frames);
+void theme_icon_free(Icon* icon);
+
+ThemeMenuIcons* theme_menu_icons_alloc(void);
+/** @return themed icon for menu entry `app_name` (14x14), or `fallback` */
+const Icon*
+    theme_menu_icons_get(ThemeMenuIcons* icons, const char* app_name, const Icon* fallback);
+void theme_menu_icons_free(ThemeMenuIcons* icons);
+
+/** Level-up one-shot animation (128x64, >= 2 frames) or NULL */
+Icon* theme_levelup_icon_alloc(void);
+/** Passport background 128x64 or NULL */
+Icon* theme_passport_icon_alloc(void);
+
+/* ---- sounds & splash (async, handled by the theme service thread) ---- */
+void theme_play_sound(ThemeSound sound);
+void theme_show_boot_preview(void);
+
+#ifdef __cplusplus
+}
+#endif

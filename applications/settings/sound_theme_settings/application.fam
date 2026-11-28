@@ -1,0 +1,9 @@
+App(
+    appid="sound_theme_settings",
+    name="Sound Theme",
+    apptype=FlipperAppType.SETTINGS,
+    entry_point="sound_theme_settings_app",
+    requires=["sound_theme", "gui"],
+    stack_size=1 * 1024,
+    order=45,
+)

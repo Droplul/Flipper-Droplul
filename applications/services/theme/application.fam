@@ -1,0 +1,16 @@
+App(
+    appid="theme",
+    name="ThemeSrv",
+    apptype=FlipperAppType.SERVICE,
+    entry_point="theme_srv",
+    cdefines=["SRV_THEME"],
+    requires=[
+        "gui",
+        "storage",
+        "notification",
+        "sound_theme",
+    ],
+    provides=["theme_settings"],
+    stack_size=2 * 1024,
+    order=55,
+)

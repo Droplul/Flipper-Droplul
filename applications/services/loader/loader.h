@@ -22,10 +22,14 @@ typedef enum {
     LoaderEventTypeApplicationLoadFailed,
     LoaderEventTypeApplicationStopped,
     LoaderEventTypeNoMoreAppsInQueue, //<! The normal `Stopped` event still fires before this one
+    LoaderEventTypeApplicationStarted, //<! App started OK; `application_name` is set
 } LoaderEventType;
 
 typedef struct {
     LoaderEventType type;
+    //<! Name/appid/path as passed to the loader. Only valid for `ApplicationStarted`, only during
+    //<! the callback (copy it if you need it later); NULL for all other events.
+    const char* application_name;
 } LoaderEvent;
 
 typedef enum {

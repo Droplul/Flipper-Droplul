@@ -6,6 +6,7 @@
 #include <dolphin/helpers/dolphin_state.h>
 
 #include <assets_icons.h>
+#include <theme/theme.h>
 
 #define MOODS_TOTAL  3
 #define BUTTHURT_MAX 3
@@ -31,6 +32,22 @@ static void input_callback(InputEvent* input, void* ctx) {
     if((input->type == InputTypeShort) && (input->key == InputKeyBack)) {
         furi_semaphore_release(semaphore);
     }
+}
+
+/* Theme engine: optional per-theme passport background (128x64) */
+static Icon* passport_theme_background = NULL;
+
+static void passport_draw_theme_frame(Canvas* canvas) {
+    canvas_draw_icon(canvas, 0, 0, passport_theme_background);
+    /* keep portrait and text readable whatever the artwork does */
+    canvas_set_color(canvas, ColorWhite);
+    canvas_draw_box(canvas, 8, 4, 48, 51);
+    canvas_draw_box(canvas, 57, 2, 68, 44);
+    canvas_set_color(canvas, ColorBlack);
+    /* XP bar background, same geometry as passport_bottom_128x18 */
+    canvas_draw_box(canvas, 58, 47, 66, 6);
+    canvas_draw_line(canvas, 59, 46, 122, 46);
+    canvas_draw_line(canvas, 59, 53, 122, 53);
 }
 
 static void render_callback(Canvas* canvas, void* ctx) {
@@ -62,11 +79,15 @@ static void render_callback(Canvas* canvas, void* ctx) {
     }
 
     // multipass
-    canvas_draw_icon(canvas, 0, 0, &I_passport_left_6x46);
-    canvas_draw_icon(canvas, 0, 46, &I_passport_bottom_128x18);
-    canvas_draw_line(canvas, 6, 0, 125, 0);
-    canvas_draw_line(canvas, 127, 2, 127, 47);
-    canvas_draw_dot(canvas, 126, 1);
+    if(passport_theme_background) {
+        passport_draw_theme_frame(canvas);
+    } else {
+        canvas_draw_icon(canvas, 0, 0, &I_passport_left_6x46);
+        canvas_draw_icon(canvas, 0, 46, &I_passport_bottom_128x18);
+        canvas_draw_line(canvas, 6, 0, 125, 0);
+        canvas_draw_line(canvas, 127, 2, 127, 47);
+        canvas_draw_dot(canvas, 126, 1);
+    }
 
     // portrait
     furi_assert((stats->level > 0) && (stats->level <= 3));
@@ -95,6 +116,7 @@ int32_t passport_app(void* p) {
     Dolphin* dolphin = furi_record_open(RECORD_DOLPHIN);
     DolphinStats stats = dolphin_stats(dolphin);
     furi_record_close(RECORD_DOLPHIN);
+    passport_theme_background = theme_passport_icon_alloc();
     view_port_draw_callback_set(view_port, render_callback, &stats);
     view_port_input_callback_set(view_port, input_callback, semaphore);
     Gui* gui = furi_record_open(RECORD_GUI);
@@ -106,6 +128,8 @@ int32_t passport_app(void* p) {
     gui_remove_view_port(gui, view_port);
     view_port_free(view_port);
     furi_record_close(RECORD_GUI);
+    theme_icon_free(passport_theme_background);
+    passport_theme_background = NULL;
     furi_semaphore_free(semaphore);
 
     return 0;

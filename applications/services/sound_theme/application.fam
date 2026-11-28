@@ -1,0 +1,10 @@
+App(
+    appid="sound_theme",
+    name="SoundThemeSrv",
+    apptype=FlipperAppType.SERVICE,
+    entry_point="sound_theme_srv",
+    cdefines=["SRV_SOUND_THEME"],
+    requires=["notification", "loader", "storage"],
+    stack_size=1536,
+    order=130,
+)

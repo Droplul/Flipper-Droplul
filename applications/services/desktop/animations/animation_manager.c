@@ -6,6 +6,7 @@
 #include <power/power_service/power.h>
 #include <storage/storage.h>
 #include <assets_icons.h>
+#include <theme/theme.h>
 
 #include "views/bubble_animation_view.h"
 #include "views/one_shot_animation_view.h"
@@ -35,6 +36,9 @@ struct AnimationManager {
     AnimationManagerState state;
     FuriPubSubSubscription* pubsub_subscription_storage;
     FuriPubSubSubscription* pubsub_subscription_dolphin;
+    FuriPubSubSubscription* pubsub_subscription_theme;
+    uint32_t theme_generation;
+    Icon* theme_levelup_icon;
     BubbleAnimationView* animation_view;
     OneShotView* one_shot_view;
     FuriTimer* idle_animation_timer;
@@ -139,6 +143,17 @@ static void animation_manager_dolphin_callback(const void* message, void* contex
     }
 }
 
+static void animation_manager_theme_callback(const void* message, void* context) {
+    const ThemeEvent* theme_event = message;
+    if(*theme_event == ThemeEventChanged) {
+        furi_assert(context);
+        AnimationManager* animation_manager = context;
+        if(animation_manager->check_blocking_callback) {
+            animation_manager->check_blocking_callback(animation_manager->context);
+        }
+    }
+}
+
 static void animation_manager_timer_callback(void* context) {
     furi_assert(context);
     AnimationManager* animation_manager = context;
@@ -170,6 +185,11 @@ void animation_manager_check_blocking_process(AnimationManager* animation_manage
             const StorageAnimationManifestInfo* manifest_info =
                 animation_storage_get_meta(animation_manager->current_animation);
             bool valid = animation_manager_is_valid_idle_animation(manifest_info, &stats);
+
+            /* theme / night / holiday changed: pick from the new animation set */
+            if(animation_manager->theme_generation != theme_get_generation()) {
+                valid = false;
+            }
 
             if(!valid) {
                 animation_manager_start_new_idle(animation_manager);
@@ -219,6 +239,7 @@ bool animation_manager_interact_process(AnimationManager* animation_manager) {
 static void animation_manager_start_new_idle(AnimationManager* animation_manager) {
     furi_assert(animation_manager);
 
+    animation_manager->theme_generation = theme_get_generation();
     StorageAnimation* new_animation = animation_manager_select_idle_animation(animation_manager);
     animation_manager_replace_current_animation(animation_manager, new_animation);
     const BubbleAnimation* bubble_animation =
@@ -324,6 +345,11 @@ AnimationManager* animation_manager_alloc(void) {
         dolphin_get_pubsub(dolphin), animation_manager_dolphin_callback, animation_manager);
     furi_record_close(RECORD_DOLPHIN);
 
+    Theme* theme = furi_record_open(RECORD_THEME);
+    animation_manager->pubsub_subscription_theme = furi_pubsub_subscribe(
+        theme_get_pubsub(theme), animation_manager_theme_callback, animation_manager);
+    furi_record_close(RECORD_THEME);
+
     animation_manager->blocking_shown_sd_ok = true;
     if(!animation_manager_check_blocking(animation_manager)) {
         animation_manager_start_new_idle(animation_manager);
@@ -334,6 +360,10 @@ AnimationManager* animation_manager_alloc(void) {
 
 void animation_manager_free(AnimationManager* animation_manager) {
     furi_assert(animation_manager);
+
+    Theme* theme = furi_record_open(RECORD_THEME);
+    furi_pubsub_unsubscribe(theme_get_pubsub(theme), animation_manager->pubsub_subscription_theme);
+    furi_record_close(RECORD_THEME);
 
     Dolphin* dolphin = furi_record_open(RECORD_DOLPHIN);
     furi_pubsub_unsubscribe(
@@ -516,7 +546,10 @@ void animation_manager_load_and_continue_animation(AnimationManager* animation_m
     } else if(animation_manager->state == AnimationManagerStateFreezedIdle) { //-V547
         /* check if we missed some system notifications, and set current_animation */
         bool blocked = animation_manager_check_blocking(animation_manager);
-        if(!blocked) {
+        /* theme changed while an app was running (e.g. Settings -> Theme): don't restore */
+        if(!blocked && animation_manager->theme_generation != theme_get_generation()) {
+            FURI_LOG_I(TAG, "Theme changed, selecting new idle animation");
+        } else if(!blocked) {
             /* if no blocking - try restore last one idle */
             StorageAnimation* restore_animation = animation_storage_find_animation(
                 furi_string_get_cstr(animation_manager->freezed_animation_name));
@@ -583,7 +616,13 @@ static void animation_manager_switch_to_one_shot_view(AnimationManager* animatio
     View* next_view = one_shot_view_get_view(animation_manager->one_shot_view);
     view_stack_remove_view(animation_manager->view_stack, prev_view);
     view_stack_add_view(animation_manager->view_stack, next_view);
-    if(stats.level == 1) {
+    /* Theme engine: themed level-up animation + sound (falls back to stock) */
+    theme_play_sound(ThemeSoundLevelup);
+    animation_manager->theme_levelup_icon = theme_levelup_icon_alloc();
+    if(animation_manager->theme_levelup_icon) {
+        one_shot_view_start_animation(
+            animation_manager->one_shot_view, animation_manager->theme_levelup_icon);
+    } else if(stats.level == 1) {
         one_shot_view_start_animation(animation_manager->one_shot_view, &A_Levelup1_128x64);
     } else if(stats.level == 2) {
         one_shot_view_start_animation(animation_manager->one_shot_view, &A_Levelup2_128x64);
@@ -602,4 +641,6 @@ static void animation_manager_switch_to_animation_view(AnimationManager* animati
     view_stack_add_view(animation_manager->view_stack, next_view);
     one_shot_view_free(animation_manager->one_shot_view);
     animation_manager->one_shot_view = NULL;
+    theme_icon_free(animation_manager->theme_levelup_icon);
+    animation_manager->theme_levelup_icon = NULL;
 }

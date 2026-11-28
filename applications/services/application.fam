@@ -12,5 +12,7 @@ App(
         "loader",
         "power",
         "namechanger_srv",
+        "sound_theme",
+        "theme",
     ],
 )
