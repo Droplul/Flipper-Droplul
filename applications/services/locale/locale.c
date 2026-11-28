@@ -45,11 +45,13 @@ void locale_format_time(
     uint8_t hours = datetime->hour;
     uint8_t am_pm = 0;
     if(format == LocaleTimeFormat12h) {
-        if(hours > 12) {
-            hours -= 12;
+        if(hours >= 12) {
             am_pm = 2;
         } else {
             am_pm = 1;
+        }
+        if(hours > 12) {
+            hours -= 12;
         }
         if(hours == 0) {
             hours = 12;

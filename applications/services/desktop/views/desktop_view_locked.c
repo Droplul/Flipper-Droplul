@@ -1,4 +1,5 @@
 #include <furi.h>
+#include <string.h>
 #include <furi_hal_rtc.h>
 #include <locale/locale.h>
 
@@ -136,28 +137,36 @@ void desktop_view_locked_update(DesktopViewLocked* locked_view) {
     if(view_state == DesktopViewLockedStateDoorsClosing) {
         /* timer already running for door animation */
     } else if(
-        locked_view->show_time &&
-        (model->view_state == DesktopViewLockedStateLocked ||
-         model->view_state == DesktopViewLockedStateLockedHintShown)) {
+        locked_view->show_time && (model->view_state == DesktopViewLockedStateLocked ||
+                                   model->view_state == DesktopViewLockedStateLockedHintShown)) {
         furi_timer_start(locked_view->timer, 1000);
     } else {
         furi_timer_stop(locked_view->timer);
     }
 }
 
-
 static void desktop_view_locked_draw_clock(Canvas* canvas) {
     DateTime dt;
     furi_hal_rtc_get_datetime(&dt);
-    uint8_t hour = dt.hour;
-    if(locale_get_time_format() == LocaleTimeFormat12h) {
-        if(hour > 12) hour -= 12;
-        if(hour == 0) hour = 12;
+    FuriString* time_str = furi_string_alloc();
+    locale_format_time(time_str, &dt, locale_get_time_format(), false);
+    const char* text = furi_string_get_cstr(time_str);
+    const char* space = strchr(text, ' ');
+    if(space) {
+        char clock[8];
+        size_t n = (size_t)(space - text);
+        if(n >= sizeof(clock)) n = sizeof(clock) - 1;
+        memcpy(clock, text, n);
+        clock[n] = '\0';
+        canvas_set_font(canvas, FontBigNumbers);
+        canvas_draw_str_aligned(canvas, 64, 34, AlignCenter, AlignCenter, clock);
+        canvas_set_font(canvas, FontSecondary);
+        canvas_draw_str_aligned(canvas, 64, 52, AlignCenter, AlignCenter, space + 1);
+    } else {
+        canvas_set_font(canvas, FontBigNumbers);
+        canvas_draw_str_aligned(canvas, 64, 38, AlignCenter, AlignCenter, text);
     }
-    char buffer[16];
-    snprintf(buffer, sizeof(buffer), "%02u:%02u", hour, dt.minute);
-    canvas_set_font(canvas, FontBigNumbers);
-    canvas_draw_str_aligned(canvas, 64, 38, AlignCenter, AlignCenter, buffer);
+    furi_string_free(time_str);
 }
 
 static void desktop_view_locked_draw(Canvas* canvas, void* model) {
@@ -212,8 +221,7 @@ static bool desktop_view_locked_input(InputEvent* event, void* context) {
         return false;
     }
 
-    if(locked_view->allow_poweroff && event->key == InputKeyBack &&
-       event->type == InputTypeLong &&
+    if(locked_view->allow_poweroff && event->key == InputKeyBack && event->type == InputTypeLong &&
        view_state != DesktopViewLockedStateDoorsClosing) {
         locked_view->callback(DesktopLockedEventPowerOff, locked_view->context);
         return true;
