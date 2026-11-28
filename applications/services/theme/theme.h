@@ -72,6 +72,8 @@ void theme_get_active_description(FuriString* out);
 void theme_get_animation_dir(FuriString* out_dir);
 /** Find relative asset (e.g. "passport_0.bm") in the active chain. */
 bool theme_find_asset(const char* relative_path, FuriString* out_path);
+/** Find the first pack in the active chain whose sounds.txt has `key`. */
+bool theme_find_sound_key(const char* key, FuriString* out_path);
 
 /** Load "<base>_0.bm", "<base>_1.bm"... (max_frames) from the active chain.
  * @return Icon (free with theme_icon_free) or NULL when not themed */

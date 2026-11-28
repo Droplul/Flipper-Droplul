@@ -2,7 +2,6 @@
 
 #include <furi_hal.h>
 #include <desktop/desktop_settings.h>
-#include <desktop/helpers/pin_code.h>
 #include <notification/notification_app.h>
 #include <storage/storage.h>
 #include <saved_struct.h>
@@ -19,7 +18,8 @@
 #define SOUND_THEME_SETTINGS_PATH      INT_PATH(SOUND_THEME_SETTINGS_FILE_NAME)
 #define SOUND_THEME_SETTINGS_MAGIC     (0x57)
 #define SOUND_THEME_SETTINGS_VER       (1)
-#define SOUND_THEME_NOTES_MAX          48
+#define SOUND_THEME_NOTES_MAX          32
+#define SOUND_THEME_TOTAL_MS_MAX       3000
 #define SOUND_THEME_WORKER_STACK       1536
 
 typedef enum {
@@ -40,6 +40,7 @@ struct SoundTheme {
     NotificationApp* notification;
     FuriMessageQueue* queue;
     FuriThread* worker;
+    uint32_t notes[SOUND_THEME_NOTES_MAX * 2];
 };
 
 static SoundTheme* sound_theme_instance = NULL;
@@ -102,13 +103,6 @@ void sound_theme_set_settings(SoundTheme* instance, const SoundThemeSettings* se
     }
 }
 
-static bool sound_theme_pin_lock_on_boot(void) {
-    if(!desktop_pin_code_is_set()) return false;
-    DesktopSettings settings;
-    if(!desktop_settings_try_load(&settings)) return true;
-    return settings.lock_on_boot;
-}
-
 static bool sound_theme_is_audible(SoundTheme* instance) {
     if(furi_hal_rtc_is_flag_set(FuriHalRtcFlagStealthMode)) return false;
     if(instance->notification->settings.speaker_volume <= 0.0f) return false;
@@ -146,13 +140,10 @@ static const char* sound_theme_key_for_app(const char* name) {
     return "Launch";
 }
 
-static bool sound_theme_load_notes(
-    const char* key,
-    uint32_t* values,
-    size_t* count_out) {
+static bool sound_theme_load_notes(const char* key, uint32_t* values, size_t* count_out) {
     FuriString* path = furi_string_alloc();
     bool ok = false;
-    if(!theme_find_asset(THEME_SOUNDS_FILE, path)) {
+    if(!theme_find_sound_key(key, path)) {
         furi_string_free(path);
         return false;
     }
@@ -184,26 +175,29 @@ static void sound_theme_play_notes(SoundTheme* instance, const uint32_t* values,
     if(!values || count < 2 || !sound_theme_is_audible(instance)) return;
     float vol = instance->notification->settings.speaker_volume;
     if(!furi_hal_speaker_acquire(50)) return;
-    for(size_t i = 0; i + 1 < count; i += 2) {
+    uint32_t remaining_ms = SOUND_THEME_TOTAL_MS_MAX;
+    for(size_t i = 0; i + 1 < count && remaining_ms > 0; i += 2) {
         uint32_t hz = values[i];
         uint32_t ms = values[i + 1];
         if(ms > 2000) ms = 2000;
+        if(ms > remaining_ms) ms = remaining_ms;
         if(hz >= 20 && hz <= 12000) {
             furi_hal_speaker_start((float)hz, vol);
         } else {
             furi_hal_speaker_stop();
         }
         furi_delay_ms(ms);
+        remaining_ms -= ms;
     }
     furi_hal_speaker_stop();
     furi_hal_speaker_release();
 }
 
-static void sound_theme_play_key(SoundTheme* instance, const char* key, const uint32_t* fb, size_t fb_n) {
-    uint32_t values[SOUND_THEME_NOTES_MAX * 2];
+static void
+    sound_theme_play_key(SoundTheme* instance, const char* key, const uint32_t* fb, size_t fb_n) {
     size_t count = 0;
-    if(sound_theme_load_notes(key, values, &count)) {
-        sound_theme_play_notes(instance, values, count);
+    if(sound_theme_load_notes(key, instance->notes, &count)) {
+        sound_theme_play_notes(instance, instance->notes, count);
     } else if(fb && fb_n) {
         sound_theme_play_notes(instance, fb, fb_n);
     }
@@ -218,7 +212,10 @@ static int32_t sound_theme_worker(void* context) {
         if(msg.type == SoundThemeMsgBoot) {
             if(settings.theme && settings.boot) {
                 sound_theme_play_key(
-                    instance, "Boot", sound_theme_fallback_boot, COUNT_OF(sound_theme_fallback_boot));
+                    instance,
+                    "Boot",
+                    sound_theme_fallback_boot,
+                    COUNT_OF(sound_theme_fallback_boot));
             }
         } else if(msg.type == SoundThemeMsgPreview) {
             sound_theme_play_key(
@@ -229,12 +226,11 @@ static int32_t sound_theme_worker(void* context) {
         } else if(msg.type == SoundThemeMsgLaunch) {
             if(settings.theme && settings.apps != SoundThemeAppsOff) {
                 const char* key = sound_theme_key_for_app(msg.app_name);
-                uint32_t values[SOUND_THEME_NOTES_MAX * 2];
                 size_t count = 0;
-                if(sound_theme_load_notes(key, values, &count) ||
+                if(sound_theme_load_notes(key, instance->notes, &count) ||
                    (strcmp(key, "Launch") != 0 &&
-                    sound_theme_load_notes("Launch", values, &count))) {
-                    sound_theme_play_notes(instance, values, count);
+                    sound_theme_load_notes("Launch", instance->notes, &count))) {
+                    sound_theme_play_notes(instance, instance->notes, count);
                 } else {
                     sound_theme_play_notes(
                         instance, sound_theme_fallback_blip, COUNT_OF(sound_theme_fallback_blip));
@@ -243,7 +239,10 @@ static int32_t sound_theme_worker(void* context) {
         } else if(msg.type == SoundThemeMsgExit) {
             if(settings.theme && settings.apps == SoundThemeAppsLaunchAndExit) {
                 sound_theme_play_key(
-                    instance, "Exit", sound_theme_fallback_blip, COUNT_OF(sound_theme_fallback_blip));
+                    instance,
+                    "Exit",
+                    sound_theme_fallback_blip,
+                    COUNT_OF(sound_theme_fallback_blip));
             }
         }
     }
@@ -292,13 +291,15 @@ int32_t sound_theme_srv(void* p) {
     instance->queue = furi_message_queue_alloc(4, sizeof(SoundThemeMsg));
     sound_theme_settings_load(&instance->settings);
     instance->notification = furi_record_open(RECORD_NOTIFICATION);
-    instance->worker = furi_thread_alloc_ex("SoundThemePlay", SOUND_THEME_WORKER_STACK, sound_theme_worker, instance);
+    instance->worker = furi_thread_alloc_ex(
+        "SoundThemePlay", SOUND_THEME_WORKER_STACK, sound_theme_worker, instance);
     furi_thread_start(instance->worker);
     sound_theme_instance = instance;
     furi_record_create(RECORD_SOUND_THEME, instance);
 
     /* Skip the boot jingle when the PIN lock will be shown first. */
-    if(instance->settings.theme != 0 && instance->settings.boot && !sound_theme_pin_lock_on_boot()) {
+    if(instance->settings.theme != 0 && instance->settings.boot &&
+       !desktop_settings_lock_on_boot()) {
         sound_theme_post(instance, SoundThemeMsgBoot, NULL);
     }
 

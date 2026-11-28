@@ -11,7 +11,6 @@
 #include <datetime/datetime.h>
 #include <locale/locale.h>
 #include <desktop/desktop_settings.h>
-#include <desktop/helpers/pin_code.h>
 #include <sound_theme/sound_theme.h>
 
 #define TAG "Theme"
@@ -19,12 +18,13 @@
 #define THEME_SETTINGS_MAGIC   0x54
 #define THEME_SETTINGS_VERSION 2
 
-#define THEME_MENU_ICONS_MAX  32
-#define THEME_SOUND_NOTES_MAX 48
-#define THEME_RECHECK_MS      60000
-#define THEME_SD_WAIT_MS      5000
-#define THEME_BOOT_FRAMES_MAX 24
-#define THEME_LEVELUP_MAX     32
+#define THEME_MENU_ICONS_MAX     32
+#define THEME_SOUND_NOTES_MAX    48
+#define THEME_SOUND_TOTAL_MS_MAX 3000
+#define THEME_RECHECK_MS         60000
+#define THEME_SD_WAIT_MS         5000
+#define THEME_BOOT_FRAMES_MAX    24
+#define THEME_LEVELUP_MAX        32
 
 typedef enum {
     ThemeMsgTypeSound,
@@ -52,6 +52,24 @@ struct ThemeMenuIcons {
     uint8_t count;
     Icon* icons[THEME_MENU_ICONS_MAX];
 };
+
+typedef struct {
+    uint32_t generation;
+    uint8_t count;
+    char slugs[THEME_MENU_ICONS_MAX][40];
+    Icon* icons[THEME_MENU_ICONS_MAX];
+} ThemeMenuIconCache;
+
+static ThemeMenuIconCache theme_menu_icon_cache;
+
+static void theme_menu_icon_cache_reset(void) {
+    for(uint8_t i = 0; i < theme_menu_icon_cache.count; i++) {
+        theme_icon_free(theme_menu_icon_cache.icons[i]);
+        theme_menu_icon_cache.icons[i] = NULL;
+        theme_menu_icon_cache.slugs[i][0] = '\0';
+    }
+    theme_menu_icon_cache.count = 0;
+}
 
 static Theme* theme_instance = NULL;
 
@@ -166,20 +184,21 @@ void theme_format_time(FuriString* out, uint8_t hour, uint8_t minute) {
 
 void theme_format_night_window(FuriString* out) {
     furi_check(out);
-    FuriString* start = furi_string_alloc();
-    FuriString* end = furi_string_alloc();
-    theme_format_time(start, THEME_NIGHT_START_HOUR, 0);
-    theme_format_time(end, THEME_NIGHT_END_HOUR, 0);
-    furi_string_printf(out, "%s-%s", furi_string_get_cstr(start), furi_string_get_cstr(end));
-    furi_string_free(start);
-    furi_string_free(end);
-}
-
-static bool theme_pin_lock_on_boot(void) {
-    if(!desktop_pin_code_is_set()) return false;
-    DesktopSettings settings;
-    if(!desktop_settings_try_load(&settings)) return true;
-    return settings.lock_on_boot;
+    /* The Theme settings value column is ~42 px. Full "11:00 PM-07:00 AM"
+     * does not fit; keep 24h as HH:MM-HH:MM and use a compact 12h form. */
+    if(locale_get_time_format() == LocaleTimeFormat12h) {
+        uint8_t start = THEME_NIGHT_START_HOUR;
+        uint8_t endh = THEME_NIGHT_END_HOUR;
+        const char* start_ap = (start >= 12) ? "PM" : "AM";
+        const char* end_ap = (endh >= 12) ? "PM" : "AM";
+        uint8_t sh = start % 12;
+        if(sh == 0) sh = 12;
+        uint8_t eh = endh % 12;
+        if(eh == 0) eh = 12;
+        furi_string_printf(out, "%u%s-%u%s", sh, start_ap, eh, end_ap);
+    } else {
+        furi_string_printf(out, "%02u:00-%02u:00", THEME_NIGHT_START_HOUR, THEME_NIGHT_END_HOUR);
+    }
 }
 
 /* ------------------------------------------------------------------------ */
@@ -316,6 +335,32 @@ bool theme_find_asset(const char* relative_path, FuriString* out_path) {
     for(uint8_t i = 0; i < chain.len && !found; i++) {
         furi_string_printf(out_path, THEME_ROOT_DIR "/%s/%s", chain.ids[i], relative_path);
         found = storage_file_exists(storage, furi_string_get_cstr(out_path));
+    }
+    furi_record_close(RECORD_STORAGE);
+    return found;
+}
+
+bool theme_find_sound_key(const char* key, FuriString* out_path) {
+    furi_check(key);
+    furi_check(out_path);
+
+    ThemeChain chain;
+    theme_chain_get(&chain);
+    if(!chain.len) return false;
+
+    bool found = false;
+    Storage* storage = furi_record_open(RECORD_STORAGE);
+    for(uint8_t i = 0; i < chain.len && !found; i++) {
+        furi_string_printf(out_path, THEME_ROOT_DIR "/%s/%s", chain.ids[i], THEME_SOUNDS_FILE);
+        if(!storage_file_exists(storage, furi_string_get_cstr(out_path))) continue;
+
+        FlipperFormat* ff = flipper_format_file_alloc(storage);
+        uint32_t count = 0;
+        if(flipper_format_file_open_existing(ff, furi_string_get_cstr(out_path)) &&
+           flipper_format_get_value_count(ff, key, &count) && count >= 2) {
+            found = true;
+        }
+        flipper_format_free(ff);
     }
     furi_record_close(RECORD_STORAGE);
     return found;
@@ -469,11 +514,32 @@ const Icon*
     theme_menu_icons_get(ThemeMenuIcons* icons, const char* app_name, const Icon* fallback) {
     if(!icons || !app_name || icons->count >= THEME_MENU_ICONS_MAX) return fallback;
     char slug[40];
-    char base[48];
     theme_slugify(app_name, slug, sizeof(slug));
     if(!slug[0]) return fallback;
-    snprintf(base, sizeof(base), "icons/%s", slug);
-    Icon* icon = theme_icon_alloc(base, 14, 14, 4, 8);
+
+    uint32_t generation = theme_get_generation();
+    if(theme_menu_icon_cache.generation != generation) {
+        theme_menu_icon_cache_reset();
+        theme_menu_icon_cache.generation = generation;
+    }
+
+    Icon* icon = NULL;
+    for(uint8_t i = 0; i < theme_menu_icon_cache.count; i++) {
+        if(!strcmp(theme_menu_icon_cache.slugs[i], slug)) {
+            icon = theme_menu_icon_cache.icons[i];
+            break;
+        }
+    }
+    if(!icon && theme_menu_icon_cache.count < THEME_MENU_ICONS_MAX) {
+        char base[48];
+        snprintf(base, sizeof(base), "icons/%s", slug);
+        icon = theme_icon_alloc(base, 14, 14, 4, 8);
+        if(icon) {
+            uint8_t n = theme_menu_icon_cache.count++;
+            strlcpy(theme_menu_icon_cache.slugs[n], slug, sizeof(theme_menu_icon_cache.slugs[n]));
+            theme_menu_icon_cache.icons[n] = icon;
+        }
+    }
     if(!icon) return fallback;
     icons->icons[icons->count++] = icon;
     return icon;
@@ -481,9 +547,7 @@ const Icon*
 
 void theme_menu_icons_free(ThemeMenuIcons* icons) {
     if(!icons) return;
-    for(uint8_t i = 0; i < icons->count; i++) {
-        theme_icon_free(icons->icons[i]);
-    }
+    /* Icons live in theme_menu_icon_cache until the theme generation changes. */
     free(icons);
 }
 
@@ -514,7 +578,8 @@ Icon* theme_levelup_icon_alloc(void) {
 /* Per-level level-up (dolphin-100 packs): levelup<level>_N.bm.
  * level = current level before the upgrade (1: 1->2, 2: 2->3).
  * For 2->3 the max-level celebration levelup3_N.bm is appended, so its last
- * two frames are the loop that runs until OK. Falls back to levelup_N.bm. */
+ * two frames are the loop that runs until Right (one_shot_animation_view).
+ * Falls back to levelup_N.bm. */
 Icon* theme_levelup_icon_alloc_level(uint8_t level) {
     char base[12];
     char first[20];
@@ -570,7 +635,7 @@ static void theme_play_sound_blocking(ThemeSound sound) {
     if(!chain.len) return;
 
     FuriString* path = furi_string_alloc();
-    if(!theme_find_asset(THEME_SOUNDS_FILE, path)) {
+    if(!theme_find_sound_key(theme_sound_keys[sound], path)) {
         furi_string_free(path);
         /* Short fallback on the speaker, not the notification thread. */
         NotificationApp* notification = furi_record_open(RECORD_NOTIFICATION);
@@ -615,16 +680,19 @@ static void theme_play_sound_blocking(ThemeSound sound) {
        notification->settings.speaker_volume > 0.0f && furi_hal_speaker_acquire(50)) {
         float vol = notification->settings.speaker_volume;
         size_t notes = count / 2;
-        for(size_t i = 0; i < notes; i++) {
+        uint32_t remaining_ms = THEME_SOUND_TOTAL_MS_MAX;
+        for(size_t i = 0; i < notes && remaining_ms > 0; i++) {
             uint32_t hz = values[i * 2];
             uint32_t ms = values[i * 2 + 1];
             if(ms > 2000) ms = 2000;
+            if(ms > remaining_ms) ms = remaining_ms;
             if(hz >= 20 && hz <= 12000) {
                 furi_hal_speaker_start((float)hz, vol);
             } else {
                 furi_hal_speaker_stop();
             }
             furi_delay_ms(ms);
+            remaining_ms -= ms;
         }
         furi_hal_speaker_stop();
         furi_hal_speaker_release();
@@ -820,7 +888,7 @@ int32_t theme_srv(void* p) {
     theme_chain_update(theme, true);
 
     /* PIN entry must win over the boot splash. */
-    if(theme->chain_len && settings.boot_screen && !theme_pin_lock_on_boot()) {
+    if(theme->chain_len && settings.boot_screen && !desktop_settings_lock_on_boot()) {
         theme_boot_splash(false);
     }
 

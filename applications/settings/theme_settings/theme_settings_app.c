@@ -183,7 +183,7 @@ int32_t theme_settings_app(void* p) {
     theme_add_bool(app, "Night mode", app->settings.night, auto_off_text, night_changed);
     /* Display-only: the window is computed in 24h internally (23:00-07:00). */
     theme_format_night_window(app->night_hours);
-    item = variable_item_list_add(app->list, "Night hours", 1, NULL, app);
+    item = variable_item_list_add(app->list, "Night", 1, NULL, app);
     variable_item_set_current_value_text(item, furi_string_get_cstr(app->night_hours));
     theme_add_bool(app, "Sounds", app->settings.sounds, on_off_text, sounds_changed);
     item = variable_item_list_add(
