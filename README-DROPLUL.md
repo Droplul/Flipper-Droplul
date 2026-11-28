@@ -105,12 +105,23 @@ Pixel-art in de themapacks is origineel werk voor privégebruik (zie de README b
 
 ## Installeren
 
-Kopieer het updater-archief naar de SD-kaart van je Flipper (map `update`) en start de update op het apparaat, of flash het `.dfu`-bestand via qFlipper / dfu-util.
+Het complete updater-archief is groter dan 25 MB. Daarom is v3 gesplitst
+in een firmware-pakket en een losse SD-zip, zodat elk bestand onder de
+limiet blijft. Korte handleiding: `INSTALLEER-v3.txt` in dezelfde map.
 
-Bestanden na deze build (paden worden na de compile ingevuld):
+1. Flash **eerst** `flipper-z-f7-update-droplul-v3-fw.tgz` met qFlipper
+   (of kopieer de map `f7-update-droplul-v3` naar `update/` op de SD en
+   start de update op de Flipper).
+2. Pak daarna `flipper-z-f7-sd-dolphin-v3.zip` uit in de **root van de
+   SD-kaart**, zodat `/ext/dolphin/` en `/ext/dolphin_themes/` ontstaan.
+   Gebruik het liefst een kaartlezer.
+3. Het `.dfu`-bestand is alleen voor herstel (qFlipper/DFU), zonder thema's.
 
-- updater: `/workspace/flipper-artifacts/flipper-z-f7-update-droplul-v3.tgz`
-- DFU: `/workspace/flipper-artifacts/flipper-z-f7-full-droplul-v3.dfu`
+Bestanden (elk onder 25 MB / 26214400 bytes):
+
+- firmware-updater: `/workspace/flipper-artifacts/flipper-z-f7-update-droplul-v3-fw.tgz` (24574519 bytes, 23,44 MiB)
+- SD-thema's en animaties: `/workspace/flipper-artifacts/flipper-z-f7-sd-dolphin-v3.zip` (8389807 bytes, 8,00 MiB)
+- DFU (herstel): `/workspace/flipper-artifacts/flipper-z-f7-full-droplul-v3.dfu` (793713 bytes, 0,76 MiB)
 
 Catalog-apps blijven compatibel met API 88.2.
 
