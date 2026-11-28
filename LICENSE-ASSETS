@@ -1,0 +1,53 @@
+License for Droplul theme and animation assets
+==============================================
+
+The original 1-bit pixel art in this project — theme packs under
+dolphin_themes/, the custom dolphin animations, boot/passport/level-up
+and menu-icon frames, and pack sounds.txt files — is licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+    SPDX-License-Identifier: CC-BY-4.0
+    https://creativecommons.org/licenses/by/4.0/
+    Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Copyright (c) 2026 Droplul contributors (including the New Bot theme
+and dolphin-100 artwork created for this firmware).
+
+You are free to share and adapt the assets, including commercially,
+provided you give appropriate credit, indicate if changes were made,
+and do not suggest endorsement by the authors or by any third party
+named in the homages below. A sufficient credit line is:
+
+    Droplul theme assets, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+This license does not cover:
+
+- Official Flipper Zero firmware, which remains GNU GPLv3 (see LICENSE).
+- The 32 official stock dolphin animations shipped with firmware 1.5.1,
+  which remain under the Flipper Devices terms in the official tree.
+- Third-party catalog FAPs bundled for convenience; those keep the
+  license chosen by each app's author. See the official catalog.
+- Trademarks and third-party story or brand elements mentioned only
+  as short homage (they are not licensed to you by this file).
+
+Origin and attribution of the artwork
+-------------------------------------
+
+The pixel art itself is original work drawn at 128x64 (1-bit) for
+private and public use with this firmware. There is no Crypto Live or
+@CryptoLiveNL content.
+
+Some packs briefly homage well-known works. Those lines and silhouettes
+are short, independently drawn tributes, not official assets, logos, or
+endorsements:
+
+- Matrix-themed packs include short original phrases in the spirit of
+  The Matrix (Warner Bros. / Village Roadshow). They are brief
+  quotations or paraphrases in a 1-bit homage, not movie stills or
+  official typography.
+- Game-themed packs (for example arcade, retro, ninja, or similar
+  roles) are generic 1-bit homages, not rips of commercial sprites.
+- The Solana pack is a 1-bit homage and does not use an official logo.
+
+If you redistribute a pack that uses one of those themes, keep this
+file (or an equivalent credit) with the assets.

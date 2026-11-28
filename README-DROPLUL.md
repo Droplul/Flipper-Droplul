@@ -22,7 +22,8 @@ Region Information.
 - **Rolling-code-TX kan echte ontvangers desynchroniseren** (auto-afstandsbediening,
   poorten, alarmen). Alleen gebruiken als je begrijpt wat dat betekent.
 - Deze firmware bevat **geen** jamming, BLE-spam, MAC- of serienummer-spoofing,
-  en geen Sub-GHz-bruteforce- of seed-tools.
+  en geen Sub-GHz-bruteforce- of seed-tools. Het catalogus-FAP-pack sluit
+  dezelfde categorie uit (zie Catalogus-blocklist).
 - Er zit **geen Crypto Live- of @CryptoLiveNL-content** in deze build.
 
 ## Wat zit erin
@@ -68,7 +69,34 @@ Documentatie en hook-punten: `/workspace/flipper-firmware-features/README.md` en
 
 ## Licenties van assets
 
-Pixel-art in de themapacks is origineel werk voor privégebruik (zie de README bij flipper-dolphin-100). Korte Matrix-citaten, Solana als 1-bit homage (geen officieel logo), en generic game-homages. Geen Crypto Live-branding. Firmware-patches zijn GPLv3, net als de officiële 1.5.1-basis.
+De originele 1-bit pixel-art van de themapacks, custom dolfijn-animaties,
+bootsplash-, passport- en menu-iconen en `sounds.txt` staat onder
+**Creative Commons Attribution 4.0 International (CC BY 4.0)**. Zie
+`LICENSE-ASSETS` in deze repo (SPDX: CC-BY-4.0,
+https://creativecommons.org/licenses/by/4.0/). De assets blijven in de
+publieke tree. Vermeld bij hergebruik: „Droplul theme assets, CC BY 4.0".
+
+Herkomst (kort, details in `LICENSE-ASSETS`): het tekenwerk is origineel
+voor dit project (o.a. New Bot / dolphin-100). Sommige packs zijn
+hommages, geen officieel materiaal: korte Matrix-citaten of -parafrasen
+(The Matrix, Warner Bros. / Village Roadshow), generic game-hommages
+(geen geripte sprites) en een 1-bit Solana-hommage (geen officieel logo).
+Er zit geen Crypto Live- of @CryptoLiveNL-content in.
+
+De firmware zelf blijft GPLv3, net als de officiële 1.5.1-basis. De 32
+officiële dolfijn-animaties vallen onder de Flipper Devices-voorwaarden.
+Catalog-FAP's behouden de licentie van hun auteur.
+
+## Catalogus-blocklist
+
+Het meegeleverde FAP-pack is de officiële catalogus (API 88.2) minus apps
+die andermans apparatuur verstoren of identiteitsfraude mogelijk maken.
+Uitgesloten aliassen: `esp32_wifi_marauder`, `marauder_gui`, `ghost_esp`,
+`flip_wifi`, `magspoof`, `tesla_mod`, `dcf77_clock_spoof`. De filter en
+motivering staan in `applications_user/droplul_pack/BLOCKLIST.md` en in
+`scripts/bundle_catalog_apps.py`. Daarmee klopt de claim dat deze release
+geen jamming, BLE-spam, deauth, MAC/serial-spoof, mag-/RFID-spoof of
+Tesla-charge-port-tools meelevert.
 
 ## Terug naar officiële 1.5.1
 
@@ -90,6 +118,10 @@ Pixel-art in de themapacks is origineel werk voor privégebruik (zie de README b
 - Versie zichtbaar in About.
 - Review-fixes (stack van power/theme/sound_theme, 12u AM/PM, lockscreenklok, nachtlabel, geluidsduur, icon-cache, sounds.txt-doorval, Sub-GHz ±1 kHz, lint, configureerbare asset-paden).
 - SD-assets komen uit de herstelde dolphin-100-zips (geen oude vuile packs). Standaardmanifest: 152 mix. Officiële 32 animatiemappen komen uit de firmware-updater.
+- TX-waarschuwing in het Sub-GHz-menu is alleen-lezen; unlock gaat alleen aan via Radio Settings na bevestigen. Enige persistente bron: `/int/.droplul_tx_unlock` (`TxUnlock` in last_subghz.settings wordt genegeerd).
+- Region Information toont of unlock echt aan of uit staat. Bij uitzetten wordt een extended frequentie eerst teruggezet naar een legale band.
+- Catalogus-blocklist (7 aliassen + trefwoorden); zie `LICENSE-ASSETS` (CC BY 4.0) voor thema-assets.
+- Met TX-unlock UIT zijn rolling-code-bestanden niet zendbaar (strenger dan stock OFW). Dat is bewust: rolling-code-TX alleen na waarschuwing.
 
 
 ## Korte testlijst
@@ -124,8 +156,8 @@ limiet blijft. Korte handleiding: `INSTALLEER-v3.txt` in dezelfde map.
    officiële animatiemappen niet.
 3. Het `.dfu`-bestand is alleen voor herstel (qFlipper/DFU), zonder thema's.
 
-Bestanden (elk onder 25 MB / 26214400 bytes), gebouwd vanaf commit
-`c6462eb` (schoon, `BUILD_DIRTY 0`):
+Bestanden (elk onder 25 MB / 26214400 bytes), in `flipper-artifacts/`
+naast de build, gebouwd vanaf een schone tree (`BUILD_DIRTY 0`):
 
 - firmware-updater: `/workspace/flipper-artifacts/flipper-z-f7-update-droplul-v3-fw.tgz` (24574448 bytes, 23,44 MiB)
 - SD-thema's en animaties: `/workspace/flipper-artifacts/flipper-z-f7-sd-dolphin-v3.zip` (9557511 bytes, 9,11 MiB)
