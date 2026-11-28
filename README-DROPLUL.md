@@ -60,7 +60,7 @@ Zonder optimalisatie zou de firmware het hele manifest bij **elke** idle-animati
 
 ## Thema- en geluidsformaat (hardware-onafhankelijk)
 
-Documentatie en hook-punten: `/workspace/flipper-firmware-features/README.md` en `/workspace/flipper-sounds/INTEGRATIE.md`.
+Het thema- en geluidsformaat staat hieronder beschreven (theme.txt, sounds.txt, animaties).
 
 - `theme.txt` — `Filetype: Flipper Theme` / `Version: 1`
 - `sounds.txt` — `Filetype: Flipper Theme Sounds` / `Version: 1` (paren `hz ms`, 0 Hz = pauze; sleutels `Boot:`, `Launch:`, `Exit:`, `Levelup:`, plus optionele app-sleutels)
@@ -123,6 +123,7 @@ Tesla-charge-port-tools meelevert.
 - Catalogus-blocklist (7 aliassen + trefwoorden); zie `LICENSE-ASSETS` (CC BY 4.0) voor thema-assets.
 - Met TX-unlock UIT zijn rolling-code-bestanden niet zendbaar (strenger dan stock OFW). Dat is bewust: rolling-code-TX alleen na waarschuwing.
 - Aantal themapacks teruggebracht van 100 naar 50 (curatie van de mooiste packs, levels per thema behouden). Standaard idle-manifest is de 182-mix met stock-fallback.
+- Archive-zoekthread krijgt de stopvlag voor de join bij sluiten. Ongebruikte WarningAck-vlag verwijderd; DroplulRadio-type staat op één plek. README verwijst niet meer naar private /workspace-paden.
 
 
 ## Korte testlijst
@@ -159,12 +160,12 @@ limiet blijft. Korte handleiding: `INSTALLEER-v3.txt` in dezelfde map.
    blijft kiesbaar). Verwijder de officiële animatiemappen niet.
 3. Het `.dfu`-bestand is alleen voor herstel (qFlipper/DFU), zonder thema's.
 
-Bestanden (elk onder 25 MB / 26214400 bytes), in `flipper-artifacts/`
-naast de build, gebouwd vanaf een schone tree (`BUILD_DIRTY 0`):
+Bestanden (elk onder 25 MB / 26214400 bytes), naast deze README in de releasemap,
+gebouwd vanaf een schone tree (`BUILD_DIRTY 0`):
 
-- firmware-updater: `/workspace/flipper-artifacts/flipper-z-f7-update-droplul-v3-fw.tgz` (24286162 bytes, 23,16 MiB)
-- SD-thema's en animaties: `/workspace/flipper-artifacts/flipper-z-f7-sd-dolphin-v3.zip` (4891201 bytes, 4,66 MiB; 50 packs, `LICENSE-ASSETS` en `THEME_PACKS.md`)
-- DFU (herstel): `/workspace/flipper-artifacts/flipper-z-f7-full-droplul-v3.dfu` (794201 bytes, 0,76 MiB)
+- firmware-updater: `flipper-z-f7-update-droplul-v3-fw.tgz` (24286162 bytes, 23,16 MiB)
+- SD-thema's en animaties: `flipper-z-f7-sd-dolphin-v3.zip` (4891201 bytes, 4,66 MiB; 50 packs, `LICENSE-ASSETS` en `THEME_PACKS.md`)
+- DFU (herstel): `flipper-z-f7-full-droplul-v3.dfu` (794201 bytes, 0,76 MiB)
 
 Firmware-commit: `c449d109` (`BUILD_DIRTY 0`). Catalog-apps blijven compatibel met API 88.2.
 
