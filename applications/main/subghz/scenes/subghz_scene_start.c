@@ -116,7 +116,7 @@ bool subghz_scene_start_on_event(void* context, SceneManagerEvent event) {
         } else if(event.event == SubmenuIndexTxWarning) {
             scene_manager_set_scene_state(
                 subghz->scene_manager, SubGhzSceneStart, SubmenuIndexTxWarning);
-            scene_manager_next_scene(subghz->scene_manager, SubGhzSceneTxWarning);
+            scene_manager_next_scene(subghz->scene_manager, SubGhzSceneTxWarningInfo);
             return true;
         }
     }

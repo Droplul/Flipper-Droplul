@@ -77,6 +77,7 @@ struct SubGhz {
 
 void subghz_set_default_preset(SubGhz* subghz);
 void subghz_last_settings_update(SubGhz* subghz);
+void subghz_tx_unlock_apply(SubGhz* subghz, bool enabled);
 void subghz_blink_start(SubGhz* subghz);
 void subghz_blink_stop(SubGhz* subghz);
 

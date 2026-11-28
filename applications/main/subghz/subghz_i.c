@@ -1,4 +1,5 @@
 #include "subghz_i.h"
+#include <droplul_radio/droplul_radio.h>
 
 #include "assets_icons.h"
 #include "subghz/types.h"
@@ -57,6 +58,30 @@ void subghz_set_default_preset(SubGhz* subghz) {
 
     subghz_txrx_set_preset(
         subghz->txrx, subghz_setting_get_preset_name(setting, preset_index), frequency, NULL, 0);
+}
+
+void subghz_tx_unlock_apply(SubGhz* subghz, bool enabled) {
+    furi_assert(subghz);
+    droplul_radio_set_unlocked(enabled);
+
+    /* Reload official or extended frequency lists for the new flag. */
+    SubGhzSetting* setting = subghz_txrx_get_setting(subghz->txrx);
+    subghz_setting_load(setting, EXT_PATH("subghz/assets/setting_user"));
+
+    if(!enabled && subghz->last_settings) {
+        /* Turning unlock off while sitting on an extended frequency would
+         * crash in furi_hal_subghz_set_frequency_and_path. Clamp first. */
+        uint32_t frequency = subghz->last_settings->frequency;
+        if(!frequency || !furi_hal_subghz_is_frequency_valid(frequency)) {
+            frequency = subghz_setting_get_default_frequency(setting);
+            if(!furi_hal_subghz_is_frequency_valid(frequency)) {
+                frequency = SUBGHZ_LAST_SETTING_DEFAULT_FREQUENCY;
+            }
+            subghz->last_settings->frequency = frequency;
+            subghz_last_settings_save(subghz->last_settings);
+        }
+    }
+    subghz_set_default_preset(subghz);
 }
 
 void subghz_blink_start(SubGhz* subghz) {

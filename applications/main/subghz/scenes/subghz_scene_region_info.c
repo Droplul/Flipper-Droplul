@@ -1,6 +1,7 @@
 #include "../subghz_i.h" // IWYU pragma: keep
 
 #include <furi_hal_region.h>
+#include <droplul_radio/droplul_radio.h>
 
 void subghz_scene_region_info_on_enter(void* context) {
     SubGhz* subghz = context;
@@ -19,9 +20,15 @@ void subghz_scene_region_info_on_enter(void* context) {
     } else {
         furi_string_cat_printf(buffer, "Region: N/A\n");
     }
-    furi_string_cat_printf(
-        buffer,
-        "\nTX unlocked (own risk).\nYou are responsible for\nlegal use. Extended bands\ncan damage the radio.");
+    if(droplul_radio_is_unlocked()) {
+        furi_string_cat_printf(
+            buffer,
+            "\nTX unlocked (own risk).\nYou are responsible for\nlegal use. Extended bands\ncan damage the radio.");
+    } else {
+        furi_string_cat_printf(
+            buffer,
+            "\nTX unlock is OFF.\nOfficial bands only.\nEnable under Radio Settings\nafter reading the warning.");
+    }
 
     widget_add_string_multiline_element(
         subghz->widget, 0, 0, AlignLeft, AlignTop, FontPrimary, "Region Information");

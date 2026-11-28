@@ -1,6 +1,5 @@
 #include "../subghz_i.h"
 #include <droplul_radio/droplul_radio.h>
-#include <storage/storage.h>
 
 static void subghz_scene_tx_warning_callback(GuiButtonType result, InputType type, void* context) {
     SubGhz* subghz = context;
@@ -42,28 +41,14 @@ bool subghz_scene_tx_warning_on_event(void* context, SceneManagerEvent event) {
         if(event.event == SubGhzCustomEventSceneTxWarningAck) {
             if(subghz->last_settings) {
                 subghz->last_settings->warning_ack = true;
-                subghz->last_settings->tx_unlock = true;
                 subghz_last_settings_save(subghz->last_settings);
             }
-            if(furi_record_exists(RECORD_DROPLUL_RADIO)) {
-                DroplulRadio* radio = furi_record_open(RECORD_DROPLUL_RADIO);
-                radio->tx_unlock = true;
-                furi_record_close(RECORD_DROPLUL_RADIO);
-            }
-            Storage* storage = furi_record_open(RECORD_STORAGE);
-            File* file = storage_file_alloc(storage);
-            if(storage_file_open(file, DROPLUL_RADIO_UNLOCK_PATH, FSAM_WRITE, FSOM_CREATE_ALWAYS)) {
-                uint8_t value = 1;
-                storage_file_write(file, &value, 1);
-                storage_file_close(file);
-            }
-            storage_file_free(file);
-            furi_record_close(RECORD_STORAGE);
-            if(scene_manager_has_previous_scene(subghz->scene_manager, SubGhzSceneStart)) {
+            subghz_tx_unlock_apply(subghz, true);
+            if(scene_manager_has_previous_scene(subghz->scene_manager, SubGhzSceneRadioSettings)) {
                 scene_manager_search_and_switch_to_previous_scene(
-                    subghz->scene_manager, SubGhzSceneStart);
+                    subghz->scene_manager, SubGhzSceneRadioSettings);
             } else {
-                scene_manager_next_scene(subghz->scene_manager, SubGhzSceneStart);
+                scene_manager_previous_scene(subghz->scene_manager);
             }
             return true;
         }
