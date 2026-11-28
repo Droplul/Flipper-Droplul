@@ -12,6 +12,7 @@
 #include <assets_dolphin_internal.h>
 #include <assets_dolphin_blocking.h>
 #include <theme/theme.h>
+#include <dolphin/dolphin.h>
 
 #define TAG "AnimationStorage"
 
@@ -28,11 +29,14 @@ static FuriString* animation_storage_path(const char* relative) {
 
 /* Manifest cache: a 400-entry /ext/dolphin manifest is ~34 KB. Re-parsing it
  * with FlipperFormat on every idle selection can take 1-3 s on SD. Read once,
- * keep metadata in RAM (~17 KB for official + 400 custom), rebuild only when
- * the theme animation directory changes. */
-#define ANIM_MANIFEST_NAME_MAX 32
-#define ANIM_MANIFEST_DIR_MAX  128
-#define ANIM_MANIFEST_FILE_MAX (128 * 1024)
+ * keep compact metadata in RAM, rebuild only when the theme animation
+ * directory changes. fill_animation_list then keeps only entries that match
+ * the current dolphin level/butthurt (cap ~150) so the list heap stays small.
+ */
+#define ANIM_MANIFEST_NAME_MAX   32
+#define ANIM_MANIFEST_DIR_MAX    128
+#define ANIM_MANIFEST_FILE_MAX   (128 * 1024)
+#define ANIM_MANIFEST_ACTIVE_MAX 150
 
 typedef struct {
     char name[ANIM_MANIFEST_NAME_MAX];
@@ -275,18 +279,30 @@ void animation_storage_fill_animation_list(StorageAnimationList_t* animation_lis
     furi_assert(!StorageAnimationList_size(*animation_list));
 
     Storage* storage = furi_record_open(RECORD_STORAGE);
+    Dolphin* dolphin = furi_record_open(RECORD_DOLPHIN);
+    DolphinStats stats = dolphin_stats(dolphin);
+    furi_record_close(RECORD_DOLPHIN);
     if(animation_storage_cache_ensure(storage)) {
-        for(size_t i = 0; i < anim_manifest_cache_count; i++) {
+        size_t added = 0;
+        for(size_t i = 0; i < anim_manifest_cache_count && added < ANIM_MANIFEST_ACTIVE_MAX; i++) {
+            const AnimationManifestEntry* entry = &anim_manifest_cache[i];
+            if(stats.level < entry->min_level || stats.level > entry->max_level) {
+                continue;
+            }
+            if(stats.butthurt < entry->min_butthurt || stats.butthurt > entry->max_butthurt) {
+                continue;
+            }
             StorageAnimation* storage_animation = malloc(sizeof(StorageAnimation));
             storage_animation->external = true;
             storage_animation->animation = NULL;
-            storage_animation->manifest_info.name = strdup(anim_manifest_cache[i].name);
-            storage_animation->manifest_info.min_butthurt = anim_manifest_cache[i].min_butthurt;
-            storage_animation->manifest_info.max_butthurt = anim_manifest_cache[i].max_butthurt;
-            storage_animation->manifest_info.min_level = anim_manifest_cache[i].min_level;
-            storage_animation->manifest_info.max_level = anim_manifest_cache[i].max_level;
-            storage_animation->manifest_info.weight = anim_manifest_cache[i].weight;
+            storage_animation->manifest_info.name = strdup(entry->name);
+            storage_animation->manifest_info.min_butthurt = entry->min_butthurt;
+            storage_animation->manifest_info.max_butthurt = entry->max_butthurt;
+            storage_animation->manifest_info.min_level = entry->min_level;
+            storage_animation->manifest_info.max_level = entry->max_level;
+            storage_animation->manifest_info.weight = entry->weight;
             StorageAnimationList_push_back(*animation_list, storage_animation);
+            added++;
         }
     }
 
