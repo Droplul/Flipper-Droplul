@@ -18,11 +18,11 @@
 #define THEME_SETTINGS_MAGIC   0x54
 #define THEME_SETTINGS_VERSION 2
 
-#define THEME_MENU_ICONS_MAX     32
-#define THEME_RECHECK_MS         60000
-#define THEME_SD_WAIT_MS         5000
-#define THEME_BOOT_FRAMES_MAX    24
-#define THEME_LEVELUP_MAX        32
+#define THEME_MENU_ICONS_MAX  32
+#define THEME_RECHECK_MS      60000
+#define THEME_SD_WAIT_MS      5000
+#define THEME_BOOT_FRAMES_MAX 24
+#define THEME_LEVELUP_MAX     32
 
 typedef enum {
     ThemeMsgTypeSound,
