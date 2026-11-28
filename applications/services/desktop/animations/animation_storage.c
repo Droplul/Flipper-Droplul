@@ -48,6 +48,10 @@ static void animation_storage_cache_reset(void) {
     anim_manifest_cache_dir[0] = '\0';
 }
 
+void animation_storage_release_manifest_cache(void) {
+    animation_storage_cache_reset();
+}
+
 static size_t animation_storage_manifest_read(void* context, void* buffer, size_t size) {
     return storage_file_read((File*)context, buffer, size);
 }

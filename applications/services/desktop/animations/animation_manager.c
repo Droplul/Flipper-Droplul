@@ -525,6 +525,9 @@ void animation_manager_unload_and_stall_animation(AnimationManager* animation_ma
 
     bubble_animation_freeze(animation_manager->animation_view);
     animation_storage_free_storage_animation(&animation_manager->current_animation);
+    /* An app is about to run: hand the manifest cache back to the heap (the NFC app
+     * and others need the RAM). It is rebuilt lazily when the desktop returns. */
+    animation_storage_release_manifest_cache();
 }
 
 void animation_manager_load_and_continue_animation(AnimationManager* animation_manager) {

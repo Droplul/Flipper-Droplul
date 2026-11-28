@@ -35,6 +35,14 @@ LIST_DEF(StorageAnimationList, StorageAnimation*, M_PTR_OPLIST)
 void animation_storage_fill_animation_list(StorageAnimationList_t* list);
 
 /**
+ * Free the cached SD manifest (about 7-9 KB of heap with a full /ext/dolphin
+ * manifest). It is rebuilt on demand by the next list fill or manifest lookup,
+ * so it is safe to call whenever no animation list is being built.
+ * Desktop thread only (same as every other function here).
+ */
+void animation_storage_release_manifest_cache(void);
+
+/**
  * Get bubble animation of storage animation.
  * Bubble Animation is a structure which describes animation
  * independent of it's place of storage and meta data.
