@@ -6,13 +6,31 @@ Keeps every official animation and appends unique custom ones from
 """
 from __future__ import annotations
 
+import os
 import shutil
 import sys
 from pathlib import Path
 
-CUSTOM = Path("/workspace/flipper-dolphin-100/sd/dolphin")
+DEFAULT_CUSTOM = Path("/workspace/flipper-dolphin-100/sd/dolphin")
 OFFICIAL_MANIFEST = Path(__file__).resolve().parents[3] / "assets" / "dolphin" / "external" / "manifest.txt"
 SKIP_NAME = ("crypto live", "cryptolive", "cryptolivenl", "@cryptolivenl")
+
+
+def configured_path(env_name: str, default: Path) -> Path | None:
+    """Resolve an asset path. None means "skip this source".
+
+    DROPLUL_BUNDLE_SD_ASSETS=0 disables optional SD asset bundling.
+    An empty env override also skips. A set-but-missing path fails the build.
+    """
+    flag = os.environ.get("DROPLUL_BUNDLE_SD_ASSETS", "1").strip().lower()
+    if flag in ("0", "false", "no"):
+        return None
+    raw = os.environ.get(env_name)
+    if raw is not None:
+        if raw.strip() == "":
+            return None
+        return Path(raw)
+    return default
 
 
 def is_blocked(name: str) -> bool:
@@ -64,17 +82,23 @@ def main(argv: list[str]) -> int:
     else:
         print(f"No manifest in {dest}", file=sys.stderr)
         return 1
-    if not CUSTOM.is_dir():
-        print(f"No custom animations at {CUSTOM}")
+    custom = configured_path("DROPLUL_DOLPHIN_DIR", DEFAULT_CUSTOM)
+    if custom is None:
+        print("Skipping custom dolphin merge (DROPLUL_BUNDLE_SD_ASSETS disabled)")
+        (out / ".droplul_merged").write_text("skipped\n", encoding="utf-8")
         return 0
+    if not custom.is_dir():
+        print(f"ERROR: custom dolphin dir missing: {custom}", file=sys.stderr)
+        print("Set DROPLUL_DOLPHIN_DIR to a valid path or DROPLUL_BUNDLE_SD_ASSETS=0", file=sys.stderr)
+        return 1
 
     official = existing_names(OFFICIAL_MANIFEST) if OFFICIAL_MANIFEST.is_file() else existing_names(out / "manifest.txt")
     # Drop leftovers from an older merge (e.g. v2's 108 anims) so /ext/dolphin
     # is official stock + the current custom pack only.
     current = existing_names(out / "manifest.txt")
     keep = official | set()
-    if (CUSTOM / "manifest.txt").is_file():
-        for line in (CUSTOM / "manifest.txt").read_text(errors="replace").splitlines():
+    if (custom / "manifest.txt").is_file():
+        for line in (custom / "manifest.txt").read_text(errors="replace").splitlines():
             if line.startswith("Name: "):
                 keep.add(line.split(":", 1)[1].strip())
     stale = current - official  # remove previously merged custom names first
@@ -89,7 +113,7 @@ def main(argv: list[str]) -> int:
         print(f"Reset dolphin tree to {len(official)} official animations (dropped leftovers)")
 
     official = existing_names(out / "manifest.txt")
-    blocks = custom_blocks(CUSTOM / "manifest.txt", official)
+    blocks = custom_blocks(custom / "manifest.txt", official)
     copied = 0
     for block in blocks:
         name = ""
@@ -97,7 +121,7 @@ def main(argv: list[str]) -> int:
             if line.startswith("Name: "):
                 name = line.split(":", 1)[1].strip()
                 break
-        src = CUSTOM / name
+        src = custom / name
         if not src.is_dir():
             print("missing anim dir", name)
             continue
