@@ -21,7 +21,6 @@
 #define SOUND_THEME_SETTINGS_VER       (1)
 #define SOUND_THEME_NOTES_MAX          48
 #define SOUND_THEME_TOTAL_MS_MAX       3000
-#define SOUND_THEME_WORKER_STACK       2048
 
 typedef enum {
     SoundThemeMsgPreview,
@@ -40,7 +39,6 @@ struct SoundTheme {
     SoundThemeSettings settings;
     NotificationApp* notification;
     FuriMessageQueue* queue;
-    FuriThread* worker;
     uint32_t notes[SOUND_THEME_NOTES_MAX * 2];
 };
 
@@ -203,10 +201,15 @@ static void
     }
 }
 
-static int32_t sound_theme_worker(void* context) {
-    SoundTheme* instance = context;
+/* Plays everything queued so far. Runs on the theme service thread (see theme_srv): the sound
+ * theme has no thread, and so no second stack, of its own. */
+void sound_theme_service_drain(SoundTheme* instance) {
+    furi_check(instance);
     SoundThemeMsg msg;
-    while(furi_message_queue_get(instance->queue, &msg, FuriWaitForever) == FuriStatusOk) {
+    while(furi_message_queue_get(instance->queue, &msg, 0) == FuriStatusOk) {
+        if(!instance->notification) {
+            instance->notification = furi_record_open(RECORD_NOTIFICATION);
+        }
         SoundThemeSettings settings;
         sound_theme_get_settings(instance, &settings);
         if(msg.type == SoundThemeMsgBoot) {
@@ -246,7 +249,6 @@ static int32_t sound_theme_worker(void* context) {
             }
         }
     }
-    return 0;
 }
 
 static void sound_theme_post(SoundTheme* instance, SoundThemeMsgType type, const char* name) {
@@ -254,6 +256,7 @@ static void sound_theme_post(SoundTheme* instance, SoundThemeMsgType type, const
     SoundThemeMsg msg = {.type = type, .app_name = {0}};
     if(name) strlcpy(msg.app_name, name, sizeof(msg.app_name));
     furi_message_queue_put(instance->queue, &msg, 0);
+    theme_service_wake();
 }
 
 void sound_theme_preview(SoundTheme* instance, SoundThemeKind kind) {
@@ -261,6 +264,7 @@ void sound_theme_preview(SoundTheme* instance, SoundThemeKind kind) {
     SoundThemeMsg msg = {.type = SoundThemeMsgPreview, .app_name = {0}};
     msg.app_name[0] = (char)kind;
     furi_message_queue_put(instance->queue, &msg, 0);
+    theme_service_wake();
 }
 
 void sound_theme_on_app_started(const char* application_name) {
@@ -274,26 +278,22 @@ static void sound_theme_loader_callback(const void* message, void* context) {
     /* LoaderEvent stays stock (API 88.2). Exit sounds use ApplicationStopped. */
     if(event->type == LoaderEventTypeApplicationStopped) {
         sound_theme_post(instance, SoundThemeMsgExit, NULL);
+    } else if(event->type == LoaderEventTypeApplicationBeforeLoad) {
+        /* Give the themed main-menu icons back to the heap while an app runs. */
+        theme_menu_icons_release_idle();
     }
 }
 
-int32_t sound_theme_srv(void* p) {
-    UNUSED(p);
+/* No thread of its own: theme_srv creates and runs the sound theme. */
+void sound_theme_on_system_start(void) {
+}
 
-    if(furi_hal_rtc_get_boot_mode() != FuriHalRtcBootModeNormal) {
-        furi_thread_suspend(furi_thread_get_current_id());
-        return 0;
-    }
-
+SoundTheme* sound_theme_service_alloc(void) {
     SoundTheme* instance = malloc(sizeof(SoundTheme));
     memset(instance, 0, sizeof(SoundTheme));
     instance->mutex = furi_mutex_alloc(FuriMutexTypeNormal);
     instance->queue = furi_message_queue_alloc(4, sizeof(SoundThemeMsg));
     sound_theme_settings_load(&instance->settings);
-    instance->notification = furi_record_open(RECORD_NOTIFICATION);
-    instance->worker = furi_thread_alloc_ex(
-        "SoundThemePlay", SOUND_THEME_WORKER_STACK, sound_theme_worker, instance);
-    furi_thread_start(instance->worker);
     sound_theme_instance = instance;
     furi_record_create(RECORD_SOUND_THEME, instance);
 
@@ -302,11 +302,12 @@ int32_t sound_theme_srv(void* p) {
        !desktop_settings_lock_on_boot()) {
         sound_theme_post(instance, SoundThemeMsgBoot, NULL);
     }
+    return instance;
+}
 
+void sound_theme_service_attach(SoundTheme* instance) {
+    furi_check(instance);
     Loader* loader = furi_record_open(RECORD_LOADER);
     furi_pubsub_subscribe(loader_get_pubsub(loader), sound_theme_loader_callback, instance);
     furi_record_close(RECORD_LOADER);
-
-    furi_thread_suspend(furi_thread_get_current_id());
-    return 0;
 }

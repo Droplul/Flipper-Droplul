@@ -3,7 +3,7 @@
  * Sound-theme service: boot jingle, app-launch/exit blips and previews.
  *
  * Sounds load from the active theme pack on SD (`sounds.txt`), not from
- * flash tables. Playback uses a worker thread and furi_hal_speaker, so the
+ * flash tables. Playback runs on the theme service thread and uses furi_hal_speaker, so the
  * notification thread is never blocked. Stealth mode and Notification volume
  * are honoured. Public SDK is unchanged: loader hooks are a private symbol.
  */
@@ -50,6 +50,14 @@ void sound_theme_preview(SoundTheme* instance, SoundThemeKind kind);
 
 /** Private loader hook: do not add to loader.h (keeps API 88.2). */
 void sound_theme_on_app_started(const char* application_name);
+
+/* ---- owned by the theme service thread (theme_srv): the sound theme has no thread ---- */
+/** Create the instance and the record. Does not block on other services. */
+SoundTheme* sound_theme_service_alloc(void);
+/** Hook the loader events (blocks until the loader service exists). */
+void sound_theme_service_attach(SoundTheme* instance);
+/** Play the queued sounds (blocking while they sound). */
+void sound_theme_service_drain(SoundTheme* instance);
 
 #ifdef __cplusplus
 }

@@ -90,6 +90,10 @@ ThemeMenuIcons* theme_menu_icons_alloc(void);
 const Icon*
     theme_menu_icons_get(ThemeMenuIcons* icons, const char* app_name, const Icon* fallback);
 void theme_menu_icons_free(ThemeMenuIcons* icons);
+/** Free the cached menu icons (heap) when no main menu is open. Cheap, never blocks.
+ * Called when an app starts so the icons do not occupy RAM while it runs; the next
+ * menu open reloads them from the pack. */
+void theme_menu_icons_release_idle(void);
 
 /** Level-up one-shot animation (128x64, >= 2 frames) or NULL */
 Icon* theme_levelup_icon_alloc(void);
@@ -107,6 +111,8 @@ void theme_format_night_window(FuriString* out);
 /* ---- sounds & splash (async, handled by the theme service thread) ---- */
 void theme_play_sound(ThemeSound sound);
 void theme_show_boot_preview(void);
+/** Wake the theme service thread: the sound theme has queued a sound for it to play. */
+void theme_service_wake(void);
 
 #ifdef __cplusplus
 }

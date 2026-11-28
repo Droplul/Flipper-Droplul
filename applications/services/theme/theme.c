@@ -30,6 +30,7 @@ typedef enum {
     ThemeMsgTypeBootPreview,
     ThemeMsgTypeRecheck,
     ThemeMsgTypeSyncSound,
+    ThemeMsgTypeSoundWake,
 } ThemeMsgType;
 
 typedef struct {
@@ -53,25 +54,34 @@ struct ThemeMenuIcons {
 };
 
 typedef struct {
+    char slug[40];
+    Icon* icon;
+} ThemeMenuIconEntry;
+
+typedef struct {
     FuriMutex* mutex;
     uint32_t generation;
     uint8_t count;
-    char slugs[THEME_MENU_ICONS_MAX][40];
-    Icon* icons[THEME_MENU_ICONS_MAX];
+    uint8_t open_menus; /**< live ThemeMenuIcons users; icons are only freed at 0 */
+    /* On the heap while icons are cached, not a 1.4 KB static: static RAM comes off the heap for
+     * good, for every app, whether or not a menu with themed icons is open. */
+    ThemeMenuIconEntry* entries;
 } ThemeMenuIconCache;
 
 static ThemeMenuIconCache theme_menu_icon_cache;
 
 static void theme_menu_icon_cache_reset(void) {
     for(uint8_t i = 0; i < theme_menu_icon_cache.count; i++) {
-        theme_icon_free(theme_menu_icon_cache.icons[i]);
-        theme_menu_icon_cache.icons[i] = NULL;
-        theme_menu_icon_cache.slugs[i][0] = '\0';
+        theme_icon_free(theme_menu_icon_cache.entries[i].icon);
     }
+    free(theme_menu_icon_cache.entries);
+    theme_menu_icon_cache.entries = NULL;
     theme_menu_icon_cache.count = 0;
 }
 
 static Theme* theme_instance = NULL;
+/* Owned by the theme service thread, which also plays its sounds (no second thread/stack). */
+static SoundTheme* theme_sound_instance = NULL;
 
 /* ------------------------------------------------------------------------ */
 /* Settings                                                                  */
@@ -508,6 +518,14 @@ ThemeMenuIcons* theme_menu_icons_alloc(void) {
     if(!chain.len) return NULL;
     ThemeMenuIcons* icons = malloc(sizeof(ThemeMenuIcons));
     icons->count = 0;
+    if(theme_menu_icon_cache.mutex) {
+        furi_check(
+            furi_mutex_acquire(theme_menu_icon_cache.mutex, FuriWaitForever) == FuriStatusOk);
+    }
+    theme_menu_icon_cache.open_menus++;
+    if(theme_menu_icon_cache.mutex) {
+        furi_mutex_release(theme_menu_icon_cache.mutex);
+    }
     return icons;
 }
 
@@ -523,27 +541,41 @@ const Icon*
             furi_mutex_acquire(theme_menu_icon_cache.mutex, FuriWaitForever) == FuriStatusOk);
     }
 
+    /* The theme changed. The cached icons may only be freed when nothing points at them: no other
+     * open menu (open_menus counts this caller) and none handed out to this one yet. Otherwise a
+     * menu item would draw a freed icon. Then the old icons stay until the menu is closed; icons
+     * that are not cached yet are not loaded (fallback) so old and new packs never mix. */
+    bool stale = false;
     uint32_t generation = theme_get_generation();
     if(theme_menu_icon_cache.generation != generation) {
-        theme_menu_icon_cache_reset();
-        theme_menu_icon_cache.generation = generation;
+        if(theme_menu_icon_cache.open_menus <= 1 && icons->count == 0) {
+            theme_menu_icon_cache_reset();
+            theme_menu_icon_cache.generation = generation;
+        } else {
+            stale = true;
+        }
     }
 
     Icon* icon = NULL;
     for(uint8_t i = 0; i < theme_menu_icon_cache.count; i++) {
-        if(!strcmp(theme_menu_icon_cache.slugs[i], slug)) {
-            icon = theme_menu_icon_cache.icons[i];
+        if(!strcmp(theme_menu_icon_cache.entries[i].slug, slug)) {
+            icon = theme_menu_icon_cache.entries[i].icon;
             break;
         }
     }
-    if(!icon && theme_menu_icon_cache.count < THEME_MENU_ICONS_MAX) {
+    if(!icon && !stale && theme_menu_icon_cache.count < THEME_MENU_ICONS_MAX) {
         char base[48];
         snprintf(base, sizeof(base), "icons/%s", slug);
         icon = theme_icon_alloc(base, 14, 14, 4, 8);
         if(icon) {
-            uint8_t n = theme_menu_icon_cache.count++;
-            strlcpy(theme_menu_icon_cache.slugs[n], slug, sizeof(theme_menu_icon_cache.slugs[n]));
-            theme_menu_icon_cache.icons[n] = icon;
+            if(!theme_menu_icon_cache.entries) {
+                theme_menu_icon_cache.entries =
+                    malloc(sizeof(ThemeMenuIconEntry) * THEME_MENU_ICONS_MAX);
+            }
+            ThemeMenuIconEntry* entry =
+                &theme_menu_icon_cache.entries[theme_menu_icon_cache.count++];
+            strlcpy(entry->slug, slug, sizeof(entry->slug));
+            entry->icon = icon;
         }
     }
     if(theme_menu_icon_cache.mutex) {
@@ -556,8 +588,27 @@ const Icon*
 
 void theme_menu_icons_free(ThemeMenuIcons* icons) {
     if(!icons) return;
-    /* Icons live in theme_menu_icon_cache until the theme generation changes. */
+    /* Icons live in theme_menu_icon_cache until the theme generation changes or
+     * theme_menu_icons_release_idle() runs while no menu uses them. */
+    if(theme_menu_icon_cache.mutex) {
+        furi_check(
+            furi_mutex_acquire(theme_menu_icon_cache.mutex, FuriWaitForever) == FuriStatusOk);
+    }
+    if(theme_menu_icon_cache.open_menus) theme_menu_icon_cache.open_menus--;
+    if(theme_menu_icon_cache.mutex) {
+        furi_mutex_release(theme_menu_icon_cache.mutex);
+    }
     free(icons);
+}
+
+void theme_menu_icons_release_idle(void) {
+    if(!theme_menu_icon_cache.mutex) return;
+    /* Never block the caller (loader thread): skip when a menu is loading icons. */
+    if(furi_mutex_acquire(theme_menu_icon_cache.mutex, 0) != FuriStatusOk) return;
+    if(theme_menu_icon_cache.open_menus == 0) {
+        theme_menu_icon_cache_reset();
+    }
+    furi_mutex_release(theme_menu_icon_cache.mutex);
 }
 
 static uint32_t
@@ -641,6 +692,13 @@ void theme_play_sound(ThemeSound sound) {
     SoundTheme* instance = furi_record_open(RECORD_SOUND_THEME);
     sound_theme_preview(instance, SoundThemeKindLevelup);
     furi_record_close(RECORD_SOUND_THEME);
+}
+
+void theme_service_wake(void) {
+    Theme* theme = theme_instance;
+    if(!theme) return;
+    ThemeMsg msg = {.type = ThemeMsgTypeSoundWake};
+    furi_message_queue_put(theme->queue, &msg, 0);
 }
 
 void theme_show_boot_preview(void) {
@@ -754,6 +812,8 @@ static void theme_boot_splash(bool with_sound) {
     /* at boot the sound_theme service plays the jingle itself */
     if(with_sound) theme_sound_preview_boot();
     while(!splash.dismissed && (furi_get_tick() - splash.start_tick) < duration) {
+        /* the boot jingle plays while the splash shows */
+        if(theme_sound_instance) sound_theme_service_drain(theme_sound_instance);
         furi_delay_ms(20);
     }
 
@@ -806,6 +866,8 @@ int32_t theme_srv(void* p) {
         return 0;
     }
 
+    theme_sound_instance = sound_theme_service_alloc();
+
     ThemeSettings settings;
     theme_settings_load(&settings);
     furi_check(furi_mutex_acquire(theme->mutex, FuriWaitForever) == FuriStatusOk);
@@ -834,9 +896,12 @@ int32_t theme_srv(void* p) {
     furi_pubsub_subscribe(storage_get_pubsub(storage), theme_storage_callback, theme);
     furi_record_close(RECORD_STORAGE);
 
+    sound_theme_service_attach(theme_sound_instance);
+
     ThemeMsg msg;
     uint32_t last_check = furi_get_tick();
     while(1) {
+        sound_theme_service_drain(theme_sound_instance);
         if(furi_message_queue_get(theme->queue, &msg, THEME_RECHECK_MS) == FuriStatusOk) {
             if(msg.type == ThemeMsgTypeSound) {
                 theme_play_sound(msg.sound);
