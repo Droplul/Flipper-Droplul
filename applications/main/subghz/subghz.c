@@ -222,6 +222,13 @@ void subghz_free(SubGhz* subghz) {
     // threshold rssi
     subghz_threshold_rssi_free(subghz->threshold_rssi);
 
+    // Save last settings while txrx is still alive (it reads the preset from it)
+    if(subghz->last_settings) {
+        subghz_last_settings_update(subghz);
+        subghz_last_settings_free(subghz->last_settings);
+        subghz->last_settings = NULL;
+    }
+
     //Worker & Protocol & History
     subghz_history_free(subghz->history);
 
@@ -234,12 +241,6 @@ void subghz_free(SubGhz* subghz) {
     // Notifications
     furi_record_close(RECORD_NOTIFICATION);
     subghz->notifications = NULL;
-
-    if(subghz->last_settings) {
-        subghz_last_settings_update(subghz);
-        subghz_last_settings_free(subghz->last_settings);
-        subghz->last_settings = NULL;
-    }
 
     // Path strings
     furi_string_free(subghz->file_path);

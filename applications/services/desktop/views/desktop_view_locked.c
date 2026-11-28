@@ -145,6 +145,22 @@ void desktop_view_locked_update(DesktopViewLocked* locked_view) {
     }
 }
 
+static void desktop_view_locked_draw_clock_backdrop(
+    Canvas* canvas,
+    int32_t cx,
+    int32_t top,
+    int32_t bottom,
+    uint16_t inner_w) {
+    const int pad = 3;
+    const int32_t box_w = (int32_t)inner_w + pad * 2;
+    const int32_t box_x = cx - box_w / 2;
+    const int32_t box_h = bottom - top;
+    if(box_w <= 0 || box_h <= 0) return;
+    canvas_set_color(canvas, ColorWhite);
+    canvas_draw_rbox(canvas, box_x, top, box_w, box_h, 3);
+    canvas_set_color(canvas, ColorBlack);
+}
+
 static void desktop_view_locked_draw_clock(Canvas* canvas) {
     DateTime dt;
     furi_hal_rtc_get_datetime(&dt);
@@ -158,12 +174,36 @@ static void desktop_view_locked_draw_clock(Canvas* canvas) {
         if(n >= sizeof(clock)) n = sizeof(clock) - 1;
         memcpy(clock, text, n);
         clock[n] = '\0';
+
+        canvas_set_font(canvas, FontBigNumbers);
+        uint16_t clock_w = canvas_string_width(canvas, clock);
+        uint8_t clock_h = canvas_current_font_height(canvas);
+        canvas_set_font(canvas, FontSecondary);
+        uint16_t am_w = canvas_string_width(canvas, space + 1);
+        uint8_t am_h = canvas_current_font_height(canvas);
+        const int pad = 3;
+        const int32_t clock_cy = 34;
+        const int32_t am_cy = 52;
+        uint16_t inner_w = clock_w > am_w ? clock_w : am_w;
+        desktop_view_locked_draw_clock_backdrop(
+            canvas,
+            64,
+            clock_cy - (int32_t)clock_h / 2 - pad,
+            am_cy + (int32_t)am_h / 2 + pad,
+            inner_w);
+
         canvas_set_font(canvas, FontBigNumbers);
         canvas_draw_str_aligned(canvas, 64, 34, AlignCenter, AlignCenter, clock);
         canvas_set_font(canvas, FontSecondary);
         canvas_draw_str_aligned(canvas, 64, 52, AlignCenter, AlignCenter, space + 1);
     } else {
         canvas_set_font(canvas, FontBigNumbers);
+        uint16_t tw = canvas_string_width(canvas, text);
+        uint8_t th = canvas_current_font_height(canvas);
+        const int pad = 3;
+        const int32_t cy = 38;
+        desktop_view_locked_draw_clock_backdrop(
+            canvas, 64, cy - (int32_t)th / 2 - pad, cy + (int32_t)th / 2 + pad, tw);
         canvas_draw_str_aligned(canvas, 64, 38, AlignCenter, AlignCenter, text);
     }
     furi_string_free(time_str);

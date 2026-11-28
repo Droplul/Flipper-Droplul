@@ -315,6 +315,41 @@ static bool animation_storage_load_single_manifest_info(
     return result;
 }
 
+static bool animation_storage_entry_is_stock(const char* name) {
+    return !strncmp(name, "L1_", 3) || !strncmp(name, "L2_", 3) || !strncmp(name, "L3_", 3);
+}
+
+static bool animation_storage_entry_matches(
+    const AnimationManifestEntry* entry,
+    const DolphinStats* stats) {
+    if(stats->level < entry->min_level || stats->level > entry->max_level) {
+        return false;
+    }
+    if(stats->butthurt < entry->min_butthurt || stats->butthurt > entry->max_butthurt) {
+        return false;
+    }
+    return true;
+}
+
+static bool animation_storage_list_add_entry(
+    StorageAnimationList_t* animation_list,
+    const AnimationManifestEntry* entry,
+    size_t* added) {
+    if(*added >= ANIM_MANIFEST_ACTIVE_MAX) return false;
+    StorageAnimation* storage_animation = malloc(sizeof(StorageAnimation));
+    storage_animation->external = true;
+    storage_animation->animation = NULL;
+    storage_animation->manifest_info.name = strdup(entry->name);
+    storage_animation->manifest_info.min_butthurt = entry->min_butthurt;
+    storage_animation->manifest_info.max_butthurt = entry->max_butthurt;
+    storage_animation->manifest_info.min_level = entry->min_level;
+    storage_animation->manifest_info.max_level = entry->max_level;
+    storage_animation->manifest_info.weight = entry->weight;
+    StorageAnimationList_push_back(*animation_list, storage_animation);
+    (*added)++;
+    return true;
+}
+
 void animation_storage_fill_animation_list(StorageAnimationList_t* animation_list) {
     furi_assert(sizeof(StorageAnimationList_t) == sizeof(void*));
     furi_assert(!StorageAnimationList_size(*animation_list));
@@ -324,26 +359,33 @@ void animation_storage_fill_animation_list(StorageAnimationList_t* animation_lis
     DolphinStats stats = dolphin_stats(dolphin);
     furi_record_close(RECORD_DOLPHIN);
     if(animation_storage_cache_ensure(storage)) {
+        /* If the matching set is larger than the cap, keep a deterministic
+         * selection: official stock first, then exact current-level theme
+         * anims, then remaining matches (ranges / Max). File order only
+         * decides within each group. */
         size_t added = 0;
         for(size_t i = 0; i < anim_manifest_cache_count && added < ANIM_MANIFEST_ACTIVE_MAX; i++) {
             const AnimationManifestEntry* entry = &anim_manifest_cache[i];
-            if(stats.level < entry->min_level || stats.level > entry->max_level) {
-                continue;
+            if(animation_storage_entry_is_stock(entry->name) &&
+               animation_storage_entry_matches(entry, &stats)) {
+                animation_storage_list_add_entry(animation_list, entry, &added);
             }
-            if(stats.butthurt < entry->min_butthurt || stats.butthurt > entry->max_butthurt) {
-                continue;
+        }
+        for(size_t i = 0; i < anim_manifest_cache_count && added < ANIM_MANIFEST_ACTIVE_MAX; i++) {
+            const AnimationManifestEntry* entry = &anim_manifest_cache[i];
+            if(animation_storage_entry_is_stock(entry->name)) continue;
+            if(entry->min_level != stats.level || entry->max_level != stats.level) continue;
+            if(animation_storage_entry_matches(entry, &stats)) {
+                animation_storage_list_add_entry(animation_list, entry, &added);
             }
-            StorageAnimation* storage_animation = malloc(sizeof(StorageAnimation));
-            storage_animation->external = true;
-            storage_animation->animation = NULL;
-            storage_animation->manifest_info.name = strdup(entry->name);
-            storage_animation->manifest_info.min_butthurt = entry->min_butthurt;
-            storage_animation->manifest_info.max_butthurt = entry->max_butthurt;
-            storage_animation->manifest_info.min_level = entry->min_level;
-            storage_animation->manifest_info.max_level = entry->max_level;
-            storage_animation->manifest_info.weight = entry->weight;
-            StorageAnimationList_push_back(*animation_list, storage_animation);
-            added++;
+        }
+        for(size_t i = 0; i < anim_manifest_cache_count && added < ANIM_MANIFEST_ACTIVE_MAX; i++) {
+            const AnimationManifestEntry* entry = &anim_manifest_cache[i];
+            if(animation_storage_entry_is_stock(entry->name)) continue;
+            if(entry->min_level == stats.level && entry->max_level == stats.level) continue;
+            if(animation_storage_entry_matches(entry, &stats)) {
+                animation_storage_list_add_entry(animation_list, entry, &added);
+            }
         }
     }
 

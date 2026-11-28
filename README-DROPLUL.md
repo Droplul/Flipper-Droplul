@@ -123,6 +123,14 @@ Tesla-charge-port-tools meelevert.
 - Catalogus-blocklist (7 aliassen + trefwoorden); zie `LICENSE-ASSETS` (CC BY 4.0) voor thema-assets.
 - Met TX-unlock UIT zijn rolling-code-bestanden niet zendbaar (strenger dan stock OFW). Dat is bewust: rolling-code-TX alleen na waarschuwing.
 - Aantal themapacks teruggebracht van 100 naar 50 (curatie van de mooiste packs, levels per thema behouden). Standaard idle-manifest is de 182-mix met stock-fallback.
+- Sub-GHz-exit crash (use-after-free): last_settings worden opgeslagen voor subghz_txrx_free.
+- Sound-theme-notencap in de firmware is 48 (buffer op de heap van de service, +128 B). De meegeleverde packs hebben hoogstens 32 noten per geluid en passen daar ruim in.
+- Idle-lijst (max 150): eerst officiële stock, dan thema-animaties van het huidige level, daarna de rest.
+- Lockscreen-klok en AM/PM krijgen een lichte achtergrondbox zodat ze leesbaar blijven over de animatie.
+- Kortere labels in Desktop-instellingen: Lock Power Off en Lock Hint, zodat ze niet over de waarde heen vallen.
+- Standaard Battery View is Bar %. Dat was bewust zo gekozen bij het toevoegen van de stijlen (niet per ongeluk); stock OFW toont alleen de balk. Je kunt het terugzetten onder Instellingen, Desktop.
+- Vrije-flashcijfer in de docs gecorrigeerd: bruikbare applicatie-flash is ~86 K, niet het .free_flash-sectiecijfer van ~250 K.
+- SD-assets vervangen door de gevalideerde 50-pack-set van New Bot: weergavenamen in theme.txt hoogstens 10 tekens, geluiden hoogstens 32 noten. Firmware-cap blijft 48. Zie THEME_PACKS.md.
 - Archive-zoekthread krijgt de stopvlag voor de join bij sluiten. Ongebruikte WarningAck-vlag verwijderd; DroplulRadio-type staat op één plek. README verwijst niet meer naar private /workspace-paden.
 
 
@@ -163,15 +171,20 @@ limiet blijft. Korte handleiding: `INSTALLEER-v3.txt` in dezelfde map.
 Bestanden (elk onder 25 MB / 26214400 bytes), naast deze README in de releasemap,
 gebouwd vanaf een schone tree (`BUILD_DIRTY 0`):
 
-- firmware-updater: `flipper-z-f7-update-droplul-v3-fw.tgz` (24285641 bytes, 23,16 MiB)
-- SD-thema's en animaties: `flipper-z-f7-sd-dolphin-v3.zip` (4891201 bytes, 4,66 MiB; 50 packs, `LICENSE-ASSETS` en `THEME_PACKS.md`)
-- DFU (herstel): `flipper-z-f7-full-droplul-v3.dfu` (794209 bytes, 0,76 MiB)
+- firmware-updater: `flipper-z-f7-update-droplul-v3-fw.tgz` (24286148 bytes, 23,16 MiB)
+- SD-thema's en animaties: `flipper-z-f7-sd-dolphin-v3.zip` (4891253 bytes, 4,66 MiB; 50 packs, `LICENSE-ASSETS` en `THEME_PACKS.md`)
+- DFU (herstel): `flipper-z-f7-full-droplul-v3.dfu` (794641 bytes, 0,76 MiB)
 
-Firmware-commit: `e34d9723` (`BUILD_DIRTY 0`). Catalog-apps blijven compatibel met API 88.2.
+Firmware-commit: `af4c8bac` (`BUILD_DIRTY 0`). Catalog-apps blijven compatibel met API 88.2.
 
-Interne flash na deze build (COMPACT=1 DEBUG=0): `.text` 623300 (608.69 K),
-`.rodata` 169636 (165.66 K), **254676 bytes vrij (248.71 K)**. Firmware: 194
-flash-pagina's (laatste pagina 82,32% vol).
+Interne flash na deze build (COMPACT=1 DEBUG=0): `.text` 623732 (609.11 K),
+`.rodata` 169636 (165.66 K). De **bruikbare vrije applicatie-flash** (ruimte
+tussen het einde van de firmware en de radio-stack op `0x080D7000`) is
+**86308 bytes (84,29 K)**. Dat is het getal dat er nog bij past. Het
+ELF-sectiecijfer `.free_flash` (~254 K) loopt door tot het einde van de
+interne flash en telt de gereserveerde 164 K voor de Bluetooth-radiostack
+mee; dat is geen beschikbare ruimte. Firmware-image: 194 flash-pagina's
+(laatste pagina 92,87% vol).
 
 
 
