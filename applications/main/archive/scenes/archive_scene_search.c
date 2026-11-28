@@ -1,6 +1,7 @@
 #include "../archive_i.h"
 #include "../helpers/archive_files.h"
 #include "../helpers/archive_browser.h"
+#include "../helpers/archive_search_logic.h"
 #include "archive/views/archive_browser_view.h"
 #include <toolbox/dir_walk.h>
 #include <toolbox/path.h>
@@ -30,51 +31,123 @@ void archive_scene_search_on_enter(void* context) {
     view_dispatcher_switch_to_view(archive->view_dispatcher, ArchiveViewTextInput);
 }
 
+typedef struct {
+    ArchiveApp* archive;
+    Storage* storage;
+    FuriString* path;
+    FuriString* name;
+    uint32_t count;
+    const char* limit_notice;
+} ArchiveSearchState;
+
+static bool archive_search_running(ArchiveSearchState* st) {
+    return scene_manager_get_scene_state(st->archive->scene_manager, ArchiveAppSceneSearch);
+}
+
+/* Adds one hit if the name matches. Returns false when the search has to stop (limit reached). */
+static bool
+    archive_search_check_entry(ArchiveSearchState* st, const char* path, const FileInfo* info) {
+    path_extract_basename(path, st->name);
+    if(strcasestr(furi_string_get_cstr(st->name), st->archive->text_store) == NULL) return true;
+
+    ArchiveSearchVerdict verdict = archive_search_logic_verdict(st->count, memmgr_get_free_heap());
+    if(verdict == ArchiveSearchVerdictTooMany) {
+        st->limit_notice = "/app:search/Too many hits, refine";
+        return false;
+    } else if(verdict == ArchiveSearchVerdictLowMemory) {
+        st->limit_notice = "/app:search/Low memory, refine";
+        return false;
+    }
+    archive_add_file_item(st->archive->browser, file_info_is_dir(info), path);
+    archive_set_item_count(st->archive->browser, ++st->count);
+    return true;
+}
+
+/* Recursive walk below `root`. Returns false when the search has to stop. */
+static bool archive_search_walk(ArchiveSearchState* st, const char* root) {
+    bool keep_going = true;
+    DirWalk* dir_walk = dir_walk_alloc(st->storage);
+    dir_walk_set_recursive(dir_walk, true);
+    FileInfo fileinfo;
+
+    if(dir_walk_open(dir_walk, root)) {
+        while(archive_search_running(st)) {
+            DirWalkResult result = dir_walk_read(dir_walk, st->path, &fileinfo);
+            if(result == DirWalkError || result == DirWalkLast) break;
+            const char* path = furi_string_get_cstr(st->path);
+            if(archive_search_logic_is_excluded(path)) continue;
+            if(!archive_search_check_entry(st, path, &fileinfo)) {
+                keep_going = false;
+                break;
+            }
+        }
+    }
+    dir_walk_free(dir_walk);
+    return keep_going;
+}
+
+/* The excluded folders (/ext/dolphin, /ext/dolphin_themes: thousands of animation frames) sit
+ * directly below /ext. A walk from /ext would still descend into them and only drop the hits, so
+ * /ext is listed one level at a time and the excluded folders are never opened. */
+static void archive_search_walk_ext(ArchiveSearchState* st) {
+    File* dir = storage_file_alloc(st->storage);
+    char* entry_name = malloc(MAX_NAME_LEN);
+    FileInfo info;
+    FuriString* sub = furi_string_alloc();
+
+    if(storage_dir_open(dir, STORAGE_EXT_PATH_PREFIX)) {
+        while(archive_search_running(st) &&
+              storage_dir_read(dir, &info, entry_name, MAX_NAME_LEN)) {
+            furi_string_printf(sub, STORAGE_EXT_PATH_PREFIX "/%s", entry_name);
+            const char* path = furi_string_get_cstr(sub);
+            if(archive_search_logic_is_excluded(path)) continue;
+            if(!archive_search_check_entry(st, path, &info)) break;
+            if(file_info_is_dir(&info) && !archive_search_walk(st, path)) break;
+        }
+    }
+    storage_dir_close(dir);
+    storage_file_free(dir);
+    free(entry_name);
+    furi_string_free(sub);
+}
+
 static int32_t archive_scene_search_dirwalk(void* context) {
     ArchiveApp* archive = context;
-    uint32_t count = 0;
+    ArchiveSearchState st = {
+        .archive = archive,
+        .storage = furi_record_open(RECORD_STORAGE),
+        .path = furi_string_alloc(),
+        .name = furi_string_alloc(),
+        .count = 0,
+        .limit_notice = NULL,
+    };
 
-    Storage* storage = furi_record_open(RECORD_STORAGE);
-    DirWalk* dir_walk = dir_walk_alloc(storage);
-    dir_walk_set_recursive(dir_walk, true);
-
-    FuriString* path = furi_string_alloc();
-    FuriString* name = furi_string_alloc();
-    FileInfo fileinfo;
     const char* root = furi_string_get_cstr(archive->browser->path);
     if(root[0] == '\0' || strncmp(root, "/app:", 5) == 0) {
         root = STORAGE_EXT_PATH_PREFIX;
     }
 
-    if(dir_walk_open(dir_walk, root)) {
-        while(scene_manager_get_scene_state(archive->scene_manager, ArchiveAppSceneSearch)) {
-            DirWalkResult result = dir_walk_read(dir_walk, path, &fileinfo);
-            if(result == DirWalkError) {
-                break;
-            }
-            if(result == DirWalkLast) {
-                break;
-            }
-            path_extract_basename(furi_string_get_cstr(path), name);
-            if(strcasestr(furi_string_get_cstr(name), archive->text_store) != NULL) {
-                archive_add_file_item(
-                    archive->browser, file_info_is_dir(&fileinfo), furi_string_get_cstr(path));
-                archive_set_item_count(archive->browser, ++count);
-            }
-        }
+    if(strcmp(root, STORAGE_EXT_PATH_PREFIX) == 0) {
+        archive_search_walk_ext(&st);
+    } else {
+        archive_search_walk(&st, root);
     }
 
-    if(count == 0 &&
-       scene_manager_get_scene_state(archive->scene_manager, ArchiveAppSceneSearch)) {
-        archive_add_app_item(archive->browser, "/app:search/No results found");
-        archive_set_item_count(archive->browser, 1);
+    if(archive_search_running(&st)) {
+        /* one message: the limit notice, else "no results" */
+        if(st.limit_notice) {
+            archive_add_app_item(archive->browser, st.limit_notice);
+            archive_set_item_count(archive->browser, st.count + 1);
+        } else if(st.count == 0) {
+            archive_add_app_item(archive->browser, "/app:search/No results found");
+            archive_set_item_count(archive->browser, 1);
+        }
     }
 
     scene_manager_set_scene_state(archive->scene_manager, ArchiveAppSceneSearch, false);
 
-    furi_string_free(name);
-    furi_string_free(path);
-    dir_walk_free(dir_walk);
+    furi_string_free(st.name);
+    furi_string_free(st.path);
     furi_record_close(RECORD_STORAGE);
     return 0;
 }
