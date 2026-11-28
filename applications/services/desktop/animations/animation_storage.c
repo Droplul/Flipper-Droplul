@@ -35,7 +35,9 @@ static FuriString* animation_storage_path(const char* relative) {
  */
 #define ANIM_MANIFEST_NAME_MAX   32
 #define ANIM_MANIFEST_DIR_MAX    128
-#define ANIM_MANIFEST_FILE_MAX   (128 * 1024)
+#define ANIM_MANIFEST_FILE_MAX   (48 * 1024)
+#define ANIM_MANIFEST_CHUNK      256
+#define ANIM_MANIFEST_LINE_MAX   128
 #define ANIM_MANIFEST_ACTIVE_MAX 150
 
 typedef struct {
@@ -80,71 +82,110 @@ static bool
     return true;
 }
 
-static bool animation_storage_parse_manifest_buf(const char* buf, size_t len) {
+static bool animation_storage_commit_entry(
+    AnimationManifestEntry** entries,
+    size_t* cap,
+    size_t* count,
+    const AnimationManifestEntry* cur) {
+    if(cur->name[0] == '\0') return true;
+    if(*count == *cap) {
+        size_t ncap = *cap ? *cap * 2 : 64;
+        AnimationManifestEntry* n = realloc(*entries, ncap * sizeof(*n));
+        if(!n) return false;
+        *entries = n;
+        *cap = ncap;
+    }
+    (*entries)[(*count)++] = *cur;
+    return true;
+}
+
+static bool animation_storage_parse_manifest_line(
+    AnimationManifestEntry** entries,
+    size_t* cap,
+    size_t* count,
+    AnimationManifestEntry* cur,
+    bool* have,
+    const char* line,
+    size_t llen) {
+    if(llen && line[llen - 1] == '\r') llen--;
+    if(llen == 0) return true;
+
+    if(llen >= 6 && memcmp(line, "Name: ", 6) == 0) {
+        if(*have && !animation_storage_commit_entry(entries, cap, count, cur)) {
+            return false;
+        }
+        memset(cur, 0, sizeof(*cur));
+        *have = true;
+        size_t nlen = llen - 6;
+        if(nlen >= ANIM_MANIFEST_NAME_MAX) nlen = ANIM_MANIFEST_NAME_MAX - 1;
+        memcpy(cur->name, line + 6, nlen);
+        cur->name[nlen] = '\0';
+        return true;
+    }
+
+    uint32_t v;
+    if(animation_storage_manifest_key(line, llen, "Min butthurt", &v)) {
+        cur->min_butthurt = (uint8_t)v;
+    } else if(animation_storage_manifest_key(line, llen, "Max butthurt", &v)) {
+        cur->max_butthurt = (uint8_t)v;
+    } else if(animation_storage_manifest_key(line, llen, "Min level", &v)) {
+        cur->min_level = (uint8_t)v;
+    } else if(animation_storage_manifest_key(line, llen, "Max level", &v)) {
+        cur->max_level = (uint8_t)v;
+    } else if(animation_storage_manifest_key(line, llen, "Weight", &v)) {
+        cur->weight = (uint8_t)v;
+    }
+    return true;
+}
+
+static bool animation_storage_parse_manifest_file(File* file) {
+    AnimationManifestEntry* entries = NULL;
     size_t cap = 0;
     size_t count = 0;
-    AnimationManifestEntry* entries = NULL;
     AnimationManifestEntry cur;
     bool have = false;
     memset(&cur, 0, sizeof(cur));
 
-    const char* p = buf;
-    const char* end = buf + len;
-    while(p < end) {
-        const char* line = p;
-        while(p < end && *p != '\n')
-            p++;
-        size_t llen = (size_t)(p - line);
-        if(p < end) p++;
-        if(llen && line[llen - 1] == '\r') llen--;
-        if(llen == 0) continue;
+    char* chunk = malloc(ANIM_MANIFEST_CHUNK);
+    if(!chunk) return false;
+    char line[ANIM_MANIFEST_LINE_MAX];
+    size_t line_len = 0;
+    size_t total = 0;
+    bool ok = true;
 
-        if(llen >= 6 && memcmp(line, "Name: ", 6) == 0) {
-            if(have && cur.name[0]) {
-                if(count == cap) {
-                    cap = cap ? cap * 2 : 64;
-                    AnimationManifestEntry* n = realloc(entries, cap * sizeof(*n));
-                    if(!n) {
-                        free(entries);
-                        return false;
-                    }
-                    entries = n;
+    while(ok && total < ANIM_MANIFEST_FILE_MAX) {
+        size_t n = storage_file_read(file, chunk, ANIM_MANIFEST_CHUNK);
+        if(n == 0) break;
+        if(total + n > ANIM_MANIFEST_FILE_MAX) {
+            n = ANIM_MANIFEST_FILE_MAX - total;
+        }
+        total += n;
+        for(size_t i = 0; i < n && ok; i++) {
+            char c = chunk[i];
+            if(c == '\n') {
+                if(!animation_storage_parse_manifest_line(
+                       &entries, &cap, &count, &cur, &have, line, line_len)) {
+                    ok = false;
+                    break;
                 }
-                entries[count++] = cur;
+                line_len = 0;
+            } else if(line_len + 1 < sizeof(line)) {
+                line[line_len++] = c;
             }
-            memset(&cur, 0, sizeof(cur));
-            have = true;
-            size_t nlen = llen - 6;
-            if(nlen >= ANIM_MANIFEST_NAME_MAX) nlen = ANIM_MANIFEST_NAME_MAX - 1;
-            memcpy(cur.name, line + 6, nlen);
-            cur.name[nlen] = '\0';
-            continue;
         }
-
-        uint32_t v;
-        if(animation_storage_manifest_key(line, llen, "Min butthurt", &v)) {
-            cur.min_butthurt = (uint8_t)v;
-        } else if(animation_storage_manifest_key(line, llen, "Max butthurt", &v)) {
-            cur.max_butthurt = (uint8_t)v;
-        } else if(animation_storage_manifest_key(line, llen, "Min level", &v)) {
-            cur.min_level = (uint8_t)v;
-        } else if(animation_storage_manifest_key(line, llen, "Max level", &v)) {
-            cur.max_level = (uint8_t)v;
-        } else if(animation_storage_manifest_key(line, llen, "Weight", &v)) {
-            cur.weight = (uint8_t)v;
-        }
+        if(n < ANIM_MANIFEST_CHUNK) break;
     }
-    if(have && cur.name[0]) {
-        if(count == cap) {
-            cap = cap ? cap + 1 : 1;
-            AnimationManifestEntry* n = realloc(entries, cap * sizeof(*n));
-            if(!n) {
-                free(entries);
-                return false;
-            }
-            entries = n;
-        }
-        entries[count++] = cur;
+    if(ok && line_len) {
+        ok = animation_storage_parse_manifest_line(
+            &entries, &cap, &count, &cur, &have, line, line_len);
+    }
+    if(ok && have) {
+        ok = animation_storage_commit_entry(&entries, &cap, &count, &cur);
+    }
+    free(chunk);
+    if(!ok) {
+        free(entries);
+        return false;
     }
 
     anim_manifest_cache = entries;
@@ -171,14 +212,15 @@ static bool animation_storage_cache_ensure(Storage* storage) {
         File* file = storage_file_alloc(storage);
         if(storage_file_open(file, furi_string_get_cstr(path), FSAM_READ, FSOM_OPEN_EXISTING)) {
             uint64_t size = storage_file_size(file);
-            if(size > 0 && size <= ANIM_MANIFEST_FILE_MAX) {
-                char* buf = malloc((size_t)size + 1);
-                if(buf) {
-                    size_t n = storage_file_read(file, buf, (size_t)size);
-                    buf[n] = '\0';
-                    ok = animation_storage_parse_manifest_buf(buf, n);
-                    free(buf);
+            if(size > 0) {
+                if(size > ANIM_MANIFEST_FILE_MAX) {
+                    FURI_LOG_W(
+                        TAG,
+                        "Manifest %llu bytes, parsing first %u",
+                        size,
+                        (unsigned)ANIM_MANIFEST_FILE_MAX);
                 }
+                ok = animation_storage_parse_manifest_file(file);
             }
             storage_file_close(file);
         }
@@ -203,6 +245,7 @@ static bool animation_storage_load_single_manifest_info(
     StorageAnimationManifestInfo* manifest_info,
     const char* name) {
     furi_assert(manifest_info);
+    manifest_info->name = NULL;
 
     Storage* storage = furi_record_open(RECORD_STORAGE);
     if(animation_storage_cache_ensure(storage)) {
@@ -236,8 +279,6 @@ static bool animation_storage_load_single_manifest_info(
 
         if(!flipper_format_read_header(file, read_string, &u32value)) break;
         if(furi_string_cmp_str(read_string, "Flipper Animation Manifest")) break;
-
-        manifest_info->name = NULL;
 
         /* skip other animation names */
         flipper_format_set_strict_mode(file, false);
@@ -489,6 +530,10 @@ static bool animation_storage_load_frames(
                 max_filesize,
                 width,
                 height);
+            break;
+        }
+        if(file_info.size == 0) {
+            FURI_LOG_E(TAG, "Empty frame \'%s\'", furi_string_get_cstr(filename));
             break;
         }
         if(!storage_file_open(
