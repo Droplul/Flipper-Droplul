@@ -337,12 +337,21 @@ uint8_t furi_hal_subghz_get_lqi(void) {
 
 bool droplul_radio_unlock(void);
 
+/* Rounding in cc1101_set_frequency can sit ~1 kHz outside a band edge and
+ * would otherwise crash in furi_hal_subghz_set_frequency_and_path. */
+#define DROPLUL_SUBGHZ_FREQ_MARGIN 1000u
+
+static bool droplul_subghz_in_band(uint32_t value, uint32_t min, uint32_t max) {
+    return (value + DROPLUL_SUBGHZ_FREQ_MARGIN >= min) &&
+           (value <= max + DROPLUL_SUBGHZ_FREQ_MARGIN);
+}
+
 bool furi_hal_subghz_is_frequency_valid(uint32_t value) {
     if(droplul_radio_unlock()) {
         /* Extended CC1101 range. Own risk: PLL may fail to lock; can damage the radio. */
-        if(!(value >= 281000000 && value <= 361000000) &&
-           !(value >= 378000000 && value <= 481000000) &&
-           !(value >= 749000000 && value <= 962000000)) {
+        if(!droplul_subghz_in_band(value, 281000000, 361000000) &&
+           !droplul_subghz_in_band(value, 378000000, 481000000) &&
+           !droplul_subghz_in_band(value, 749000000, 962000000)) {
             return false;
         }
         return true;
@@ -358,11 +367,11 @@ bool furi_hal_subghz_is_frequency_valid(uint32_t value) {
 uint32_t furi_hal_subghz_set_frequency_and_path(uint32_t value) {
     value = furi_hal_subghz_set_frequency(value);
     if(droplul_radio_unlock()) {
-        if(value >= 281000000 && value <= 361000000) {
+        if(droplul_subghz_in_band(value, 281000000, 361000000)) {
             furi_hal_subghz_set_path(FuriHalSubGhzPath315);
-        } else if(value >= 378000000 && value <= 481000000) {
+        } else if(droplul_subghz_in_band(value, 378000000, 481000000)) {
             furi_hal_subghz_set_path(FuriHalSubGhzPath433);
-        } else if(value >= 749000000 && value <= 962000000) {
+        } else if(droplul_subghz_in_band(value, 749000000, 962000000)) {
             furi_hal_subghz_set_path(FuriHalSubGhzPath868);
         } else {
             furi_crash("SubGhz: Incorrect frequency during set.");
