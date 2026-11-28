@@ -3,6 +3,7 @@ App(
     name="App Pack Info",
     apptype=FlipperAppType.EXTERNAL,
     entry_point="droplul_pack_app",
+    sources=["droplul_pack.c"],  # tests/host/*.c are host-only, never part of the FAP
     requires=["gui"],
     stack_size=1 * 1024,
     fap_version="1.0",

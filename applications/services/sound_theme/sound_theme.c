@@ -7,6 +7,7 @@
 #include <saved_struct.h>
 #include <flipper_format/flipper_format.h>
 #include <theme/theme.h>
+#include <theme/theme_logic.h>
 #include <loader/loader.h>
 
 #include <string.h>
@@ -154,9 +155,8 @@ static bool sound_theme_load_notes(const char* key, uint32_t* values, size_t* co
     do {
         if(!flipper_format_file_open_existing(ff, furi_string_get_cstr(path))) break;
         if(!flipper_format_get_value_count(ff, key, &count)) break;
-        count &= ~1UL;
+        count = theme_logic_sound_clamp_count(count, SOUND_THEME_NOTES_MAX);
         if(count == 0) break;
-        if(count > SOUND_THEME_NOTES_MAX * 2) count = SOUND_THEME_NOTES_MAX * 2;
         if(!flipper_format_read_uint32(ff, key, values, count)) break;
         *count_out = count;
         ok = true;

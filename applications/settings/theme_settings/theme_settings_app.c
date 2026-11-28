@@ -8,6 +8,7 @@
 #include <flipper_format/flipper_format.h>
 #include <storage/storage.h>
 #include <theme/theme.h>
+#include <theme/theme_logic.h>
 #include <sound_theme/sound_theme.h>
 
 #define TAG "ThemeSettings"
@@ -93,6 +94,19 @@ static void theme_settings_scan(ThemeSettingsApp* app) {
             j--;
         }
         app->packs[j] = tmp;
+    }
+
+    /* Names wider than the value field would run into the < > arrows: shorten
+     * what is shown (the pack id and the folder are untouched). */
+    char fitted[THEME_DISPLAY_NAME_MAX * 4 + 1];
+    for(uint8_t i = 1; i < app->pack_count; i++) {
+        if(theme_logic_fit_name(
+               furi_string_get_cstr(app->packs[i].name),
+               fitted,
+               sizeof(fitted),
+               THEME_DISPLAY_NAME_MAX)) {
+            furi_string_set(app->packs[i].name, fitted);
+        }
     }
 
     furi_string_free(value);
