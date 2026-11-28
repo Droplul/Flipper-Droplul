@@ -51,11 +51,11 @@ Let op SD-clustergrootte: de packs zijn een paar MB data maar duizenden kleine b
 
 In het **interne flash**: de firmware zelf (services, theme-engine, kleine fallback-deuntjes, ~17 KB RAM-cache voor het animatiemanifest). Geen 41 KB geluidstabellen.
 
-## Laadtijd van 400 manifest-entries
+## Laadtijd van het dolfijn-manifest
 
 Zonder optimalisatie zou de firmware het hele manifest bij **elke** idle-animatiekeuze opnieuw met FlipperFormat van de SD lezen (400 blokken × 6 velden). Dat is geschat **1–3 seconden** per keuze (niet op hardware gemeten; het aantal keyed SD-reads klopt met die schatting).
 
-**Keuze: cache, niet inkorten.** Alle 100 thema's en hun levels blijven in het manifest. De firmware leest `manifest.txt` één keer in één keer in (34 KB) en houdt de metadata in RAM (~17 KB voor 32 officiële + 400 custom). Bij een themawissel (andere map) wordt de cache opnieuw opgebouwd. Daarna is een animatiekeuze een RAM-wandeling (host-parse van 400 entries: 0,6 ms; op het apparaat na de eerste load naar verwachting ruim onder 100 ms, eerste keer ca. 50–150 ms voor de 34 KB-leesactie). In Instellingen → Theme gebruikt een gekozen pack sowieso maar 4 manifest-regels. De eerste cache-opbouw logt `AnimationStorage: Manifest cache: N entries in X ms`.
+**Keuze: compacte cache plus een korter standaardmanifest.** Het SD-pakket zet standaard het mix-manifest van **152 regels** neer (32 stock + 40 thema's × L1/L2/L3), zodat parse-tijd en heap lager blijven dan bij 400 regels (~11 KB piek i.p.v. ~29 KB zonder cache). Alternatieven (400 / 132 per level / alleen stock) staan in `/ext/dolphin-manifests/`. De firmware leest `manifest.txt` één keer en houdt de metadata compact in RAM; bij een idle-keuze komen alleen entries van het huidige level/butthurt in de lijst (max 150). Bij een themawissel (andere map) wordt de cache opnieuw opgebouwd. Een gekozen thema-pack heeft een eigen manifest van 7 animaties. Daarna is een animatiekeuze een RAM-wandeling (host-parse van 400 entries: 0,6 ms; op het apparaat na de eerste load naar verwachting ruim onder 100 ms, eerste keer ca. 50–150 ms voor de 34 KB-leesactie). In Instellingen → Theme gebruikt een gekozen pack sowieso maar 4 manifest-regels. De eerste cache-opbouw logt `AnimationStorage: Manifest cache: N entries in X ms`.
 
 ## Thema- en geluidsformaat (hardware-onafhankelijk)
 
@@ -88,6 +88,9 @@ Pixel-art in de themapacks is origineel werk voor privégebruik (zie de README b
 - Sub-GHz-unlock standaard UIT, met waarschuwing (wet, chip, desync).
 - SD-packs mee in het updater-archief. Geen Crypto Live-content.
 - Versie zichtbaar in About.
+- Review-fixes (stack van power/theme/sound_theme, 12u AM/PM, lockscreenklok, nachtlabel, geluidsduur, icon-cache, sounds.txt-doorval, Sub-GHz ±1 kHz, lint, configureerbare asset-paden).
+- SD-assets komen uit de herstelde dolphin-100-zips (geen oude vuile packs). Standaardmanifest: 152 mix. Officiële 32 animatiemappen komen uit de firmware-updater.
+
 
 ## Korte testlijst
 
@@ -111,23 +114,28 @@ limiet blijft. Korte handleiding: `INSTALLEER-v3.txt` in dezelfde map.
 
 1. Flash **eerst** `flipper-z-f7-update-droplul-v3-fw.tgz` met qFlipper
    (of kopieer de map `f7-update-droplul-v3` naar `update/` op de SD en
-   start de update op de Flipper).
+   start de update op de Flipper). Dit zet o.a. de 32 officiële
+   dolfijn-animaties in `/ext/dolphin/`.
 2. Pak daarna `flipper-z-f7-sd-dolphin-v3.zip` uit in de **root van de
-   SD-kaart**, zodat `/ext/dolphin/` en `/ext/dolphin_themes/` ontstaan.
-   Gebruik het liefst een kaartlezer.
+   SD-kaart**, zodat `/ext/dolphin/`, `/ext/dolphin_themes/` en
+   `/ext/dolphin-manifests/` ontstaan. Gebruik het liefst een kaartlezer.
+   Overschrijf bestaande mappen als daarom wordt gevraagd. Het standaard
+   `manifest.txt` is de 152-mix (stock blijft kiesbaar). Verwijder de
+   officiële animatiemappen niet.
 3. Het `.dfu`-bestand is alleen voor herstel (qFlipper/DFU), zonder thema's.
 
-Bestanden (elk onder 25 MB / 26214400 bytes):
+Bestanden (elk onder 25 MB / 26214400 bytes), gebouwd vanaf commit
+`c6462eb` (schoon, `BUILD_DIRTY 0`):
 
-- firmware-updater: `/workspace/flipper-artifacts/flipper-z-f7-update-droplul-v3-fw.tgz` (24574519 bytes, 23,44 MiB)
-- SD-thema's en animaties: `/workspace/flipper-artifacts/flipper-z-f7-sd-dolphin-v3.zip` (8389807 bytes, 8,00 MiB)
-- DFU (herstel): `/workspace/flipper-artifacts/flipper-z-f7-full-droplul-v3.dfu` (793713 bytes, 0,76 MiB)
+- firmware-updater: `/workspace/flipper-artifacts/flipper-z-f7-update-droplul-v3-fw.tgz` (24574448 bytes, 23,44 MiB)
+- SD-thema's en animaties: `/workspace/flipper-artifacts/flipper-z-f7-sd-dolphin-v3.zip` (9557511 bytes, 9,11 MiB)
+- DFU (herstel): `/workspace/flipper-artifacts/flipper-z-f7-full-droplul-v3.dfu` (794297 bytes, 0,76 MiB)
 
 Catalog-apps blijven compatibel met API 88.2.
 
-Interne flash na deze build (COMPACT=1 DEBUG=0): `.text` 622900 (608.30 K),
-`.rodata` 169540 (165.57 K), **255172 bytes vrij (249.19 K)**. Firmware: 194
-flash-pagina's (laatste pagina 70% vol).
+Interne flash na deze build (COMPACT=1 DEBUG=0): `.text` 623476 (608.86 K),
+`.rodata` 169548 (165.57 K), **254588 bytes vrij (248.62 K)**. Firmware: 194
+flash-pagina's (laatste pagina 84,47% vol).
 
 
 
