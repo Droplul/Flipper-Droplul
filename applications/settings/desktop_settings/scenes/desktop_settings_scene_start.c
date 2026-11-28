@@ -155,13 +155,13 @@ void desktop_settings_scene_start_on_enter(void* context) {
         app);
     desktop_settings_scene_start_add_bool_item(
         variable_item_list,
-        "Lockscreen Hint",
+        "Lock Hint",
         app->settings.lockscreen_prompt,
         desktop_settings_scene_start_lockscreen_prompt_changed,
         app);
     desktop_settings_scene_start_add_bool_item(
         variable_item_list,
-        "Power Off when Locked",
+        "Lock Power Off",
         app->settings.lockscreen_poweroff,
         desktop_settings_scene_start_lockscreen_poweroff_changed,
         app);

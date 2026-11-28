@@ -9,7 +9,7 @@ zichtbare groei van L1 naar L3. Daarnaast een gevarieerde mix van iconische
 packs (Matrix, Space, Cyberpunk), Nederlandse feestdagen, Flipper-achtige
 thema's (Radio, Circuit) en fantasy. Bij bijna-duplicaten bleef de
 sterkere scène (bijvoorbeeld Ocean in plaats van Seaking; Pizza in plaats
-van Chef/Baker). Sparce sport- en minigame-packs (zoals Tennis, Gym,
+van Chef/Baker). Sparse sport- en minigame-packs (zoals Tennis, Gym,
 Paddles, Snake, Maze) vielen af.
 
 ## Gekozen (50)
@@ -31,6 +31,18 @@ painter, photo, pianist, racing, royal, sailor, scientist, seaking,
 server, skate, snake, storm, tennis, train, valentine, volcano, vr
 
 De pixel-art blijft CC BY 4.0; zie `LICENSE-ASSETS`.
+
+## Weergavenamen en geluiden
+
+De gevalideerde packs (New Bot, `flipper-dolphin-50-curated-fixed`) gebruiken
+in `theme.txt` een weergavenaam van ten hoogste **10 tekens**, zodat die in
+Instellingen → Theme in het waardeveld past (map- en id-namen zijn
+ongewijzigd). Voorbeelden: Sterrenkijker → Astronoom, Crypto/munten → Munten,
+Sinterklaas → Sintklaas, Afgestudeerd zat niet in deze 50.
+
+Alle geluiden hebben ten hoogste **32 noten** (21 boot-jingles zijn
+herschreven). De firmware-cap blijft **48 noten** (compatibel en
+future-proof).
 
 ## Manifesten
 
