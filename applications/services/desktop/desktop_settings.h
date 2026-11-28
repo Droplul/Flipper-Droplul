@@ -8,8 +8,15 @@ typedef enum {
     FavoriteAppLeftLong,
     FavoriteAppRightShort,
     FavoriteAppRightLong,
+    FavoriteAppUpShort,
+    FavoriteAppUpLong,
+    FavoriteAppDownShort,
+    FavoriteAppDownLong,
+    FavoriteAppOkLong,
     FavoriteAppNumber,
 } FavoriteAppShortcut;
+
+#define FAVORITE_APP_NUMBER_V13 4
 
 typedef enum {
     DummyAppLeft,

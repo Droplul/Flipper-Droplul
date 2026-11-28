@@ -15,6 +15,7 @@ typedef enum {
     DesktopSettingsClockDisplay,
     DesktopSettingsChangeName,
     DesktopSettingsMainMenu,
+    DesktopSettingsFavorites,
     DesktopSettingsFavoriteApps,
     DesktopSettingsHappyMode,
 } DesktopSettingsEntry;
@@ -195,7 +196,9 @@ void desktop_settings_scene_start_on_enter(void* context) {
 
     variable_item_list_add(variable_item_list, "Main Menu", 1, NULL, NULL);
 
-    variable_item_list_add(variable_item_list, "Set Quick Access Apps", 1, NULL, NULL);
+    variable_item_list_add(variable_item_list, "Favorites", 1, NULL, NULL);
+
+    variable_item_list_add(variable_item_list, "Desktop Shortcuts", 1, NULL, NULL);
 
     variable_item_list_add(variable_item_list, "Happy Mode", 1, NULL, NULL);
 
@@ -221,6 +224,10 @@ bool desktop_settings_scene_start_on_event(void* context, SceneManagerEvent even
 
         case DesktopSettingsMainMenu:
             scene_manager_next_scene(app->scene_manager, DesktopSettingsAppSceneMainMenu);
+            break;
+
+        case DesktopSettingsFavorites:
+            scene_manager_next_scene(app->scene_manager, DesktopSettingsAppSceneFavorites);
             break;
 
         case DesktopSettingsFavoriteApps:

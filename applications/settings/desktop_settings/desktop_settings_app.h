@@ -14,6 +14,7 @@
 
 #include <desktop/desktop_settings.h>
 #include <loader/loader_menu_apps.h>
+#include <loader/loader_favorites.h>
 #include <desktop/views/desktop_view_pin_input.h>
 #include "views/desktop_settings_view_pin_setup_howto.h"
 #include "views/desktop_settings_view_pin_setup_howto2.h"
@@ -58,4 +59,8 @@ typedef struct {
     char mainmenu_apps[MAINMENU_APPS_MAX][MAINMENU_APP_NAME_MAX];
     size_t mainmenu_apps_count;
     uint32_t mainmenu_edit_idx;
+
+    char favorite_apps[FAVORITE_APPS_MAX][MAINMENU_APP_NAME_MAX];
+    size_t favorite_apps_count;
+    uint32_t favorite_edit_idx;
 } DesktopSettingsApp;

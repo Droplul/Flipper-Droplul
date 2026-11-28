@@ -9,6 +9,7 @@
 #include "loader.h"
 #include "loader_menu.h"
 #include "loader_menu_apps.h"
+#include "loader_favorites.h"
 
 #define TAG "LoaderMenu"
 
@@ -16,17 +17,23 @@ struct LoaderMenu {
     FuriThread* thread;
     void (*closed_cb)(void*);
     void* context;
+    bool open_favorites;
 };
 
 static int32_t loader_menu_thread(void* p);
 
-LoaderMenu* loader_menu_alloc(void (*closed_cb)(void*), void* context) {
+LoaderMenu* loader_menu_alloc_ex(void (*closed_cb)(void*), void* context, bool open_favorites) {
     LoaderMenu* loader_menu = malloc(sizeof(LoaderMenu));
     loader_menu->closed_cb = closed_cb;
     loader_menu->context = context;
+    loader_menu->open_favorites = open_favorites;
     loader_menu->thread = furi_thread_alloc_ex(TAG, 2048, loader_menu_thread, loader_menu);
     furi_thread_start(loader_menu->thread);
     return loader_menu;
+}
+
+LoaderMenu* loader_menu_alloc(void (*closed_cb)(void*), void* context) {
+    return loader_menu_alloc_ex(closed_cb, context, false);
 }
 
 void loader_menu_free(LoaderMenu* loader_menu) {
@@ -39,6 +46,7 @@ void loader_menu_free(LoaderMenu* loader_menu) {
 typedef enum {
     LoaderMenuViewPrimary,
     LoaderMenuViewSettings,
+    LoaderMenuViewFavorites,
 } LoaderMenuView;
 
 typedef struct {
@@ -46,8 +54,12 @@ typedef struct {
     ViewDispatcher* view_dispatcher;
     Menu* primary_menu;
     Submenu* settings_menu;
-    char app_names[MAINMENU_APPS_MAX][MAINMENU_APP_NAME_MAX];
+    Submenu* favorites_menu;
+    char app_names[MAINMENU_APPS_MAX + FAVORITE_APPS_MAX][MAINMENU_APP_NAME_MAX];
     size_t app_count;
+    char favorite_names[FAVORITE_APPS_MAX][MAINMENU_APP_NAME_MAX];
+    size_t favorite_count;
+    bool favorites_is_root;
 } LoaderMenuApp;
 
 static void loader_menu_start(const char* name) {
@@ -82,6 +94,13 @@ static void
     }
 }
 
+static void loader_menu_favorites_callback(void* context, uint32_t index) {
+    LoaderMenuApp* app = context;
+    if(index < app->favorite_count) {
+        loader_menu_start(app->favorite_names[index]);
+    }
+}
+
 static void loader_menu_switch_to_settings(void* context, uint32_t index) {
     UNUSED(index);
     LoaderMenuApp* app = context;
@@ -93,31 +112,60 @@ static uint32_t loader_menu_switch_to_primary(void* context) {
     return LoaderMenuViewPrimary;
 }
 
+static uint32_t loader_menu_favorites_previous(void* context) {
+    LoaderMenuApp* app = context;
+    return app->favorites_is_root ? VIEW_NONE : LoaderMenuViewPrimary;
+}
+
 static uint32_t loader_menu_exit(void* context) {
     UNUSED(context);
     return VIEW_NONE;
 }
 
+static bool loader_menu_name_listed(char names[][MAINMENU_APP_NAME_MAX], size_t count, const char* name) {
+    for(size_t i = 0; i < count; i++) {
+        if(strcmp(names[i], name) == 0) return true;
+    }
+    return false;
+}
+
 static void loader_menu_build_menu(LoaderMenuApp* app, LoaderMenu* menu) {
     UNUSED(menu);
-    app->app_count = mainmenu_apps_load(app->app_names, MAINMENU_APPS_MAX);
-    if(app->app_count == 0) {
-        mainmenu_apps_defaults(app->app_names, &app->app_count);
+    char menu_names[MAINMENU_APPS_MAX][MAINMENU_APP_NAME_MAX];
+    size_t menu_count = mainmenu_apps_load(menu_names, MAINMENU_APPS_MAX);
+    if(menu_count == 0) {
+        mainmenu_apps_defaults(menu_names, &menu_count);
     }
 
-    for(size_t i = 0; i < app->app_count; i++) {
+    app->favorite_count = favorite_apps_load(app->favorite_names, FAVORITE_APPS_MAX);
+    app->app_count = 0;
+
+    /* Pinned favorites first, then the rest of the main menu (no duplicates). */
+    for(size_t i = 0; i < app->favorite_count; i++) {
         const Icon* icon = NULL;
         const char* start_name = NULL;
-        if(!mainmenu_apps_lookup(app->app_names[i], &icon, &start_name)) {
+        if(!mainmenu_apps_lookup(app->favorite_names[i], &icon, &start_name)) {
             continue;
         }
+        strlcpy(app->app_names[app->app_count], app->favorite_names[i], MAINMENU_APP_NAME_MAX);
         menu_add_item(
-            app->primary_menu,
-            start_name,
-            icon,
-            i,
-            loader_menu_apps_callback,
-            app);
+            app->primary_menu, start_name, icon, app->app_count, loader_menu_apps_callback, app);
+        app->app_count++;
+    }
+
+    for(size_t i = 0; i < menu_count; i++) {
+        if(loader_menu_name_listed(app->app_names, app->app_count, menu_names[i])) {
+            continue;
+        }
+        const Icon* icon = NULL;
+        const char* start_name = NULL;
+        if(!mainmenu_apps_lookup(menu_names[i], &icon, &start_name)) {
+            continue;
+        }
+        strlcpy(app->app_names[app->app_count], menu_names[i], MAINMENU_APP_NAME_MAX);
+        menu_add_item(
+            app->primary_menu, start_name, icon, app->app_count, loader_menu_apps_callback, app);
+        app->app_count++;
     }
 
     size_t tail = app->app_count;
@@ -143,28 +191,57 @@ static void loader_menu_build_submenu(LoaderMenuApp* app, LoaderMenu* loader_men
     }
 }
 
+static void loader_menu_build_favorites(LoaderMenuApp* app) {
+    submenu_set_header(app->favorites_menu, "Favorites");
+    if(app->favorite_count == 0) {
+        submenu_add_item(app->favorites_menu, "No favorites yet", 0, NULL, app);
+        submenu_add_item(
+            app->favorites_menu, "Add in Desktop → Favorites", 1, NULL, app);
+    } else {
+        for(size_t i = 0; i < app->favorite_count; i++) {
+            const char* start_name = app->favorite_names[i];
+            mainmenu_apps_lookup(app->favorite_names[i], NULL, &start_name);
+            submenu_add_item(
+                app->favorites_menu,
+                start_name,
+                i,
+                loader_menu_favorites_callback,
+                app);
+        }
+    }
+}
+
 static LoaderMenuApp* loader_menu_app_alloc(LoaderMenu* loader_menu) {
     LoaderMenuApp* app = malloc(sizeof(LoaderMenuApp));
     app->gui = furi_record_open(RECORD_GUI);
     app->view_dispatcher = view_dispatcher_alloc();
     app->primary_menu = menu_alloc();
     app->settings_menu = submenu_alloc();
+    app->favorites_menu = submenu_alloc();
+    app->favorites_is_root = loader_menu->open_favorites;
 
     loader_menu_build_menu(app, loader_menu);
     loader_menu_build_submenu(app, loader_menu);
+    loader_menu_build_favorites(app);
 
-    // Primary menu
     View* primary_view = menu_get_view(app->primary_menu);
     view_set_context(primary_view, app->primary_menu);
     view_set_previous_callback(primary_view, loader_menu_exit);
     view_dispatcher_add_view(app->view_dispatcher, LoaderMenuViewPrimary, primary_view);
 
-    // Settings menu
     View* settings_view = submenu_get_view(app->settings_menu);
     view_set_context(settings_view, app->settings_menu);
     view_set_previous_callback(settings_view, loader_menu_switch_to_primary);
     view_dispatcher_add_view(app->view_dispatcher, LoaderMenuViewSettings, settings_view);
-    view_dispatcher_switch_to_view(app->view_dispatcher, LoaderMenuViewPrimary);
+
+    View* favorites_view = submenu_get_view(app->favorites_menu);
+    view_set_context(favorites_view, app);
+    view_set_previous_callback(favorites_view, loader_menu_favorites_previous);
+    view_dispatcher_add_view(app->view_dispatcher, LoaderMenuViewFavorites, favorites_view);
+
+    view_dispatcher_switch_to_view(
+        app->view_dispatcher,
+        loader_menu->open_favorites ? LoaderMenuViewFavorites : LoaderMenuViewPrimary);
 
     return app;
 }
@@ -172,10 +249,12 @@ static LoaderMenuApp* loader_menu_app_alloc(LoaderMenu* loader_menu) {
 static void loader_menu_app_free(LoaderMenuApp* app) {
     view_dispatcher_remove_view(app->view_dispatcher, LoaderMenuViewPrimary);
     view_dispatcher_remove_view(app->view_dispatcher, LoaderMenuViewSettings);
+    view_dispatcher_remove_view(app->view_dispatcher, LoaderMenuViewFavorites);
     view_dispatcher_free(app->view_dispatcher);
 
     menu_free(app->primary_menu);
     submenu_free(app->settings_menu);
+    submenu_free(app->favorites_menu);
     furi_record_close(RECORD_GUI);
     free(app);
 }

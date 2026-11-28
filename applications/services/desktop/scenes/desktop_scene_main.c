@@ -68,12 +68,21 @@ static void desktop_scene_main_open_app_or_profile(Desktop* desktop, FavoriteApp
     }
 }
 
+static bool desktop_scene_main_favorite_is_set(FavoriteApp* application) {
+    return application && application->name_or_path[0] != '\0';
+}
+
 static void desktop_scene_main_start_favorite(Desktop* desktop, FavoriteApp* application) {
-    if(strlen(application->name_or_path) > 0) {
+    if(desktop_scene_main_favorite_is_set(application)) {
         loader_start_detached_with_gui_error(desktop->loader, application->name_or_path, NULL);
     } else {
         loader_start_detached_with_gui_error(desktop->loader, LOADER_APPLICATIONS_NAME, NULL);
     }
+}
+
+static void desktop_scene_main_open_favorites_menu(Desktop* desktop) {
+    extern void loader_show_favorites(Loader* loader);
+    loader_show_favorites(desktop->loader);
 }
 
 void desktop_scene_main_callback(DesktopEvent event, void* context) {
@@ -158,6 +167,62 @@ bool desktop_scene_main_on_event(void* context, SceneManagerEvent event) {
         case DesktopMainEventOpenFavoriteRightLong:
             desktop_scene_main_start_favorite(
                 desktop, &desktop->settings.favorite_apps[FavoriteAppRightLong]);
+            consumed = true;
+            break;
+        case DesktopMainEventOpenFavoriteUpShort:
+            if(desktop_scene_main_favorite_is_set(
+                   &desktop->settings.favorite_apps[FavoriteAppUpShort])) {
+                desktop_scene_main_start_favorite(
+                    desktop, &desktop->settings.favorite_apps[FavoriteAppUpShort]);
+            } else {
+                scene_manager_next_scene(desktop->scene_manager, DesktopSceneLockMenu);
+            }
+            consumed = true;
+            break;
+        case DesktopMainEventOpenFavoriteUpLong:
+            if(desktop_scene_main_favorite_is_set(
+                   &desktop->settings.favorite_apps[FavoriteAppUpLong])) {
+                desktop_scene_main_start_favorite(
+                    desktop, &desktop->settings.favorite_apps[FavoriteAppUpLong]);
+            } else {
+                desktop_lock(desktop);
+            }
+            consumed = true;
+            break;
+        case DesktopMainEventOpenFavoriteDownShort:
+            if(desktop_scene_main_favorite_is_set(
+                   &desktop->settings.favorite_apps[FavoriteAppDownShort])) {
+                desktop_scene_main_start_favorite(
+                    desktop, &desktop->settings.favorite_apps[FavoriteAppDownShort]);
+            } else {
+#ifdef APP_ARCHIVE
+                desktop_switch_to_app(desktop, &FLIPPER_ARCHIVE);
+#endif
+            }
+            consumed = true;
+            break;
+        case DesktopMainEventOpenFavoriteDownLong:
+            if(desktop_scene_main_favorite_is_set(
+                   &desktop->settings.favorite_apps[FavoriteAppDownLong])) {
+                desktop_scene_main_start_favorite(
+                    desktop, &desktop->settings.favorite_apps[FavoriteAppDownLong]);
+            } else {
+                scene_manager_next_scene(desktop->scene_manager, DesktopSceneDebug);
+            }
+            consumed = true;
+            break;
+        case DesktopMainEventOpenFavoriteOkLong:
+            if(desktop_scene_main_favorite_is_set(
+                   &desktop->settings.favorite_apps[FavoriteAppOkLong])) {
+                desktop_scene_main_start_favorite(
+                    desktop, &desktop->settings.favorite_apps[FavoriteAppOkLong]);
+            } else {
+                desktop_scene_main_open_favorites_menu(desktop);
+            }
+            consumed = true;
+            break;
+        case DesktopMainEventOpenFavorites:
+            desktop_scene_main_open_favorites_menu(desktop);
             consumed = true;
             break;
 

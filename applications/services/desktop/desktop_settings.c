@@ -10,7 +10,8 @@
 #define DESKTOP_SETTINGS_VER_10 (10)
 #define DESKTOP_SETTINGS_VER_11 (11)
 #define DESKTOP_SETTINGS_VER_12 (12)
-#define DESKTOP_SETTINGS_VER    (13)
+#define DESKTOP_SETTINGS_VER_13 (13)
+#define DESKTOP_SETTINGS_VER    (14)
 
 #define DESKTOP_SETTINGS_PATH  INT_PATH(DESKTOP_SETTINGS_FILE_NAME)
 #define DESKTOP_SETTINGS_MAGIC (0x17)
@@ -19,7 +20,7 @@ typedef struct {
     uint32_t auto_lock_delay_ms;
     uint8_t dummy_mode;
     uint8_t display_clock;
-    FavoriteApp favorite_apps[FavoriteAppNumber];
+    FavoriteApp favorite_apps[FAVORITE_APP_NUMBER_V13];
     FavoriteApp dummy_apps[DummyAppNumber];
 } DesktopSettingsV11;
 
@@ -27,10 +28,23 @@ typedef struct {
     uint32_t auto_lock_delay_ms;
     uint8_t dummy_mode;
     uint8_t display_clock;
-    FavoriteApp favorite_apps[FavoriteAppNumber];
+    FavoriteApp favorite_apps[FAVORITE_APP_NUMBER_V13];
     FavoriteApp dummy_apps[DummyAppNumber];
     uint8_t battery_view;
 } DesktopSettingsV12;
+
+typedef struct {
+    uint32_t auto_lock_delay_ms;
+    uint8_t dummy_mode;
+    uint8_t display_clock;
+    FavoriteApp favorite_apps[FAVORITE_APP_NUMBER_V13];
+    FavoriteApp dummy_apps[DummyAppNumber];
+    uint8_t battery_view;
+    uint8_t lock_on_boot;
+    uint8_t lockscreen_time;
+    uint8_t lockscreen_prompt;
+    uint8_t lockscreen_poweroff;
+} DesktopSettingsV13;
 
 typedef struct {
     uint8_t reserved[11];
@@ -59,6 +73,35 @@ bool desktop_settings_try_load(DesktopSettings* settings) {
                 DESKTOP_SETTINGS_MAGIC,
                 DESKTOP_SETTINGS_VER);
 
+        } else if(version == DESKTOP_SETTINGS_VER_13) {
+            DesktopSettingsV13* settings_v13 = malloc(sizeof(DesktopSettingsV13));
+
+            success = saved_struct_load(
+                DESKTOP_SETTINGS_PATH,
+                settings_v13,
+                sizeof(DesktopSettingsV13),
+                DESKTOP_SETTINGS_MAGIC,
+                DESKTOP_SETTINGS_VER_13);
+
+            if(success) {
+                memset(settings, 0, sizeof(DesktopSettings));
+                settings->auto_lock_delay_ms = settings_v13->auto_lock_delay_ms;
+                settings->dummy_mode = settings_v13->dummy_mode;
+                settings->display_clock = settings_v13->display_clock;
+                memcpy(
+                    settings->favorite_apps,
+                    settings_v13->favorite_apps,
+                    sizeof(settings_v13->favorite_apps));
+                memcpy(settings->dummy_apps, settings_v13->dummy_apps, sizeof(settings->dummy_apps));
+                settings->battery_view = settings_v13->battery_view;
+                settings->lock_on_boot = settings_v13->lock_on_boot;
+                settings->lockscreen_time = settings_v13->lockscreen_time;
+                settings->lockscreen_prompt = settings_v13->lockscreen_prompt;
+                settings->lockscreen_poweroff = settings_v13->lockscreen_poweroff;
+            }
+
+            free(settings_v13);
+
         } else if(version == DESKTOP_SETTINGS_VER_12) {
             DesktopSettingsV12* settings_v12 = malloc(sizeof(DesktopSettingsV12));
 
@@ -74,7 +117,7 @@ bool desktop_settings_try_load(DesktopSettings* settings) {
                 settings->auto_lock_delay_ms = settings_v12->auto_lock_delay_ms;
                 settings->dummy_mode = settings_v12->dummy_mode;
                 settings->display_clock = settings_v12->display_clock;
-                memcpy(settings->favorite_apps, settings_v12->favorite_apps, sizeof(settings->favorite_apps));
+                memcpy(settings->favorite_apps, settings_v12->favorite_apps, sizeof(settings_v12->favorite_apps));
                 memcpy(settings->dummy_apps, settings_v12->dummy_apps, sizeof(settings->dummy_apps));
                 settings->battery_view = settings_v12->battery_view;
                 settings->lock_on_boot = 1;
@@ -100,7 +143,7 @@ bool desktop_settings_try_load(DesktopSettings* settings) {
                 settings->auto_lock_delay_ms = settings_v11->auto_lock_delay_ms;
                 settings->dummy_mode = settings_v11->dummy_mode;
                 settings->display_clock = settings_v11->display_clock;
-                memcpy(settings->favorite_apps, settings_v11->favorite_apps, sizeof(settings->favorite_apps));
+                memcpy(settings->favorite_apps, settings_v11->favorite_apps, sizeof(settings_v11->favorite_apps));
                 memcpy(settings->dummy_apps, settings_v11->dummy_apps, sizeof(settings->dummy_apps));
                 settings->battery_view = BatteryViewBarPercent;
                 settings->lock_on_boot = 1;
@@ -125,7 +168,7 @@ bool desktop_settings_try_load(DesktopSettings* settings) {
                 settings->auto_lock_delay_ms = settings_v10->settings.auto_lock_delay_ms;
                 settings->dummy_mode = settings_v10->settings.dummy_mode;
                 settings->display_clock = settings_v10->settings.display_clock;
-                memcpy(settings->favorite_apps, settings_v10->settings.favorite_apps, sizeof(settings->favorite_apps));
+                memcpy(settings->favorite_apps, settings_v10->settings.favorite_apps, sizeof(settings_v10->settings.favorite_apps));
                 memcpy(settings->dummy_apps, settings_v10->settings.dummy_apps, sizeof(settings->dummy_apps));
                 settings->battery_view = BatteryViewBarPercent;
                 settings->lock_on_boot = 1;

@@ -6,10 +6,15 @@
 #include "desktop_settings_scene_i.h"
 
 enum QuickAppsSubmenuIndex {
-    QuickAppsSubmenuIndexFavoriteLeftClick,
-    QuickAppsSubmenuIndexFavoriteRightClick,
-    QuickAppsSubmenuIndexFavoriteLeftHold,
-    QuickAppsSubmenuIndexFavoriteRightHold,
+    QuickAppsSubmenuIndexFavoriteLeftShort,
+    QuickAppsSubmenuIndexFavoriteLeftLong,
+    QuickAppsSubmenuIndexFavoriteRightShort,
+    QuickAppsSubmenuIndexFavoriteRightLong,
+    QuickAppsSubmenuIndexFavoriteUpShort,
+    QuickAppsSubmenuIndexFavoriteUpLong,
+    QuickAppsSubmenuIndexFavoriteDownShort,
+    QuickAppsSubmenuIndexFavoriteDownLong,
+    QuickAppsSubmenuIndexFavoriteOkLong,
     QuickAppsSubmenuIndexDummyLeftClick,
     QuickAppsSubmenuIndexDummyRightClick,
     QuickAppsSubmenuIndexDummyDownClick,
@@ -34,58 +39,85 @@ void desktop_settings_scene_quick_apps_direction_menu_on_enter(void* context) {
     if(favorite_id == SCENE_STATE_SET_FAVORITE_APP) {
         submenu_add_item(
             submenu,
-            "Left - Press",
-            QuickAppsSubmenuIndexFavoriteLeftClick,
+            "Left Short",
+            QuickAppsSubmenuIndexFavoriteLeftShort,
             desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
             app);
-
         submenu_add_item(
             submenu,
-            "Right - Press",
-            QuickAppsSubmenuIndexFavoriteRightClick,
+            "Left Long",
+            QuickAppsSubmenuIndexFavoriteLeftLong,
             desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
             app);
-
         submenu_add_item(
             submenu,
-            "Left - Hold",
-            QuickAppsSubmenuIndexFavoriteLeftHold,
+            "Right Short",
+            QuickAppsSubmenuIndexFavoriteRightShort,
             desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
             app);
-
         submenu_add_item(
             submenu,
-            "Right - Hold",
-            QuickAppsSubmenuIndexFavoriteRightHold,
+            "Right Long",
+            QuickAppsSubmenuIndexFavoriteRightLong,
+            desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
+            app);
+        submenu_add_item(
+            submenu,
+            "Up Short",
+            QuickAppsSubmenuIndexFavoriteUpShort,
+            desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
+            app);
+        submenu_add_item(
+            submenu,
+            "Up Long",
+            QuickAppsSubmenuIndexFavoriteUpLong,
+            desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
+            app);
+        submenu_add_item(
+            submenu,
+            "Down Short",
+            QuickAppsSubmenuIndexFavoriteDownShort,
+            desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
+            app);
+        submenu_add_item(
+            submenu,
+            "Down Long",
+            QuickAppsSubmenuIndexFavoriteDownLong,
+            desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
+            app);
+        submenu_add_item(
+            submenu,
+            "OK Long",
+            QuickAppsSubmenuIndexFavoriteOkLong,
             desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
             app);
 
-        submenu_set_header(app->submenu, "Default Mode");
+        submenu_set_header(app->submenu, "Desktop Shortcuts");
     } else {
         submenu_add_item(
             submenu,
-            "Left - Press",
+            "Left Short",
             QuickAppsSubmenuIndexDummyLeftClick,
             desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
             app);
 
         submenu_add_item(
             submenu,
-            "Right - Press",
+            "Right Short",
             QuickAppsSubmenuIndexDummyRightClick,
             desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
             app);
 
         submenu_add_item(
             submenu,
-            "Down - Press",
+            "Down Short",
             QuickAppsSubmenuIndexDummyDownClick,
             desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
             app);
 
         submenu_add_item(
             submenu,
-            "Middle - Press",
+            "OK Short",
             QuickAppsSubmenuIndexDummyMiddleClick,
             desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
             app);
@@ -105,7 +137,7 @@ bool desktop_settings_scene_quick_apps_direction_menu_on_event(
 
     if(event.type == SceneManagerEventTypeCustom) {
         switch(event.event) {
-        case QuickAppsSubmenuIndexFavoriteLeftClick:
+        case QuickAppsSubmenuIndexFavoriteLeftShort:
             scene_manager_set_scene_state(
                 app->scene_manager,
                 DesktopSettingsAppSceneFavorite,
@@ -113,15 +145,7 @@ bool desktop_settings_scene_quick_apps_direction_menu_on_event(
             scene_manager_next_scene(app->scene_manager, DesktopSettingsAppSceneFavorite);
             consumed = true;
             break;
-        case QuickAppsSubmenuIndexFavoriteRightClick:
-            scene_manager_set_scene_state(
-                app->scene_manager,
-                DesktopSettingsAppSceneFavorite,
-                SCENE_STATE_SET_FAVORITE_APP | FavoriteAppRightShort);
-            scene_manager_next_scene(app->scene_manager, DesktopSettingsAppSceneFavorite);
-            consumed = true;
-            break;
-        case QuickAppsSubmenuIndexFavoriteLeftHold:
+        case QuickAppsSubmenuIndexFavoriteLeftLong:
             scene_manager_set_scene_state(
                 app->scene_manager,
                 DesktopSettingsAppSceneFavorite,
@@ -129,11 +153,59 @@ bool desktop_settings_scene_quick_apps_direction_menu_on_event(
             scene_manager_next_scene(app->scene_manager, DesktopSettingsAppSceneFavorite);
             consumed = true;
             break;
-        case QuickAppsSubmenuIndexFavoriteRightHold:
+        case QuickAppsSubmenuIndexFavoriteRightShort:
+            scene_manager_set_scene_state(
+                app->scene_manager,
+                DesktopSettingsAppSceneFavorite,
+                SCENE_STATE_SET_FAVORITE_APP | FavoriteAppRightShort);
+            scene_manager_next_scene(app->scene_manager, DesktopSettingsAppSceneFavorite);
+            consumed = true;
+            break;
+        case QuickAppsSubmenuIndexFavoriteRightLong:
             scene_manager_set_scene_state(
                 app->scene_manager,
                 DesktopSettingsAppSceneFavorite,
                 SCENE_STATE_SET_FAVORITE_APP | FavoriteAppRightLong);
+            scene_manager_next_scene(app->scene_manager, DesktopSettingsAppSceneFavorite);
+            consumed = true;
+            break;
+        case QuickAppsSubmenuIndexFavoriteUpShort:
+            scene_manager_set_scene_state(
+                app->scene_manager,
+                DesktopSettingsAppSceneFavorite,
+                SCENE_STATE_SET_FAVORITE_APP | FavoriteAppUpShort);
+            scene_manager_next_scene(app->scene_manager, DesktopSettingsAppSceneFavorite);
+            consumed = true;
+            break;
+        case QuickAppsSubmenuIndexFavoriteUpLong:
+            scene_manager_set_scene_state(
+                app->scene_manager,
+                DesktopSettingsAppSceneFavorite,
+                SCENE_STATE_SET_FAVORITE_APP | FavoriteAppUpLong);
+            scene_manager_next_scene(app->scene_manager, DesktopSettingsAppSceneFavorite);
+            consumed = true;
+            break;
+        case QuickAppsSubmenuIndexFavoriteDownShort:
+            scene_manager_set_scene_state(
+                app->scene_manager,
+                DesktopSettingsAppSceneFavorite,
+                SCENE_STATE_SET_FAVORITE_APP | FavoriteAppDownShort);
+            scene_manager_next_scene(app->scene_manager, DesktopSettingsAppSceneFavorite);
+            consumed = true;
+            break;
+        case QuickAppsSubmenuIndexFavoriteDownLong:
+            scene_manager_set_scene_state(
+                app->scene_manager,
+                DesktopSettingsAppSceneFavorite,
+                SCENE_STATE_SET_FAVORITE_APP | FavoriteAppDownLong);
+            scene_manager_next_scene(app->scene_manager, DesktopSettingsAppSceneFavorite);
+            consumed = true;
+            break;
+        case QuickAppsSubmenuIndexFavoriteOkLong:
+            scene_manager_set_scene_state(
+                app->scene_manager,
+                DesktopSettingsAppSceneFavorite,
+                SCENE_STATE_SET_FAVORITE_APP | FavoriteAppOkLong);
             scene_manager_next_scene(app->scene_manager, DesktopSettingsAppSceneFavorite);
             consumed = true;
             break;

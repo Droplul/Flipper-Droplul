@@ -53,6 +53,29 @@ static bool favorite_fap_selector_file_exists(char* file_path) {
     return exists;
 }
 
+
+static const char* favorite_default_label(uint32_t favorite_id, bool selected) {
+    if((favorite_id & SCENE_STATE_SET_DUMMY_APP) != 0) {
+        return selected ? PASSPORT_NAME_SELECTED : PASSPORT_NAME;
+    }
+    switch(favorite_id) {
+    case FavoriteAppRightShort:
+        return selected ? PASSPORT_NAME_SELECTED : PASSPORT_NAME;
+    case FavoriteAppUpShort:
+        return selected ? "(*) Lock Menu (Default)" : "(   ) Lock Menu (Default)";
+    case FavoriteAppUpLong:
+        return selected ? "(*) Lock (Default)" : "(   ) Lock (Default)";
+    case FavoriteAppDownShort:
+        return selected ? "(*) Archive (Default)" : "(   ) Archive (Default)";
+    case FavoriteAppDownLong:
+        return selected ? "(*) Debug (Default)" : "(   ) Debug (Default)";
+    case FavoriteAppOkLong:
+        return selected ? "(*) Favorites (Default)" : "(   ) Favorites (Default)";
+    default:
+        return selected ? EXTERNAL_BROWSER_NAME_SELECTED : EXTERNAL_BROWSER_NAME;
+    }
+}
+
 static void desktop_settings_scene_favorite_submenu_callback(void* context, uint32_t index) {
     DesktopSettingsApp* app = context;
     view_dispatcher_send_custom_event(app->view_dispatcher, index);
@@ -67,26 +90,21 @@ void desktop_settings_scene_favorite_on_enter(void* context) {
         scene_manager_get_scene_state(app->scene_manager, DesktopSettingsAppSceneFavorite);
     uint32_t pre_select_item = PRESELECTED_SPECIAL;
     FavoriteApp* curr_favorite_app = NULL;
-    bool default_passport = false;
 
     if((favorite_id & SCENE_STATE_SET_DUMMY_APP) == 0) {
         furi_assert(favorite_id < FavoriteAppNumber);
         curr_favorite_app = &app->settings.favorite_apps[favorite_id];
-        if(favorite_id == FavoriteAppRightShort) {
-            default_passport = true;
-        }
     } else {
         favorite_id &= ~(SCENE_STATE_SET_DUMMY_APP); //-V784
         furi_assert(favorite_id < DummyAppNumber);
         curr_favorite_app = &app->settings.dummy_apps[favorite_id];
-        default_passport = true;
         favorite_id |= SCENE_STATE_SET_DUMMY_APP;
     }
 
-    // Special case: Application browser
+    // Special case: default desktop action
     submenu_add_item(
         submenu,
-        default_passport ? (PASSPORT_NAME) : (EXTERNAL_BROWSER_NAME),
+        favorite_default_label(favorite_id, false),
         DEFAULT_INDEX,
         desktop_settings_scene_favorite_submenu_callback,
         app);
@@ -130,9 +148,7 @@ void desktop_settings_scene_favorite_on_enter(void* context) {
         if(curr_favorite_app->name_or_path[0] == '\0') {
             pre_select_item = DEFAULT_INDEX;
             submenu_change_item_label(
-                submenu,
-                DEFAULT_INDEX,
-                default_passport ? (PASSPORT_NAME_SELECTED) : (EXTERNAL_BROWSER_NAME_SELECTED));
+                submenu, DEFAULT_INDEX, favorite_default_label(favorite_id, true));
         } else {
             pre_select_item = EXTERNAL_APPLICATION_INDEX;
             submenu_change_item_label(
@@ -143,23 +159,38 @@ void desktop_settings_scene_favorite_on_enter(void* context) {
     switch(favorite_id) {
     case SCENE_STATE_SET_FAVORITE_APP | FavoriteAppLeftShort:
     case SCENE_STATE_SET_DUMMY_APP | DummyAppLeft:
-        submenu_set_header(submenu, "Left - Press");
+        submenu_set_header(submenu, "Left Short");
         break;
     case SCENE_STATE_SET_FAVORITE_APP | FavoriteAppLeftLong:
-        submenu_set_header(submenu, "Left - Hold");
+        submenu_set_header(submenu, "Left Long");
         break;
     case SCENE_STATE_SET_FAVORITE_APP | FavoriteAppRightShort:
     case SCENE_STATE_SET_DUMMY_APP | DummyAppRight:
-        submenu_set_header(submenu, "Right - Press");
+        submenu_set_header(submenu, "Right Short");
         break;
     case SCENE_STATE_SET_FAVORITE_APP | FavoriteAppRightLong:
-        submenu_set_header(submenu, "Right - Hold");
+        submenu_set_header(submenu, "Right Long");
         break;
     case SCENE_STATE_SET_DUMMY_APP | DummyAppDown:
-        submenu_set_header(submenu, "Down - Press");
+        submenu_set_header(submenu, "Down Short");
         break;
     case SCENE_STATE_SET_DUMMY_APP | DummyAppOk:
-        submenu_set_header(submenu, "Middle - Press");
+        submenu_set_header(submenu, "OK Short");
+        break;
+    case SCENE_STATE_SET_FAVORITE_APP | FavoriteAppUpShort:
+        submenu_set_header(submenu, "Up Short");
+        break;
+    case SCENE_STATE_SET_FAVORITE_APP | FavoriteAppUpLong:
+        submenu_set_header(submenu, "Up Long");
+        break;
+    case SCENE_STATE_SET_FAVORITE_APP | FavoriteAppDownShort:
+        submenu_set_header(submenu, "Down Short");
+        break;
+    case SCENE_STATE_SET_FAVORITE_APP | FavoriteAppDownLong:
+        submenu_set_header(submenu, "Down Long");
+        break;
+    case SCENE_STATE_SET_FAVORITE_APP | FavoriteAppOkLong:
+        submenu_set_header(submenu, "OK Long");
         break;
     default:
         break;
