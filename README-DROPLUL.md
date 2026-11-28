@@ -114,7 +114,9 @@ Bestanden na deze build (paden worden na de compile ingevuld):
 
 Catalog-apps blijven compatibel met API 88.2.
 
-Interne flash na deze build (COMPACT=1 DEBUG=0): zie de regel hieronder na de compile.
+Interne flash na deze build (COMPACT=1 DEBUG=0): `.text` 622900 (608.30 K),
+`.rodata` 169540 (165.57 K), **255172 bytes vrij (249.19 K)**. Firmware: 194
+flash-pagina's (laatste pagina 70% vol).
 
 
 

@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 CUSTOM = Path("/workspace/flipper-dolphin-100/sd/dolphin")
+OFFICIAL_MANIFEST = Path(__file__).resolve().parents[3] / "assets" / "dolphin" / "external" / "manifest.txt"
 SKIP_NAME = ("crypto live", "cryptolive", "cryptolivenl", "@cryptolivenl")
 
 
@@ -66,6 +67,26 @@ def main(argv: list[str]) -> int:
     if not CUSTOM.is_dir():
         print(f"No custom animations at {CUSTOM}")
         return 0
+
+    official = existing_names(OFFICIAL_MANIFEST) if OFFICIAL_MANIFEST.is_file() else existing_names(out / "manifest.txt")
+    # Drop leftovers from an older merge (e.g. v2's 108 anims) so /ext/dolphin
+    # is official stock + the current custom pack only.
+    current = existing_names(out / "manifest.txt")
+    keep = official | set()
+    if (CUSTOM / "manifest.txt").is_file():
+        for line in (CUSTOM / "manifest.txt").read_text(errors="replace").splitlines():
+            if line.startswith("Name: "):
+                keep.add(line.split(":", 1)[1].strip())
+    stale = current - official  # remove previously merged custom names first
+    # Rewrite dest back to official-only, then append current custom below.
+    if OFFICIAL_MANIFEST.is_file() and current != official:
+        for name in sorted(current - official):
+            stale_dir = out / name
+            if stale_dir.is_dir():
+                shutil.rmtree(stale_dir)
+        shutil.copy2(OFFICIAL_MANIFEST, out / "manifest.txt")
+        official = existing_names(out / "manifest.txt")
+        print(f"Reset dolphin tree to {len(official)} official animations (dropped leftovers)")
 
     official = existing_names(out / "manifest.txt")
     blocks = custom_blocks(CUSTOM / "manifest.txt", official)
