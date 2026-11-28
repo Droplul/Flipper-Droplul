@@ -16,11 +16,7 @@ void desktop_settings_scene_mainmenu_add_on_enter(void* context) {
     submenu_set_header(app->submenu, hidden_count ? "Add hidden app" : "Nothing hidden");
     for(size_t i = 0; i < hidden_count; i++) {
         submenu_add_item(
-            app->submenu,
-            hidden[i],
-            i,
-            desktop_settings_scene_mainmenu_add_callback,
-            app);
+            app->submenu, hidden[i], i, desktop_settings_scene_mainmenu_add_callback, app);
     }
     view_dispatcher_switch_to_view(app->view_dispatcher, DesktopSettingsAppViewMenu);
 }

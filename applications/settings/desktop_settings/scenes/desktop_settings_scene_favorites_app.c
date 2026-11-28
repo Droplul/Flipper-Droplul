@@ -18,7 +18,11 @@ void desktop_settings_scene_favorites_app_on_enter(void* context) {
     submenu_reset(app->submenu);
     submenu_set_header(app->submenu, app->favorite_apps[app->favorite_edit_idx]);
     submenu_add_item(
-        app->submenu, "Move up", FavoritesAppMoveUp, desktop_settings_scene_favorites_app_callback, app);
+        app->submenu,
+        "Move up",
+        FavoritesAppMoveUp,
+        desktop_settings_scene_favorites_app_callback,
+        app);
     submenu_add_item(
         app->submenu,
         "Move down",
@@ -26,9 +30,17 @@ void desktop_settings_scene_favorites_app_on_enter(void* context) {
         desktop_settings_scene_favorites_app_callback,
         app);
     submenu_add_item(
-        app->submenu, "Move to top", FavoritesAppMoveTop, desktop_settings_scene_favorites_app_callback, app);
+        app->submenu,
+        "Move to top",
+        FavoritesAppMoveTop,
+        desktop_settings_scene_favorites_app_callback,
+        app);
     submenu_add_item(
-        app->submenu, "Remove", FavoritesAppRemove, desktop_settings_scene_favorites_app_callback, app);
+        app->submenu,
+        "Remove",
+        FavoritesAppRemove,
+        desktop_settings_scene_favorites_app_callback,
+        app);
     view_dispatcher_switch_to_view(app->view_dispatcher, DesktopSettingsAppViewMenu);
 }
 

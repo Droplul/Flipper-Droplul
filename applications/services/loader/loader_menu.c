@@ -124,7 +124,8 @@ static uint32_t loader_menu_exit(void* context) {
     return VIEW_NONE;
 }
 
-static bool loader_menu_name_listed(char names[][MAINMENU_APP_NAME_MAX], size_t count, const char* name) {
+static bool
+    loader_menu_name_listed(char names[][MAINMENU_APP_NAME_MAX], size_t count, const char* name) {
     for(size_t i = 0; i < count; i++) {
         if(strcmp(names[i], name) == 0) return true;
     }
@@ -204,18 +205,13 @@ static void loader_menu_build_favorites(LoaderMenuApp* app) {
     submenu_set_header(app->favorites_menu, "Favorites");
     if(app->favorite_count == 0) {
         submenu_add_item(app->favorites_menu, "No favorites yet", 0, NULL, app);
-        submenu_add_item(
-            app->favorites_menu, "Add in Desktop → Favorites", 1, NULL, app);
+        submenu_add_item(app->favorites_menu, "Add in Desktop → Favorites", 1, NULL, app);
     } else {
         for(size_t i = 0; i < app->favorite_count; i++) {
             const char* start_name = app->favorite_names[i];
             mainmenu_apps_lookup(app->favorite_names[i], NULL, &start_name);
             submenu_add_item(
-                app->favorites_menu,
-                start_name,
-                i,
-                loader_menu_favorites_callback,
-                app);
+                app->favorites_menu, start_name, i, loader_menu_favorites_callback, app);
         }
     }
 }

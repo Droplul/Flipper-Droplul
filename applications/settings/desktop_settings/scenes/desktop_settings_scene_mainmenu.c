@@ -23,14 +23,14 @@ static void desktop_settings_scene_mainmenu_reload(DesktopSettingsApp* app) {
     submenu_set_header(app->submenu, "Main Menu");
     for(size_t i = 0; i < app->mainmenu_apps_count; i++) {
         submenu_add_item(
-            app->submenu,
-            app->mainmenu_apps[i],
-            i,
-            desktop_settings_scene_mainmenu_callback,
-            app);
+            app->submenu, app->mainmenu_apps[i], i, desktop_settings_scene_mainmenu_callback, app);
     }
     submenu_add_item(
-        app->submenu, "Add hidden app", MainMenuIndexAdd, desktop_settings_scene_mainmenu_callback, app);
+        app->submenu,
+        "Add hidden app",
+        MainMenuIndexAdd,
+        desktop_settings_scene_mainmenu_callback,
+        app);
     submenu_add_item(
         app->submenu,
         "Reset to default",

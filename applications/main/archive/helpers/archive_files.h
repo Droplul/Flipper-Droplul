@@ -99,4 +99,3 @@ FS_Error archive_rename_copy_file_or_dir(
     const char* src_path,
     const char* dst_path,
     bool copy);
-

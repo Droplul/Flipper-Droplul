@@ -19,7 +19,11 @@ void desktop_settings_scene_mainmenu_app_on_enter(void* context) {
     submenu_reset(app->submenu);
     submenu_set_header(app->submenu, app->mainmenu_apps[app->mainmenu_edit_idx]);
     submenu_add_item(
-        app->submenu, "Move up", MainMenuAppMoveUp, desktop_settings_scene_mainmenu_app_callback, app);
+        app->submenu,
+        "Move up",
+        MainMenuAppMoveUp,
+        desktop_settings_scene_mainmenu_app_callback,
+        app);
     submenu_add_item(
         app->submenu,
         "Move down",
@@ -33,11 +37,11 @@ void desktop_settings_scene_mainmenu_app_on_enter(void* context) {
         desktop_settings_scene_mainmenu_app_callback,
         app);
 
-    char (*fav_names)[MAINMENU_APP_NAME_MAX] = malloc(FAVORITE_APPS_MAX * MAINMENU_APP_NAME_MAX);
+    char(*fav_names)[MAINMENU_APP_NAME_MAX] = malloc(FAVORITE_APPS_MAX * MAINMENU_APP_NAME_MAX);
     furi_check(fav_names);
     size_t fav_count = favorite_apps_load(fav_names, FAVORITE_APPS_MAX);
-    const bool pinned = favorite_apps_contains(
-        fav_names, fav_count, app->mainmenu_apps[app->mainmenu_edit_idx]);
+    const bool pinned =
+        favorite_apps_contains(fav_names, fav_count, app->mainmenu_apps[app->mainmenu_edit_idx]);
     free(fav_names);
     submenu_add_item(
         app->submenu,
@@ -73,7 +77,8 @@ bool desktop_settings_scene_mainmenu_app_on_event(void* context, SceneManagerEve
         memcpy(app->mainmenu_apps[idx + 1], tmp, MAINMENU_APP_NAME_MAX);
         app->mainmenu_edit_idx = idx + 1;
     } else if(event.event == MainMenuAppPinFavorite) {
-        char (*fav_names)[MAINMENU_APP_NAME_MAX] = malloc(FAVORITE_APPS_MAX * MAINMENU_APP_NAME_MAX);
+        char(*fav_names)[MAINMENU_APP_NAME_MAX] =
+            malloc(FAVORITE_APPS_MAX * MAINMENU_APP_NAME_MAX);
         furi_check(fav_names);
         size_t fav_count = favorite_apps_load(fav_names, FAVORITE_APPS_MAX);
         const char* name = app->mainmenu_apps[idx];
@@ -91,10 +96,7 @@ bool desktop_settings_scene_mainmenu_app_on_event(void* context, SceneManagerEve
         free(fav_names);
     } else if(event.event == MainMenuAppFavorite && idx > 0) {
         memcpy(tmp, app->mainmenu_apps[idx], MAINMENU_APP_NAME_MAX);
-        memmove(
-            app->mainmenu_apps[1],
-            app->mainmenu_apps[0],
-            idx * MAINMENU_APP_NAME_MAX);
+        memmove(app->mainmenu_apps[1], app->mainmenu_apps[0], idx * MAINMENU_APP_NAME_MAX);
         memcpy(app->mainmenu_apps[0], tmp, MAINMENU_APP_NAME_MAX);
         app->mainmenu_edit_idx = 0;
     } else if(event.event == MainMenuAppHide && app->mainmenu_apps_count > 1) {

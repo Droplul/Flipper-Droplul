@@ -5,10 +5,10 @@
 #include <stddef.h>
 #include <stdbool.h>
 
-#define MAINMENU_APPS_PATH     INT_PATH(".mainmenu_apps.txt")
-#define MAINMENU_APPS_VERSION  1
-#define MAINMENU_APPS_MAX      24
-#define MAINMENU_APP_NAME_MAX  32
+#define MAINMENU_APPS_PATH    INT_PATH(".mainmenu_apps.txt")
+#define MAINMENU_APPS_VERSION 1
+#define MAINMENU_APPS_MAX     24
+#define MAINMENU_APP_NAME_MAX 32
 
 /** Load the user's main-menu order. Returns 0 if the file is missing or invalid. */
 size_t mainmenu_apps_load(char names[][MAINMENU_APP_NAME_MAX], size_t max);

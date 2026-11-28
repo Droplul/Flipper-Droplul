@@ -20,15 +20,15 @@ static void desktop_settings_scene_favorites_reload(DesktopSettingsApp* app) {
     submenu_set_header(app->submenu, "Favorites");
     for(size_t i = 0; i < app->favorite_apps_count; i++) {
         submenu_add_item(
-            app->submenu,
-            app->favorite_apps[i],
-            i,
-            desktop_settings_scene_favorites_callback,
-            app);
+            app->submenu, app->favorite_apps[i], i, desktop_settings_scene_favorites_callback, app);
     }
     if(app->favorite_apps_count < FAVORITE_APPS_MAX) {
         submenu_add_item(
-            app->submenu, "Add app", FavoritesIndexAdd, desktop_settings_scene_favorites_callback, app);
+            app->submenu,
+            "Add app",
+            FavoritesIndexAdd,
+            desktop_settings_scene_favorites_callback,
+            app);
     }
     if(app->favorite_apps_count > 0) {
         submenu_add_item(

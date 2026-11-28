@@ -14,7 +14,6 @@ typedef struct {
     bool tx_unlock; /* region + extended bands + rolling-code TX, default OFF */
 } SubGhzLastSettings;
 
-
 SubGhzLastSettings* subghz_last_settings_alloc(void);
 void subghz_last_settings_free(SubGhzLastSettings* instance);
 void subghz_last_settings_load(SubGhzLastSettings* instance);

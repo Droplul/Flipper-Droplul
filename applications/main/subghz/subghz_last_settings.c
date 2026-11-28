@@ -55,7 +55,6 @@ void subghz_last_settings_load(SubGhzLastSettings* instance) {
         } while(false);
     }
 
-
     furi_string_free(temp_str);
     flipper_format_free(file);
     furi_record_close(RECORD_STORAGE);
@@ -85,4 +84,3 @@ bool subghz_last_settings_save(SubGhzLastSettings* instance) {
     furi_record_close(RECORD_STORAGE);
     return ok;
 }
-

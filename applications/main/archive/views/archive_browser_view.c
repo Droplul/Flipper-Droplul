@@ -67,13 +67,9 @@ static void context_menu_manage_init(ArchiveBrowserViewModel* model) {
                 ArchiveBrowserEventFileMenuPaste_Copy);
         }
         archive_menu_add_item(
-            menu_array_push_raw(model->context_menu),
-            "Rename",
-            ArchiveBrowserEventFileMenuRename);
+            menu_array_push_raw(model->context_menu), "Rename", ArchiveBrowserEventFileMenuRename);
         archive_menu_add_item(
-            menu_array_push_raw(model->context_menu),
-            "Delete",
-            ArchiveBrowserEventFileMenuDelete);
+            menu_array_push_raw(model->context_menu), "Delete", ArchiveBrowserEventFileMenuDelete);
     } else {
         if(model->clipboard_mode == CLIPBOARD_MODE_CUT) {
             archive_menu_add_item(
@@ -117,11 +113,11 @@ static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
             archive_menu_add_item(
                 menu_array_push_raw(model->context_menu), "Run", ArchiveBrowserEventFileMenuRun);
             archive_menu_add_item(
-                menu_array_push_raw(model->context_menu), item_pin, ArchiveBrowserEventFileMenuPin);
-            archive_menu_add_item(
                 menu_array_push_raw(model->context_menu),
-                "Move",
-                ArchiveBrowserEventEnterFavMove);
+                item_pin,
+                ArchiveBrowserEventFileMenuPin);
+            archive_menu_add_item(
+                menu_array_push_raw(model->context_menu), "Move", ArchiveBrowserEventEnterFavMove);
         } else if(model->menu_file_manage) {
             model->menu_can_switch = true;
             context_menu_manage_init(model);
@@ -147,9 +143,7 @@ static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
     size_t size_menu = menu_array_size(model->context_menu);
     if(size_menu == 0) {
         archive_menu_add_item(
-            menu_array_push_raw(model->context_menu),
-            "Search",
-            ArchiveBrowserEventFileMenuSearch);
+            menu_array_push_raw(model->context_menu), "Search", ArchiveBrowserEventFileMenuSearch);
         size_menu = 1;
     }
     if(model->menu_idx >= size_menu) {
@@ -420,9 +414,9 @@ static bool archive_view_input(InputEvent* event, void* context) {
                     ArchiveBrowserViewModel * model,
                     {
                         if(model->menu_can_switch) {
-                            model->menu_file_manage = (event->key == InputKeyRight) ||
-                                                      (event->key == InputKeyLeft &&
-                                                       !model->menu_file_manage);
+                            model->menu_file_manage =
+                                (event->key == InputKeyRight) ||
+                                (event->key == InputKeyLeft && !model->menu_file_manage);
                             if(event->key == InputKeyLeft) {
                                 model->menu_file_manage = false;
                             } else {

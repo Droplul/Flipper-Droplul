@@ -249,8 +249,8 @@ void file_browser_start(FileBrowser* browser, FuriString* path) {
             if(!furi_string_end_with(model->current_path, "/")) {
                 FileInfo info;
                 Storage* storage = furi_record_open(RECORD_STORAGE);
-                if(storage_common_stat(storage, furi_string_get_cstr(model->current_path), &info) ==
-                       FSE_OK &&
+                if(storage_common_stat(
+                       storage, furi_string_get_cstr(model->current_path), &info) == FSE_OK &&
                    !file_info_is_dir(&info)) {
                     size_t slash = furi_string_search_rchar(model->current_path, '/');
                     if(slash != FURI_STRING_FAILURE) {

@@ -588,8 +588,7 @@ static void loader_do_menu_show(Loader* loader) {
 
 static void loader_do_favorites_show(Loader* loader) {
     if(!loader->loader_menu) {
-        loader->loader_menu =
-            loader_menu_alloc_ex(loader_menu_closed_callback, loader, true);
+        loader->loader_menu = loader_menu_alloc_ex(loader_menu_closed_callback, loader, true);
     }
 }
 

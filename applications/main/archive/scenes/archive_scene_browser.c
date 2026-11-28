@@ -174,7 +174,8 @@ bool archive_scene_browser_on_event(void* context, SceneManagerEvent event) {
         case ArchiveBrowserEventFileMenuSearch:
             archive_show_file_menu(browser, false);
             if(archive->search_thread) {
-                scene_manager_set_scene_state(archive->scene_manager, ArchiveAppSceneSearch, false);
+                scene_manager_set_scene_state(
+                    archive->scene_manager, ArchiveAppSceneSearch, false);
                 furi_thread_join(archive->search_thread);
                 furi_thread_free(archive->search_thread);
                 archive->search_thread = NULL;

@@ -359,7 +359,9 @@ void subghz_setting_load_default(SubGhzSetting* instance) {
      * The flag lives in a named record so this lib needs no new SDK symbol. */
     bool unlock = false;
     if(furi_record_exists("droplul_radio")) {
-        typedef struct { bool tx_unlock; } DroplulRadioView;
+        typedef struct {
+            bool tx_unlock;
+        } DroplulRadioView;
         DroplulRadioView* radio = furi_record_open("droplul_radio");
         unlock = radio->tx_unlock;
         furi_record_close("droplul_radio");

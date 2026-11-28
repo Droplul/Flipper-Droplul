@@ -56,11 +56,7 @@ void subghz_set_default_preset(SubGhz* subghz) {
     }
 
     subghz_txrx_set_preset(
-        subghz->txrx,
-        subghz_setting_get_preset_name(setting, preset_index),
-        frequency,
-        NULL,
-        0);
+        subghz->txrx, subghz_setting_get_preset_name(setting, preset_index), frequency, NULL, 0);
 }
 
 void subghz_blink_start(SubGhz* subghz) {

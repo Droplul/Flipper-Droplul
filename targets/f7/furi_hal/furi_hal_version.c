@@ -129,7 +129,6 @@ static void furi_hal_version_set_name(const char* name) {
         furi_hal_version_factory_name_captured = true;
     }
 
-
     // BLE Mac address
     uint32_t udn = LL_FLASH_GetUDN();
     uint32_t company_id = LL_FLASH_GetSTCompanyID();

@@ -311,16 +311,7 @@ static bool
                 break;
             }
             browser_folder_load_emit_range(
-                browser,
-                directory,
-                path,
-                name_str,
-                name_temp,
-                true,
-                0,
-                offset,
-                count,
-                &items_cnt);
+                browser, directory, path, name_str, name_temp, true, 0, offset, count, &items_cnt);
             storage_dir_close(directory);
         }
 

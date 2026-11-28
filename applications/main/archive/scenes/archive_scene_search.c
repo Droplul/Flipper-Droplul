@@ -64,7 +64,8 @@ static int32_t archive_scene_search_dirwalk(void* context) {
         }
     }
 
-    if(count == 0 && scene_manager_get_scene_state(archive->scene_manager, ArchiveAppSceneSearch)) {
+    if(count == 0 &&
+       scene_manager_get_scene_state(archive->scene_manager, ArchiveAppSceneSearch)) {
         archive_add_app_item(archive->browser, "/app:search/No results found");
         archive_set_item_count(archive->browser, 1);
     }
@@ -85,7 +86,8 @@ bool archive_scene_search_on_event(void* context, SceneManagerEvent event) {
     if(event.type == SceneManagerEventTypeCustom) {
         if(event.event == SCENE_SEARCH_CUSTOM_EVENT) {
             if(archive->search_thread) {
-                scene_manager_set_scene_state(archive->scene_manager, ArchiveAppSceneSearch, false);
+                scene_manager_set_scene_state(
+                    archive->scene_manager, ArchiveAppSceneSearch, false);
                 furi_thread_join(archive->search_thread);
                 furi_thread_free(archive->search_thread);
                 archive->search_thread = NULL;
@@ -94,8 +96,8 @@ bool archive_scene_search_on_event(void* context, SceneManagerEvent event) {
             archive_file_array_rm_all(archive->browser);
             archive->browser->search_active = true;
             scene_manager_set_scene_state(archive->scene_manager, ArchiveAppSceneSearch, true);
-            archive->search_thread = furi_thread_alloc_ex(
-                "ArchiveSearch", 1024, archive_scene_search_dirwalk, archive);
+            archive->search_thread =
+                furi_thread_alloc_ex("ArchiveSearch", 1024, archive_scene_search_dirwalk, archive);
             furi_thread_start(archive->search_thread);
 
             scene_manager_previous_scene(archive->scene_manager);

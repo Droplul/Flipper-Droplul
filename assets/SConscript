@@ -87,7 +87,10 @@ if assetsenv["IS_BASE_FIRMWARE"]:
     dolphin_merged = assetsenv.Command(
         dolphin_external_out_dir.File(".droplul_merged"),
         [dolphin_external, merge_script],
-        Action(_merge_custom_dolphin, "Merging custom dolphin animations into ${TARGET.dir}"),
+        Action(
+            _merge_custom_dolphin,
+            "Merging custom dolphin animations into ${TARGET.dir}",
+        ),
     )
     assetsenv.Depends(dolphin_merged, dolphin_external)
     assetsenv.Alias("dolphin_ext", dolphin_merged)

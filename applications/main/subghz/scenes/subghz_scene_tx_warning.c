@@ -27,7 +27,11 @@ void subghz_scene_tx_warning_on_enter(void* context) {
         "the CC1101. Rolling-code TX\n"
         "can desync real receivers.");
     widget_add_button_element(
-        subghz->widget, GuiButtonTypeCenter, "I Understand", subghz_scene_tx_warning_callback, subghz);
+        subghz->widget,
+        GuiButtonTypeCenter,
+        "I Understand",
+        subghz_scene_tx_warning_callback,
+        subghz);
 
     view_dispatcher_switch_to_view(subghz->view_dispatcher, SubGhzViewIdWidget);
 }

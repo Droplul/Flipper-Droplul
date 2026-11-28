@@ -81,7 +81,7 @@ static void desktop_scene_main_start_favorite(Desktop* desktop, FavoriteApp* app
 }
 
 static void desktop_scene_main_open_favorites_menu(Desktop* desktop) {
-    extern void loader_show_favorites(Loader* loader);
+    extern void loader_show_favorites(Loader * loader);
     loader_show_favorites(desktop->loader);
 }
 

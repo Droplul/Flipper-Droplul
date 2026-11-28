@@ -21,7 +21,7 @@
 #define CLIPBOARD_MODE_OFF  (0U)
 #define CLIPBOARD_MODE_CUT  (1U)
 #define CLIPBOARD_MODE_COPY (2U)
-#define MOVE_OFFSET  5u
+#define MOVE_OFFSET         5u
 
 typedef enum {
     ArchiveTabFavorites,

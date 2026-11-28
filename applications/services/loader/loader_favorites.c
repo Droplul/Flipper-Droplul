@@ -85,10 +85,7 @@ void favorite_apps_remove(char names[][MAINMENU_APP_NAME_MAX], size_t* count, si
     furi_assert(count);
     if(index >= *count) return;
     if((index + 1) < *count) {
-        memmove(
-            names[index],
-            names[index + 1],
-            (*count - index - 1) * MAINMENU_APP_NAME_MAX);
+        memmove(names[index], names[index + 1], (*count - index - 1) * MAINMENU_APP_NAME_MAX);
     }
     *count -= 1;
     memset(names[*count], 0, MAINMENU_APP_NAME_MAX);

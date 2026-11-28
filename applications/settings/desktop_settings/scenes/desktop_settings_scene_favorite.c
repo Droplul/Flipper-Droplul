@@ -53,7 +53,6 @@ static bool favorite_fap_selector_file_exists(char* file_path) {
     return exists;
 }
 
-
 static const char* favorite_default_label(uint32_t favorite_id, bool selected) {
     if((favorite_id & SCENE_STATE_SET_DUMMY_APP) != 0) {
         return selected ? PASSPORT_NAME_SELECTED : PASSPORT_NAME;
