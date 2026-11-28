@@ -53,6 +53,7 @@ void archive_free(ArchiveApp* archive) {
     furi_assert(archive);
 
     if(archive->search_thread) {
+        scene_manager_set_scene_state(archive->scene_manager, ArchiveAppSceneSearch, false);
         furi_thread_join(archive->search_thread);
         furi_thread_free(archive->search_thread);
         archive->search_thread = NULL;
