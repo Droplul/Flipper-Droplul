@@ -1,5 +1,7 @@
 #include "loader_menu_apps.h"
 
+#include <furi.h>
+
 #include <applications.h>
 #include <toolbox/stream/file_stream.h>
 #include <toolbox/stream/stream.h>
@@ -96,7 +98,9 @@ size_t mainmenu_apps_hidden(
     size_t visible_count,
     char hidden[][MAINMENU_APP_NAME_MAX],
     size_t max) {
-    char all[MAINMENU_APPS_MAX][MAINMENU_APP_NAME_MAX];
+    char(*all)[MAINMENU_APP_NAME_MAX] =
+        malloc(sizeof(char) * MAINMENU_APPS_MAX * MAINMENU_APP_NAME_MAX);
+    furi_check(all);
     size_t all_count = 0;
     mainmenu_apps_defaults(all, &all_count);
 
@@ -113,5 +117,6 @@ size_t mainmenu_apps_hidden(
             mainmenu_apps_copy_name(hidden[n++], all[i]);
         }
     }
+    free(all);
     return n;
 }

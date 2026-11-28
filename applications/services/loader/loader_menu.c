@@ -134,7 +134,9 @@ static bool
 
 static void loader_menu_build_menu(LoaderMenuApp* app, LoaderMenu* menu) {
     UNUSED(menu);
-    char menu_names[MAINMENU_APPS_MAX][MAINMENU_APP_NAME_MAX];
+    char(*menu_names)[MAINMENU_APP_NAME_MAX] =
+        malloc(sizeof(char) * MAINMENU_APPS_MAX * MAINMENU_APP_NAME_MAX);
+    furi_check(menu_names);
     size_t menu_count = mainmenu_apps_load(menu_names, MAINMENU_APPS_MAX);
     if(menu_count == 0) {
         mainmenu_apps_defaults(menu_names, &menu_count);
@@ -172,6 +174,7 @@ static void loader_menu_build_menu(LoaderMenuApp* app, LoaderMenu* menu) {
             app->primary_menu, start_name, icon, app->app_count, loader_menu_apps_callback, app);
         app->app_count++;
     }
+    free(menu_names);
 
     size_t tail = app->app_count;
     menu_add_item(

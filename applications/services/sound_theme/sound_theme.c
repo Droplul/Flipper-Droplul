@@ -20,7 +20,7 @@
 #define SOUND_THEME_SETTINGS_VER       (1)
 #define SOUND_THEME_NOTES_MAX          32
 #define SOUND_THEME_TOTAL_MS_MAX       3000
-#define SOUND_THEME_WORKER_STACK       1536
+#define SOUND_THEME_WORKER_STACK       2048
 
 typedef enum {
     SoundThemeMsgPreview,

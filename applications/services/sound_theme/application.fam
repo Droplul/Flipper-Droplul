@@ -6,6 +6,6 @@ App(
     cdefines=["SRV_SOUND_THEME"],
     requires=["notification", "loader", "storage", "theme"],
     sources=["sound_theme.c"],
-    stack_size=1536,
+    stack_size=2 * 1024,
     order=130,
 )
