@@ -3,6 +3,7 @@
 
 #include <furi.h>
 #include <furi_hal_version.h>
+#include <droplul_radio/droplul_radio.h>
 #include <m-list.h>
 #include <lib/subghz/devices/cc1101_configs.h>
 
@@ -357,16 +358,7 @@ void subghz_setting_load_default(SubGhzSetting* instance) {
     /* Extended / region-unlock lists only when the optional TX unlock is on
      * (default OFF). Otherwise use the official 1.5.1 region tables.
      * The flag lives in a named record so this lib needs no new SDK symbol. */
-    bool unlock = false;
-    if(furi_record_exists("droplul_radio")) {
-        typedef struct {
-            bool tx_unlock;
-        } DroplulRadioView;
-        DroplulRadioView* radio = furi_record_open("droplul_radio");
-        unlock = radio->tx_unlock;
-        furi_record_close("droplul_radio");
-    }
-    if(unlock) {
+    if(droplul_radio_is_unlocked()) {
         subghz_setting_load_default_region(
             instance, subghz_frequency_list_extended, subghz_hopper_frequency_list_extended);
         return;

@@ -1,6 +1,7 @@
 #include <furi_hal_region.h>
 #include <furi_hal_version.h>
 #include <furi.h>
+#include <droplul_radio/droplul_radio_types.h>
 
 const FuriHalRegion furi_hal_region_zero = {
     .country_code = "00",
@@ -70,10 +71,6 @@ const FuriHalRegion furi_hal_region_jp = {
             .power_limit = 12,
             .duty_cycle = 50,
         }}};
-
-typedef struct {
-    bool tx_unlock;
-} DroplulRadio;
 
 DroplulRadio droplul_radio_state = {.tx_unlock = false};
 

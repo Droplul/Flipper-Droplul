@@ -14,6 +14,7 @@
 #include <furi.h>
 #include <cc1101.h>
 #include <stdio.h>
+#include <droplul_radio/droplul_radio_types.h>
 
 #define TAG "FuriHalSubGhz"
 
@@ -334,8 +335,6 @@ uint8_t furi_hal_subghz_get_lqi(void) {
     furi_hal_spi_release(&furi_hal_spi_bus_handle_subghz);
     return data[0] & 0x7F;
 }
-
-bool droplul_radio_unlock(void);
 
 /* Rounding in cc1101_set_frequency can sit ~1 kHz outside a band edge and
  * would otherwise crash in furi_hal_subghz_set_frequency_and_path. */

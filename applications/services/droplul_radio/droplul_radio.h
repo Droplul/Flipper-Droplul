@@ -1,16 +1,10 @@
 #pragma once
 
+#include "droplul_radio_types.h"
 #include <furi.h>
 #include <storage/storage.h>
 
-#define RECORD_DROPLUL_RADIO      "droplul_radio"
 #define DROPLUL_RADIO_UNLOCK_PATH INT_PATH(".droplul_tx_unlock")
-
-/* Shared (firmware + in-tree Sub-GHz FAP) live flag. Default is OFF.
- * The /int/.droplul_tx_unlock file is the only persisted source. */
-typedef struct {
-    bool tx_unlock;
-} DroplulRadio;
 
 static inline bool droplul_radio_is_unlocked(void) {
     if(!furi_record_exists(RECORD_DROPLUL_RADIO)) {

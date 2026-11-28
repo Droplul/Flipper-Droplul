@@ -39,10 +39,6 @@ bool subghz_scene_tx_warning_on_event(void* context, SceneManagerEvent event) {
     SubGhz* subghz = context;
     if(event.type == SceneManagerEventTypeCustom) {
         if(event.event == SubGhzCustomEventSceneTxWarningAck) {
-            if(subghz->last_settings) {
-                subghz->last_settings->warning_ack = true;
-                subghz_last_settings_save(subghz->last_settings);
-            }
             subghz_tx_unlock_apply(subghz, true);
             if(scene_manager_has_previous_scene(subghz->scene_manager, SubGhzSceneRadioSettings)) {
                 scene_manager_search_and_switch_to_previous_scene(

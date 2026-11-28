@@ -10,7 +10,6 @@
 typedef struct {
     uint32_t frequency;
     uint32_t preset_index;
-    bool warning_ack;
 } SubGhzLastSettings;
 
 SubGhzLastSettings* subghz_last_settings_alloc(void);
