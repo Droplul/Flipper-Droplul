@@ -4,6 +4,7 @@
 #include <saved_struct.h>
 #include <storage/storage.h>
 #include <string.h>
+#include "helpers/pin_code.h"
 
 #define TAG "DesktopSettings"
 
@@ -92,7 +93,8 @@ bool desktop_settings_try_load(DesktopSettings* settings) {
                     settings->favorite_apps,
                     settings_v13->favorite_apps,
                     sizeof(settings_v13->favorite_apps));
-                memcpy(settings->dummy_apps, settings_v13->dummy_apps, sizeof(settings->dummy_apps));
+                memcpy(
+                    settings->dummy_apps, settings_v13->dummy_apps, sizeof(settings->dummy_apps));
                 settings->battery_view = settings_v13->battery_view;
                 settings->lock_on_boot = settings_v13->lock_on_boot;
                 settings->lockscreen_time = settings_v13->lockscreen_time;
@@ -117,8 +119,12 @@ bool desktop_settings_try_load(DesktopSettings* settings) {
                 settings->auto_lock_delay_ms = settings_v12->auto_lock_delay_ms;
                 settings->dummy_mode = settings_v12->dummy_mode;
                 settings->display_clock = settings_v12->display_clock;
-                memcpy(settings->favorite_apps, settings_v12->favorite_apps, sizeof(settings_v12->favorite_apps));
-                memcpy(settings->dummy_apps, settings_v12->dummy_apps, sizeof(settings->dummy_apps));
+                memcpy(
+                    settings->favorite_apps,
+                    settings_v12->favorite_apps,
+                    sizeof(settings_v12->favorite_apps));
+                memcpy(
+                    settings->dummy_apps, settings_v12->dummy_apps, sizeof(settings->dummy_apps));
                 settings->battery_view = settings_v12->battery_view;
                 settings->lock_on_boot = 1;
                 settings->lockscreen_time = 1;
@@ -143,8 +149,12 @@ bool desktop_settings_try_load(DesktopSettings* settings) {
                 settings->auto_lock_delay_ms = settings_v11->auto_lock_delay_ms;
                 settings->dummy_mode = settings_v11->dummy_mode;
                 settings->display_clock = settings_v11->display_clock;
-                memcpy(settings->favorite_apps, settings_v11->favorite_apps, sizeof(settings_v11->favorite_apps));
-                memcpy(settings->dummy_apps, settings_v11->dummy_apps, sizeof(settings->dummy_apps));
+                memcpy(
+                    settings->favorite_apps,
+                    settings_v11->favorite_apps,
+                    sizeof(settings_v11->favorite_apps));
+                memcpy(
+                    settings->dummy_apps, settings_v11->dummy_apps, sizeof(settings->dummy_apps));
                 settings->battery_view = BatteryViewBarPercent;
                 settings->lock_on_boot = 1;
                 settings->lockscreen_time = 1;
@@ -168,8 +178,14 @@ bool desktop_settings_try_load(DesktopSettings* settings) {
                 settings->auto_lock_delay_ms = settings_v10->settings.auto_lock_delay_ms;
                 settings->dummy_mode = settings_v10->settings.dummy_mode;
                 settings->display_clock = settings_v10->settings.display_clock;
-                memcpy(settings->favorite_apps, settings_v10->settings.favorite_apps, sizeof(settings_v10->settings.favorite_apps));
-                memcpy(settings->dummy_apps, settings_v10->settings.dummy_apps, sizeof(settings->dummy_apps));
+                memcpy(
+                    settings->favorite_apps,
+                    settings_v10->settings.favorite_apps,
+                    sizeof(settings_v10->settings.favorite_apps));
+                memcpy(
+                    settings->dummy_apps,
+                    settings_v10->settings.dummy_apps,
+                    sizeof(settings->dummy_apps));
                 settings->battery_view = BatteryViewBarPercent;
                 settings->lock_on_boot = 1;
                 settings->lockscreen_time = 1;
@@ -213,4 +229,36 @@ void desktop_settings_save(const DesktopSettings* settings) {
     if(!success) {
         FURI_LOG_E(TAG, "Failed to save file");
     }
+}
+
+bool desktop_settings_lock_on_boot(void) {
+    if(!desktop_pin_code_is_set()) {
+        return false;
+    }
+
+    DesktopSettings* settings = malloc(sizeof(DesktopSettings));
+    if(!settings) {
+        return true;
+    }
+
+    bool lock_on_boot = true;
+    if(desktop_settings_try_load(settings)) {
+        lock_on_boot = settings->lock_on_boot;
+    }
+    free(settings);
+    return lock_on_boot;
+}
+
+uint8_t desktop_settings_battery_view(void) {
+    uint8_t view = BatteryViewBarPercent;
+    DesktopSettings* settings = malloc(sizeof(DesktopSettings));
+    if(!settings) {
+        return view;
+    }
+
+    if(desktop_settings_try_load(settings) && settings->battery_view < BatteryViewCount) {
+        view = settings->battery_view;
+    }
+    free(settings);
+    return view;
 }

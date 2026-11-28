@@ -435,14 +435,8 @@ static Power* power_alloc(void) {
     view_holder_attach_to_gui(power->view_holder, gui);
     // Battery view port
     power->battery_view_port = power_battery_view_port_alloc(power);
-    {
-        DesktopSettings desktop_settings;
-        if(desktop_settings_try_load(&desktop_settings) &&
-           desktop_settings.battery_view < BatteryViewCount) {
-            power->battery_view = desktop_settings.battery_view;
-        }
-        view_port_enabled_set(power->battery_view_port, power->battery_view != BatteryViewOff);
-    }
+    power->battery_view = desktop_settings_battery_view();
+    view_port_enabled_set(power->battery_view_port, power->battery_view != BatteryViewOff);
     gui_add_view_port(gui, power->battery_view_port, GuiLayerStatusBarRight);
     // Event loop
     power->event_loop = furi_event_loop_alloc();
@@ -478,7 +472,6 @@ int32_t power_srv(void* p) {
     return 0;
 }
 
-
 void power_apply_battery_view(uint8_t battery_view) {
     Power* power = furi_record_open(RECORD_POWER);
     PowerMessage msg = {
@@ -486,6 +479,7 @@ void power_apply_battery_view(uint8_t battery_view) {
         .battery_view = battery_view,
         .lock = NULL,
     };
-    furi_check(furi_message_queue_put(power->message_queue, &msg, FuriWaitForever) == FuriStatusOk);
+    furi_check(
+        furi_message_queue_put(power->message_queue, &msg, FuriWaitForever) == FuriStatusOk);
     furi_record_close(RECORD_POWER);
 }

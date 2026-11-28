@@ -57,3 +57,9 @@ typedef struct {
 void desktop_settings_load(DesktopSettings* settings);
 bool desktop_settings_try_load(DesktopSettings* settings);
 void desktop_settings_save(const DesktopSettings* settings);
+
+/** Load settings on the heap. True when a PIN is set and lock-on-boot is enabled
+ * (or the file is missing; default is on). Safe to call from tight service stacks. */
+bool desktop_settings_lock_on_boot(void);
+/** Load settings on the heap and return the saved battery view (default BarPercent). */
+uint8_t desktop_settings_battery_view(void);
