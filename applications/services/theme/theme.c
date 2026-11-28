@@ -19,8 +19,6 @@
 #define THEME_SETTINGS_VERSION 2
 
 #define THEME_MENU_ICONS_MAX     32
-#define THEME_SOUND_NOTES_MAX    48
-#define THEME_SOUND_TOTAL_MS_MAX 3000
 #define THEME_RECHECK_MS         60000
 #define THEME_SD_WAIT_MS         5000
 #define THEME_BOOT_FRAMES_MAX    24
@@ -54,6 +52,7 @@ struct ThemeMenuIcons {
 };
 
 typedef struct {
+    FuriMutex* mutex;
     uint32_t generation;
     uint8_t count;
     char slugs[THEME_MENU_ICONS_MAX][40];
@@ -517,6 +516,11 @@ const Icon*
     theme_slugify(app_name, slug, sizeof(slug));
     if(!slug[0]) return fallback;
 
+    if(theme_menu_icon_cache.mutex) {
+        furi_check(
+            furi_mutex_acquire(theme_menu_icon_cache.mutex, FuriWaitForever) == FuriStatusOk);
+    }
+
     uint32_t generation = theme_get_generation();
     if(theme_menu_icon_cache.generation != generation) {
         theme_menu_icon_cache_reset();
@@ -539,6 +543,9 @@ const Icon*
             strlcpy(theme_menu_icon_cache.slugs[n], slug, sizeof(theme_menu_icon_cache.slugs[n]));
             theme_menu_icon_cache.icons[n] = icon;
         }
+    }
+    if(theme_menu_icon_cache.mutex) {
+        furi_mutex_release(theme_menu_icon_cache.mutex);
     }
     if(!icon) return fallback;
     icons->icons[icons->count++] = icon;
@@ -622,90 +629,16 @@ Icon* theme_passport_icon_alloc(void) {
 /* Sounds                                                                    */
 /* ------------------------------------------------------------------------ */
 
-static const char* const theme_sound_keys[ThemeSoundCount] = {"Levelup"};
-
-/* sounds.txt: "Boot: <hz> <ms> <hz> <ms> ..." (hz 0 = rest) */
-static void theme_play_sound_blocking(ThemeSound sound) {
+void theme_play_sound(ThemeSound sound) {
+    /* One playback path: the sound_theme worker owns the speaker. */
+    if(sound != ThemeSoundLevelup) return;
     ThemeSettings settings;
     theme_get_settings(&settings);
-    if(!settings.sounds || sound >= ThemeSoundCount) return;
-
-    ThemeChain chain;
-    theme_chain_get(&chain);
-    if(!chain.len) return;
-
-    FuriString* path = furi_string_alloc();
-    if(!theme_find_sound_key(theme_sound_keys[sound], path)) {
-        furi_string_free(path);
-        /* Short fallback on the speaker, not the notification thread. */
-        NotificationApp* notification = furi_record_open(RECORD_NOTIFICATION);
-        if(!furi_hal_rtc_is_flag_set(FuriHalRtcFlagStealthMode) &&
-           notification->settings.speaker_volume > 0.0f && furi_hal_speaker_acquire(50)) {
-            float vol = notification->settings.speaker_volume;
-            const float hz[] = {1046.5f, 1318.5f, 1568.0f, 2093.0f};
-            for(size_t i = 0; i < 4; i++) {
-                furi_hal_speaker_start(hz[i], vol);
-                furi_delay_ms(i == 3 ? 200 : 100);
-            }
-            furi_hal_speaker_stop();
-            furi_hal_speaker_release();
-        }
-        furi_record_close(RECORD_NOTIFICATION);
-        return;
-    }
-
-    Storage* storage = furi_record_open(RECORD_STORAGE);
-    FlipperFormat* ff = flipper_format_file_alloc(storage);
-    uint32_t* values = NULL;
-    uint32_t count = 0;
-    do {
-        if(!flipper_format_file_open_existing(ff, furi_string_get_cstr(path))) break;
-        if(!flipper_format_get_value_count(ff, theme_sound_keys[sound], &count)) break;
-        count &= ~1UL;
-        if(count == 0) break;
-        if(count > THEME_SOUND_NOTES_MAX * 2) count = THEME_SOUND_NOTES_MAX * 2;
-        values = malloc(sizeof(uint32_t) * count);
-        if(!flipper_format_read_uint32(ff, theme_sound_keys[sound], values, count)) {
-            free(values);
-            values = NULL;
-        }
-    } while(0);
-    flipper_format_free(ff);
-    furi_record_close(RECORD_STORAGE);
-    furi_string_free(path);
-    if(!values) return;
-
-    NotificationApp* notification = furi_record_open(RECORD_NOTIFICATION);
-    if(!furi_hal_rtc_is_flag_set(FuriHalRtcFlagStealthMode) &&
-       notification->settings.speaker_volume > 0.0f && furi_hal_speaker_acquire(50)) {
-        float vol = notification->settings.speaker_volume;
-        size_t notes = count / 2;
-        uint32_t remaining_ms = THEME_SOUND_TOTAL_MS_MAX;
-        for(size_t i = 0; i < notes && remaining_ms > 0; i++) {
-            uint32_t hz = values[i * 2];
-            uint32_t ms = values[i * 2 + 1];
-            if(ms > 2000) ms = 2000;
-            if(ms > remaining_ms) ms = remaining_ms;
-            if(hz >= 20 && hz <= 12000) {
-                furi_hal_speaker_start((float)hz, vol);
-            } else {
-                furi_hal_speaker_stop();
-            }
-            furi_delay_ms(ms);
-            remaining_ms -= ms;
-        }
-        furi_hal_speaker_stop();
-        furi_hal_speaker_release();
-    }
-    furi_record_close(RECORD_NOTIFICATION);
-    free(values);
-}
-
-void theme_play_sound(ThemeSound sound) {
-    Theme* theme = theme_instance;
-    if(!theme || sound >= ThemeSoundCount) return;
-    ThemeMsg msg = {.type = ThemeMsgTypeSound, .sound = sound};
-    furi_message_queue_put(theme->queue, &msg, 0);
+    if(!settings.sounds) return;
+    if(!furi_record_exists(RECORD_SOUND_THEME)) return;
+    SoundTheme* instance = furi_record_open(RECORD_SOUND_THEME);
+    sound_theme_preview(instance, SoundThemeKindLevelup);
+    furi_record_close(RECORD_SOUND_THEME);
 }
 
 void theme_show_boot_preview(void) {
@@ -837,6 +770,9 @@ static void theme_boot_splash(bool with_sound) {
 static Theme* theme_alloc(void) {
     Theme* theme = malloc(sizeof(Theme));
     theme->mutex = furi_mutex_alloc(FuriMutexTypeNormal);
+    if(!theme_menu_icon_cache.mutex) {
+        theme_menu_icon_cache.mutex = furi_mutex_alloc(FuriMutexTypeNormal);
+    }
     theme->pubsub = furi_pubsub_alloc();
     theme->queue = furi_message_queue_alloc(8, sizeof(ThemeMsg));
     theme_settings_default(&theme->settings);
@@ -901,7 +837,7 @@ int32_t theme_srv(void* p) {
     while(1) {
         if(furi_message_queue_get(theme->queue, &msg, THEME_RECHECK_MS) == FuriStatusOk) {
             if(msg.type == ThemeMsgTypeSound) {
-                theme_play_sound_blocking(msg.sound);
+                theme_play_sound(msg.sound);
             } else if(msg.type == ThemeMsgTypeBootPreview) {
                 theme_boot_splash(true);
             } else if(msg.type == ThemeMsgTypeSyncSound) {
