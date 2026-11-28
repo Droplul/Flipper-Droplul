@@ -5,7 +5,6 @@
 #define TAG "DroplulRadio"
 
 /* The live flag lives in furi_hal_region.c (always linked into firmware). */
-extern DroplulRadio droplul_radio_state;
 
 void droplul_radio_on_system_start(void) {
     Storage* storage = furi_record_open(RECORD_STORAGE);
