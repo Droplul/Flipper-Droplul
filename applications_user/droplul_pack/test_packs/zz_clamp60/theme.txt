@@ -1,0 +1,7 @@
+Filetype: Flipper Theme
+Version: 1
+Name: Clamp60
+Type: theme
+Boot fps: 6
+Boot duration: 2200
+Levelup fps: 5

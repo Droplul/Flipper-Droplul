@@ -129,9 +129,10 @@ Tesla-charge-port-tools meelevert.
 - Lockscreen-klok en AM/PM krijgen een lichte achtergrondbox zodat ze leesbaar blijven over de animatie.
 - Kortere labels in Desktop-instellingen: Lock Power Off en Lock Hint, zodat ze niet over de waarde heen vallen.
 - Standaard Battery View is Bar %. Dat was bewust zo gekozen bij het toevoegen van de stijlen (niet per ongeluk); stock OFW toont alleen de balk. Je kunt het terugzetten onder Instellingen, Desktop.
-- Vrije-flashcijfer in de docs gecorrigeerd: bruikbare applicatie-flash is ~86 K, niet het .free_flash-sectiecijfer van ~250 K.
+- Vrije-flashcijfer in de docs gecorrigeerd: bruikbare applicatie-flash is ~84 K (85996 bytes na P3; 86308 in v3.1), niet het .free_flash-sectiecijfer van ~250 K.
 - SD-assets vervangen door de gevalideerde 50-pack-set van New Bot: weergavenamen in theme.txt hoogstens 10 tekens, geluiden hoogstens 32 noten. Firmware-cap blijft 48. Zie THEME_PACKS.md.
 - Archive-zoekthread krijgt de stopvlag voor de join bij sluiten. Ongebruikte WarningAck-vlag verwijderd; DroplulRadio-type staat op één plek. README verwijst niet meer naar private /workspace-paden.
+- P3-verbeteringen (v3.1+): themanamen in Instellingen → Theme hoogstens 7 tekens (23 packs korter, firmware kapt ook zelf af); manifest >48 KB logt een waarschuwing en laat de afgekapte laatste entry weg; testpacks `zz_clamp48`/`zz_clamp60` voor de notencap; host-tests in `applications_user/droplul_pack/tests/host/run.sh`. Zie `THEME_PACKS.md`.
 
 
 ## Korte testlijst
@@ -152,13 +153,13 @@ Tesla-charge-port-tools meelevert.
 
 Het complete updater-archief is groter dan 25 MB. Daarom is v3 gesplitst
 in een firmware-pakket en een losse SD-zip, zodat elk bestand onder de
-limiet blijft. Korte handleiding: `INSTALLEER-v3.txt` in dezelfde map.
+limiet blijft. Korte handleiding: `INSTALLEER-v3-p3.txt` in dezelfde map.
 
-1. Flash **eerst** `flipper-z-f7-update-droplul-v3-fw.tgz` met qFlipper
-   (of kopieer de map `f7-update-droplul-v3` naar `update/` op de SD en
+1. Flash **eerst** `flipper-z-f7-update-droplul-v3-p3-fw.tgz` met qFlipper
+   (of kopieer de map `f7-update-local` uit het archief naar `update/` op de SD en
    start de update op de Flipper). Dit zet o.a. de 32 officiële
    dolfijn-animaties in `/ext/dolphin/`.
-2. Pak daarna `flipper-z-f7-sd-dolphin-v3.zip` uit in de **root van de
+2. Pak daarna `flipper-z-f7-sd-dolphin-v3-p3.zip` uit in de **root van de
    SD-kaart**, zodat `/ext/dolphin/`, `/ext/dolphin_themes/` en
    `/ext/dolphin-manifests/` ontstaan. Gebruik het liefst een kaartlezer.
    Overschrijf bestaande mappen als daarom wordt gevraagd. Had je eerder
@@ -171,20 +172,20 @@ limiet blijft. Korte handleiding: `INSTALLEER-v3.txt` in dezelfde map.
 Bestanden (elk onder 25 MB / 26214400 bytes), naast deze README in de releasemap,
 gebouwd vanaf een schone tree (`BUILD_DIRTY 0`):
 
-- firmware-updater: `flipper-z-f7-update-droplul-v3-fw.tgz` (24286148 bytes, 23,16 MiB)
-- SD-thema's en animaties: `flipper-z-f7-sd-dolphin-v3.zip` (4891253 bytes, 4,66 MiB; 50 packs, `LICENSE-ASSETS` en `THEME_PACKS.md`)
-- DFU (herstel): `flipper-z-f7-full-droplul-v3.dfu` (794641 bytes, 0,76 MiB)
+- firmware-updater: `flipper-z-f7-update-droplul-v3-p3-fw.tgz` (24287739 bytes, 23,16 MiB)
+- SD-thema's en animaties: `flipper-z-f7-sd-dolphin-v3-p3.zip` (4977428 bytes, 4,75 MiB; 50 packs met weergavenamen van hoogstens 7 tekens, `LICENSE-ASSETS` en `THEME_PACKS.md`)
+- DFU (herstel): `flipper-z-f7-full-droplul-v3-p3.dfu` (794953 bytes, 0,76 MiB)
 
-Firmware-commit: `af4c8bac` (`BUILD_DIRTY 0`). Catalog-apps blijven compatibel met API 88.2.
+Firmware-commit: `505f14ec9` (`BUILD_DIRTY 0`; latere commits zijn alleen documentatie). De oudere bestanden zonder `-p3` zijn vervangen (superseded) en hebben nog lange themanamen. Catalog-apps blijven compatibel met API 88.2.
 
-Interne flash na deze build (COMPACT=1 DEBUG=0): `.text` 623732 (609.11 K),
-`.rodata` 169636 (165.66 K). De **bruikbare vrije applicatie-flash** (ruimte
+Interne flash na deze build (COMPACT=1 DEBUG=0): `.text` 624012 (609,39 K),
+`.rodata` 169668 (165,69 K). De **bruikbare vrije applicatie-flash** (ruimte
 tussen het einde van de firmware en de radio-stack op `0x080D7000`) is
-**86308 bytes (84,29 K)**. Dat is het getal dat er nog bij past. Het
+**85996 bytes (83,98 K)**. Dat is het getal dat er nog bij past. Het
 ELF-sectiecijfer `.free_flash` (~254 K) loopt door tot het einde van de
 interne flash en telt de gereserveerde 164 K voor de Bluetooth-radiostack
-mee; dat is geen beschikbare ruimte. Firmware-image: 194 flash-pagina's
-(laatste pagina 92,87% vol).
+mee; dat is geen beschikbare ruimte. Firmware-image: 195 flash-pagina's
+(laatste pagina 0,49% vol).
 
 
 

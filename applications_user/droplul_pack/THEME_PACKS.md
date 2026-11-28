@@ -34,15 +34,52 @@ De pixel-art blijft CC BY 4.0; zie `LICENSE-ASSETS`.
 
 ## Weergavenamen en geluiden
 
-De gevalideerde packs (New Bot, `flipper-dolphin-50-curated-fixed`) gebruiken
-in `theme.txt` een weergavenaam van ten hoogste **10 tekens**, zodat die in
-Instellingen → Theme in het waardeveld past (map- en id-namen zijn
-ongewijzigd). Voorbeelden: Sterrenkijker → Astronoom, Crypto/munten → Munten,
-Sinterklaas → Sintklaas, Afgestudeerd zat niet in deze 50.
+Weergavenamen in `theme.txt` zijn ten hoogste **7 tekens**. Meer raakt de
+`<`/`>`-pijlen in Instellingen → Theme (zie QEMU-screenshots: 8-10 tekens
+vullen het hele waardeveld). De lijst staat in `theme_display_names.txt`
+(`<pack-id>=<naam>`); map- en id-namen zijn ongewijzigd. 23 van de 50 namen
+werden korter, bijvoorbeeld Dinosaurus → Dino, Koningsdag → Oranje,
+Onderzeeer → Sub, Printplaat → Circuit, Halloween → Pompoen, Nieuwjaar →
+Oliebol. Toepassen en controleren:
+
+```
+python3 scripts/theme_packs_tool.py apply <SD>/dolphin_themes
+python3 scripts/theme_packs_tool.py check <SD>/dolphin_themes
+```
+
+Als vangnet kapt de firmware zelf elke weergavenaam in Instellingen → Theme af
+op 7 tekens (`THEME_DISPLAY_NAME_MAX` in `theme_logic.h`, UTF-8-veilig), ook
+voor eigen packs. Map en id veranderen daar nooit door.
 
 Alle geluiden hebben ten hoogste **32 noten** (21 boot-jingles zijn
-herschreven). De firmware-cap blijft **48 noten** (compatibel en
-future-proof).
+herschreven). De firmware-cap blijft **48 noten**; sleutels met meer noten
+worden afgekapt op 48 (een oneven laatste waarde valt weg).
+
+## Testpacks voor de notencap
+
+`test_packs/zz_clamp48` (48 noten, precies de cap) en `test_packs/zz_clamp60`
+(60 noten, klem-pad: alleen de eerste 48 klinken, de hoge 3000 Hz-staart mag
+nooit te horen zijn). Ze zitten bewust niet in de SD-zip; kopieer ze naar
+`/ext/dolphin_themes/` om te testen. Zie `test_packs/README.md`.
+
+## Manifestlimiet (48 KB)
+
+De manifest-leesbuffer blijft **48 KB**. Een 400-animatie-manifest is ~34 KB,
+de 182-mix 16 KB. Verhogen kost RAM (≈40 B per entry in de cache, reallocs
+verdubbelen) op een toestel met weinig heap, dus de limiet blijft; wel is het
+afkappen nu zichtbaar en veilig: boven 48 KB logt de firmware
+`FURI_LOG_W` ("Manifest longer than 49152 bytes: cut off, using the first N
+animations"), en de laatste, mogelijk halve regel en entry worden weggelaten
+(geen entry met halve of nul-velden). Zie `animation_manifest.h`.
+
+## Host-tests
+
+`tests/host/run.sh` compileert de echte firmware-headers (`theme_logic.h`,
+`animation_manifest.h`) met de host-compiler (ASan + UBSan) en test: noten-clamp
+(48/60-testpacks), weergavenaam-inkorting, manifest-parser (chunkgrenzen,
+CRLF, 48 KB-afkap) en de volgorde van de idle-lijst (vergeleken met de
+v3.1-referentie op 300 willekeurige manifesten, plus alle 6 meegeleverde
+manifesten).
 
 ## Manifesten
 
