@@ -1,0 +1,1403 @@
+Filetype: Flipper Animation Manifest
+Version: 1
+
+
+Name: Alien_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Alien_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Alien_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Alien_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Angel_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Angel_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Angel_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Angel_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Arctic_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Arctic_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Arctic_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Arctic_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Astronomer_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Astronomer_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Astronomer_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Astronomer_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Aviation_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Aviation_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Aviation_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Aviation_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Beach_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Beach_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Beach_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Beach_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Carnival_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Carnival_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Carnival_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Carnival_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Castle_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Castle_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Castle_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Castle_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Cat_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Cat_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Cat_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Cat_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Christmas_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Christmas_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Christmas_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Christmas_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Circus_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Circus_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Circus_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Circus_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Circuit_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Circuit_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Circuit_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Circuit_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Coffee_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Coffee_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Coffee_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Coffee_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Cowboy_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Cowboy_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Cowboy_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Cowboy_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Cyberpunk_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Cyberpunk_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Cyberpunk_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Cyberpunk_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Desert_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Desert_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Desert_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Desert_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Dino_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Dino_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Dino_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Dino_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Dj_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Dj_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Dj_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Dj_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Dragon_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Dragon_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Dragon_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Dragon_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Dutch_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Dutch_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Dutch_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Dutch_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Egypt_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Egypt_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Egypt_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Egypt_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Ghost_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Ghost_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Ghost_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Ghost_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Glitch_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Glitch_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Glitch_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Glitch_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Halloween_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Halloween_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Halloween_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Halloween_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Hero_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Hero_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Hero_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Hero_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Jungle_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Jungle_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Jungle_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Jungle_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Kingsday_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Kingsday_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Kingsday_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Kingsday_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Lighthouse_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Lighthouse_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Lighthouse_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Lighthouse_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Matrix_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Matrix_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Matrix_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Matrix_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Newyear_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Newyear_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Newyear_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Newyear_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Night_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Night_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Night_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Night_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Ninja_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Ninja_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Ninja_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Ninja_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Ocean_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Ocean_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Ocean_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Ocean_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Pirate_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Pirate_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Pirate_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Pirate_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Pizza_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Pizza_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Pizza_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Pizza_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Radio_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Radio_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Radio_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Radio_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Retro_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Retro_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Retro_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Retro_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Robot_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Robot_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Robot_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Robot_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Samurai_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Samurai_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Samurai_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Samurai_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Sinterklaas_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Sinterklaas_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Sinterklaas_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Sinterklaas_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Solana_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Solana_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Solana_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Solana_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Space_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Space_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Space_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Space_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Spring_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Spring_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Spring_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Spring_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Steampunk_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Steampunk_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Steampunk_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Steampunk_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Sub_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Sub_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Sub_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Sub_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Vaporwave_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Vaporwave_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Vaporwave_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Vaporwave_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Viking_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Viking_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Viking_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Viking_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Winter_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Winter_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Winter_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Winter_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Wizard_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Wizard_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Wizard_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Wizard_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1
+
+Name: Zen_L1
+Min butthurt: 0
+Max butthurt: 14
+Min level: 1
+Max level: 1
+Weight: 3
+
+Name: Zen_L2
+Min butthurt: 0
+Max butthurt: 14
+Min level: 2
+Max level: 2
+Weight: 3
+
+Name: Zen_L3
+Min butthurt: 0
+Max butthurt: 14
+Min level: 3
+Max level: 3
+Weight: 2
+
+Name: Zen_Max
+Min butthurt: 0
+Max butthurt: 8
+Min level: 3
+Max level: 3
+Weight: 1

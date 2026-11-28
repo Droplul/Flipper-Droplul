@@ -38,15 +38,15 @@ Region Information.
 8. **Lockscreen** — Lock on Boot (standaard aan als er een pincode is), klok op het lockscreen, hint aan/uit, Power Off met lange Back wanneer vergrendeld. Deursluiting is versneld.
 9. **Sub-GHz UX** — Laatste frequentie en modulatie worden onthouden (`/ext/subghz/assets/last_subghz.settings`). De Frequency Analyzer zet bij verlaten de laatst vergrendelde frequentie op de ontvanger. Geschiedenis tot 64 items.
 10. **Sub-GHz unlock (optioneel, standaard UIT, eigen risico)** — Region-lock, extended banden (circa 281–361, 378–481, 749–962 MHz) en rolling-code-TX alleen als TX unlock aan staat. Zie de waarschuwing hierboven.
-11. **Thema-engine** — Instellingen → Theme: kies een pack van de SD (`/ext/dolphin_themes/<id>/`). 100 dolfijn-thema's (vervangt de 55 packs uit v2; dezelfde id's plus 50 nieuwe rollen). Boot-splash, menu-iconen, passport-achtergrond, feestdag- en nacht-packs. Ontbreekt of is een pack/animatie beschadigd, dan valt de firmware terug op stock (`/ext/dolphin` en interne animaties).
+11. **Thema-engine** — Instellingen → Theme: kies een pack van de SD (`/ext/dolphin_themes/<id>/`). **50** dolfijn-thema's (een curatie van de 100 dolphin-100-packs; lijst en motivering in `applications_user/droplul_pack/THEME_PACKS.md`). Elk thema houdt zijn levels. Boot-splash, menu-iconen, passport-achtergrond, feestdag- en nacht-packs. Ontbreekt of is een pack/animatie beschadigd, dan valt de firmware terug op stock (`/ext/dolphin` en interne animaties).
 12. **Geluiden** — Boot-jingle, app-blips en level-up komen uit `sounds.txt` in het actieve themapakket op de SD (niet uit flash-tabellen). Stealth en het volume onder Instellingen → Notification worden gevolgd. De notification-thread wordt niet geblokkeerd.
-13. **Dolphin-animaties met levels** — Op `/ext/dolphin/` (SD) staan de 32 officiële animaties plus 400 dolfijn-animaties in stock-stijl: per thema `_L1` (level 1), `_L2` (level 2), `_L3` (level 3) en `_Max` (feestje op level 3). Bij een gekozen thema gebruikt de engine het kleine pack-manifest (4 entries).
+13. **Dolphin-animaties met levels** — Op `/ext/dolphin/` (SD) staan de 32 officiële animaties plus **200** dolfijn-animaties in stock-stijl: per thema `_L1` (level 1), `_L2` (level 2), `_L3` (level 3) en `_Max` (feestje op level 3). Bij een gekozen thema gebruikt de engine het pack-manifest (7 animaties: L1/L1B, L2/L2B, L3/L3B, Max).
 14. **Drie level-up-stappen** — Zoals stock: `levelup1_*` bij 1→2, `levelup2_*` bij 2→3, plus `levelup3_*` (MAX-feestje) achter de 2→3-animatie. Ontbreekt een set, dan `levelup_*` en daarna stock. Alleen na bevestigen van de New Mail-prompt.
 15. **12- en 24-uursnotatie** — Alles wat de theme-engine als tijd toont (boot-splash, nacht-uren in de kiezer, en de bestaande bureaublad-/lockscreen-klok) volgt **Instellingen → Systeem → Time Format**. In 12-uursmodus met AM/PM. De nachtmodus rekent intern altijd in 24 uur (23:00–07:00).
 
 ## SD versus interne flash
 
-Op de **SD-kaart** (`/ext`): 100 themapacks (`/ext/dolphin_themes/`), officiële + 400 level-animaties (`/ext/dolphin/`), FMF-deuntjes (`/ext/music_player/`), catalog-apps (`/ext/apps/`), Sub-GHz last-settings.
+Op de **SD-kaart** (`/ext`): **50** themapacks (`/ext/dolphin_themes/`), officiële + **200** level-animaties (`/ext/dolphin/`), FMF-deuntjes (`/ext/music_player/`), catalog-apps (`/ext/apps/`), Sub-GHz last-settings.
 
 Let op SD-clustergrootte: de packs zijn een paar MB data maar duizenden kleine bestanden, die op FAT/exFAT veel meer ruimte kunnen innemen (zie de README van flipper-dolphin-100). Installeer het updater-archief het liefst met een kaartlezer, niet via Bluetooth.
 
@@ -54,9 +54,9 @@ In het **interne flash**: de firmware zelf (services, theme-engine, kleine fallb
 
 ## Laadtijd van het dolfijn-manifest
 
-Zonder optimalisatie zou de firmware het hele manifest bij **elke** idle-animatiekeuze opnieuw met FlipperFormat van de SD lezen (400 blokken × 6 velden). Dat is geschat **1–3 seconden** per keuze (niet op hardware gemeten; het aantal keyed SD-reads klopt met die schatting).
+Zonder optimalisatie zou de firmware het hele manifest bij **elke** idle-animatiekeuze opnieuw met FlipperFormat van de SD lezen. Bij 400 blokken was dat geschat **1–3 seconden** per keuze; het standaardmanifest is nu korter.
 
-**Keuze: compacte cache plus een korter standaardmanifest.** Het SD-pakket zet standaard het mix-manifest van **152 regels** neer (32 stock + 40 thema's × L1/L2/L3), zodat parse-tijd en heap lager blijven dan bij 400 regels (~11 KB piek i.p.v. ~29 KB zonder cache). Alternatieven (400 / 132 per level / alleen stock) staan in `/ext/dolphin-manifests/`. De firmware leest `manifest.txt` één keer en houdt de metadata compact in RAM; bij een idle-keuze komen alleen entries van het huidige level/butthurt in de lijst (max 150). Bij een themawissel (andere map) wordt de cache opnieuw opgebouwd. Een gekozen thema-pack heeft een eigen manifest van 7 animaties. Daarna is een animatiekeuze een RAM-wandeling (host-parse van 400 entries: 0,6 ms; op het apparaat na de eerste load naar verwachting ruim onder 100 ms, eerste keer ca. 50–150 ms voor de 34 KB-leesactie). In Instellingen → Theme gebruikt een gekozen pack sowieso maar 4 manifest-regels. De eerste cache-opbouw logt `AnimationStorage: Manifest cache: N entries in X ms`.
+**Keuze: compacte cache plus een 50-pack-mix met stock-fallback.** Het SD-pakket zet standaard het mix-manifest van **182 regels** neer (32 stock + 50 thema's × L1/L2/L3). Alternatieven (200 zonder stock / 82 per level / alleen stock) staan in `/ext/dolphin-manifests/`. De firmware leest `manifest.txt` één keer en houdt de metadata compact in RAM; bij een idle-keuze komen alleen entries van het huidige level/butthurt in de lijst (max 150). Bij een themawissel (andere map) wordt de cache opnieuw opgebouwd. Een gekozen thema-pack heeft een eigen manifest van 7 animaties. In Instellingen → Theme gebruikt een gekozen pack dat kleine manifest. De eerste cache-opbouw logt `AnimationStorage: Manifest cache: N entries in X ms`.
 
 ## Thema- en geluidsformaat (hardware-onafhankelijk)
 
@@ -117,19 +117,20 @@ Tesla-charge-port-tools meelevert.
 - SD-packs mee in het updater-archief. Geen Crypto Live-content.
 - Versie zichtbaar in About.
 - Review-fixes (stack van power/theme/sound_theme, 12u AM/PM, lockscreenklok, nachtlabel, geluidsduur, icon-cache, sounds.txt-doorval, Sub-GHz ±1 kHz, lint, configureerbare asset-paden).
-- SD-assets komen uit de herstelde dolphin-100-zips (geen oude vuile packs). Standaardmanifest: 152 mix. Officiële 32 animatiemappen komen uit de firmware-updater.
+- SD-assets komen uit de herstelde dolphin-100-zips (geen oude vuile packs). Daarna teruggebracht tot **50** themapacks; standaardmanifest: **182-mix** (32 stock + 50 × L1/L2/L3). Officiële 32 animatiemappen komen uit de firmware-updater. Zie `THEME_PACKS.md`.
 - TX-waarschuwing in het Sub-GHz-menu is alleen-lezen; unlock gaat alleen aan via Radio Settings na bevestigen. Enige persistente bron: `/int/.droplul_tx_unlock` (`TxUnlock` in last_subghz.settings wordt genegeerd).
 - Region Information toont of unlock echt aan of uit staat. Bij uitzetten wordt een extended frequentie eerst teruggezet naar een legale band.
 - Catalogus-blocklist (7 aliassen + trefwoorden); zie `LICENSE-ASSETS` (CC BY 4.0) voor thema-assets.
 - Met TX-unlock UIT zijn rolling-code-bestanden niet zendbaar (strenger dan stock OFW). Dat is bewust: rolling-code-TX alleen na waarschuwing.
+- Aantal themapacks teruggebracht van 100 naar 50 (curatie van de mooiste packs, levels per thema behouden). Standaard idle-manifest is de 182-mix met stock-fallback.
 
 
 ## Korte testlijst
 
 1. Flash het updater-pakket, SD met themapacks aanwezig, reboot.
 2. Instellingen → About: `Droplul v3 / OFW 1.5.1`, API 88.2.
-3. Instellingen → Theme: er zijn 100 packs. Kies bijvoorbeeld Matrix. Desktop toont `Matrix_L1` (of L2/L3 passend bij het dolfijnlevel). Preview boot screen. Hoofdmenu-iconen en passport-achtergrond horen bij het thema.
-3b. Zet Theme op Off: idle-animaties rouleren over de 100 thema's + officiële set, passend bij het level. De wissel moet vlot aanvoelen (geen pauze van seconden).
+3. Instellingen → Theme: er zijn **50** packs. Kies bijvoorbeeld Matrix. Desktop toont `Matrix_L1` (of L2/L3 passend bij het dolfijnlevel). Preview boot screen. Hoofdmenu-iconen en passport-achtergrond horen bij het thema.
+3b. Zet Theme op Off: idle-animaties rouleren over de 50 thema's + de officiële set, passend bij het level. De wissel moet vlot aanvoelen (geen pauze van seconden).
 3c. Level-up: na de New Mail-prompt speelt 1→2 `levelup1`, 2→3 `levelup2` gevolgd door het MAX-feestje.
 4. Reboot **zonder** PIN: splash + boot-jingle. Reboot **met** PIN + Lock on Boot: PIN eerst, geen splash eroverheen.
 5. Start NFC of Sub-GHz: korte launch-blip (niet in Stealth, volume > 0).
@@ -151,16 +152,18 @@ limiet blijft. Korte handleiding: `INSTALLEER-v3.txt` in dezelfde map.
 2. Pak daarna `flipper-z-f7-sd-dolphin-v3.zip` uit in de **root van de
    SD-kaart**, zodat `/ext/dolphin/`, `/ext/dolphin_themes/` en
    `/ext/dolphin-manifests/` ontstaan. Gebruik het liefst een kaartlezer.
-   Overschrijf bestaande mappen als daarom wordt gevraagd. Het standaard
-   `manifest.txt` is de 152-mix (stock blijft kiesbaar). Verwijder de
-   officiële animatiemappen niet.
+   Overschrijf bestaande mappen als daarom wordt gevraagd. Had je eerder
+   de 100-pack-zip, verwijder dan oude mappen onder `/ext/dolphin_themes/`
+   die niet in de 50-lijst staan, of overschrijf de hele map. Het standaard
+   `manifest.txt` is de 182-mix (32 stock + 50 thema's × L1/L2/L3; stock
+   blijft kiesbaar). Verwijder de officiële animatiemappen niet.
 3. Het `.dfu`-bestand is alleen voor herstel (qFlipper/DFU), zonder thema's.
 
 Bestanden (elk onder 25 MB / 26214400 bytes), in `flipper-artifacts/`
 naast de build, gebouwd vanaf een schone tree (`BUILD_DIRTY 0`):
 
 - firmware-updater: `/workspace/flipper-artifacts/flipper-z-f7-update-droplul-v3-fw.tgz` (24286162 bytes, 23,16 MiB)
-- SD-thema's en animaties: `/workspace/flipper-artifacts/flipper-z-f7-sd-dolphin-v3.zip` (9558803 bytes, 9,12 MiB; inclusief `LICENSE-ASSETS`)
+- SD-thema's en animaties: `/workspace/flipper-artifacts/flipper-z-f7-sd-dolphin-v3.zip` (4891201 bytes, 4,66 MiB; 50 packs, `LICENSE-ASSETS` en `THEME_PACKS.md`)
 - DFU (herstel): `/workspace/flipper-artifacts/flipper-z-f7-full-droplul-v3.dfu` (794201 bytes, 0,76 MiB)
 
 Firmware-commit: `c449d109` (`BUILD_DIRTY 0`). Catalog-apps blijven compatibel met API 88.2.
