@@ -6,11 +6,89 @@
   "official_catalog": "https://github.com/flipperdevices/flipper-application-catalog",
   "counts": {
     "ready_in_catalog": 543,
-    "included": 543,
-    "excluded": 0,
+    "included": 536,
+    "excluded": 7,
     "failed": 0
   },
-  "excluded": [],
+  "excluded": [
+    {
+      "alias": "esp32_wifi_marauder",
+      "name": "[ESP32] WiFi Marauder",
+      "category": "GPIO",
+      "version": "7.6",
+      "author": "",
+      "description": "Companion app for interfacing with ESP32 WiFi Marauder",
+      "path": "resources/apps/GPIO/esp32_wifi_marauder.fap",
+      "size": 117036,
+      "excluded_because": "blocklist alias:esp32_wifi_marauder"
+    },
+    {
+      "alias": "flip_wifi",
+      "name": "FlipWiFi",
+      "category": "GPIO",
+      "version": "1.6.3",
+      "author": "JBlanked",
+      "description": "FlipperHTTP companion app. Scan, deauth, and save WiFi networks on your Flipper Zero.",
+      "path": "resources/apps/GPIO/flip_wifi.fap",
+      "size": 68564,
+      "excluded_because": "blocklist alias:flip_wifi"
+    },
+    {
+      "alias": "ghost_esp",
+      "name": "[ESP32] Ghost ESP",
+      "category": "GPIO",
+      "version": "1.8.0",
+      "author": "@Spooks4567, @jaylikesbunda and @tototo31",
+      "description": "Companion app for Ghost ESP Firmware.",
+      "path": "resources/apps/GPIO/ghost_esp.fap",
+      "size": 124928,
+      "excluded_because": "blocklist alias:ghost_esp"
+    },
+    {
+      "alias": "magspoof",
+      "name": "[MAG] MagSpoof",
+      "category": "GPIO",
+      "version": "0.10",
+      "author": "Zachary Weiss",
+      "description": "Enables wireless transmission of magstripe data",
+      "path": "resources/apps/GPIO/magspoof.fap",
+      "size": 49176,
+      "excluded_because": "blocklist alias:magspoof"
+    },
+    {
+      "alias": "marauder_gui",
+      "name": "Marauder GUI",
+      "category": "GPIO",
+      "version": "1.1",
+      "author": "mel4mi",
+      "description": "ESP32 Marauder companion app - WiFi/BT attacks, detectors and network tools over UART",
+      "path": "resources/apps/GPIO/marauder_gui.fap",
+      "size": 146216,
+      "excluded_because": "blocklist alias:marauder_gui"
+    },
+    {
+      "alias": "tesla_mod",
+      "name": "Tesla Mod",
+      "category": "GPIO",
+      "version": "2.16.1",
+      "author": "hypery11",
+      "description": "Tesla CAN bus toolkit \u2014 FSD region-gate bypass, nag killer, BMS dashboard, and more. Requires CAN Add-On.",
+      "path": "resources/apps/GPIO/tesla_mod.fap",
+      "size": 51648,
+      "excluded_because": "blocklist alias:tesla_mod"
+    },
+    {
+      "alias": "dcf77_clock_spoof",
+      "name": "DCF77 Clock Spoof",
+      "category": "Tools",
+      "version": "1.0",
+      "author": "Molodos",
+      "description": "Spoof a DCF77 time signal with a selectable time on the RFID antenna and the A4 GPIO pin",
+      "path": "resources/apps/Tools/dcf77_clock_spoof.fap",
+      "size": 6372,
+      "excluded_because": "blocklist alias:dcf77_clock_spoof"
+    }
+  ],
   "failed": [],
   "included": [
     {
@@ -19,7 +97,7 @@
       "category": "Bluetooth",
       "version": "0.5.8",
       "author": "andybeg",
-      "description": "BLE Serial bridge: Android phone keyboard/touchpad → USB HID on PC",
+      "description": "BLE Serial bridge: Android phone keyboard/touchpad \u2192 USB HID on PC",
       "path": "resources/apps/Bluetooth/android_keyboard_bridge.fap",
       "size": 9344
     },
@@ -344,16 +422,6 @@
       "size": 15952
     },
     {
-      "alias": "esp32_wifi_marauder",
-      "name": "[ESP32] WiFi Marauder",
-      "category": "GPIO",
-      "version": "7.6",
-      "author": "",
-      "description": "Companion app for interfacing with ESP32 WiFi Marauder",
-      "path": "resources/apps/GPIO/esp32_wifi_marauder.fap",
-      "size": 117036
-    },
-    {
       "alias": "esp_flasher",
       "name": "ESP Flasher",
       "category": "GPIO",
@@ -502,16 +570,6 @@
       "description": "Use WiFi to get GPS and Weather information on your Flipper Zero.",
       "path": "resources/apps/GPIO/flip_weather.fap",
       "size": 49660
-    },
-    {
-      "alias": "flip_wifi",
-      "name": "FlipWiFi",
-      "category": "GPIO",
-      "version": "1.6.3",
-      "author": "JBlanked",
-      "description": "FlipperHTTP companion app. Scan, deauth, and save WiFi networks on your Flipper Zero.",
-      "path": "resources/apps/GPIO/flip_wifi.fap",
-      "size": 68564
     },
     {
       "alias": "flip_world",
@@ -714,16 +772,6 @@
       "size": 22252
     },
     {
-      "alias": "ghost_esp",
-      "name": "[ESP32] Ghost ESP",
-      "category": "GPIO",
-      "version": "1.8.0",
-      "author": "@Spooks4567, @jaylikesbunda and @tototo31",
-      "description": "Companion app for Ghost ESP Firmware.",
-      "path": "resources/apps/GPIO/ghost_esp.fap",
-      "size": 124928
-    },
-    {
       "alias": "ghouls",
       "name": "Ghouls",
       "category": "GPIO",
@@ -884,16 +932,6 @@
       "size": 37488
     },
     {
-      "alias": "magspoof",
-      "name": "[MAG] MagSpoof",
-      "category": "GPIO",
-      "version": "0.10",
-      "author": "Zachary Weiss",
-      "description": "Enables wireless transmission of magstripe data",
-      "path": "resources/apps/GPIO/magspoof.fap",
-      "size": 49176
-    },
-    {
       "alias": "malveke_gb_cartridge",
       "name": "GAME BOY Cartridge (GB/GBC) MALVEKE",
       "category": "GPIO",
@@ -942,16 +980,6 @@
       "description": "MALVEKE app, its Interacts with GAME BOY and GAME BOY ADVANCE cartridges. You can read Information.\n",
       "path": "resources/apps/GPIO/malveke_gba_cartridge.fap",
       "size": 31628
-    },
-    {
-      "alias": "marauder_gui",
-      "name": "Marauder GUI",
-      "category": "GPIO",
-      "version": "1.1",
-      "author": "mel4mi",
-      "description": "ESP32 Marauder companion app - WiFi/BT attacks, detectors and network tools over UART",
-      "path": "resources/apps/GPIO/marauder_gui.fap",
-      "size": 146216
     },
     {
       "alias": "max31855",
@@ -1192,16 +1220,6 @@
       "description": "Telink SWire (SWS) master: probe, read RAM/regs, dump SPI flash",
       "path": "resources/apps/GPIO/telink_sws.fap",
       "size": 27668
-    },
-    {
-      "alias": "tesla_mod",
-      "name": "Tesla Mod",
-      "category": "GPIO",
-      "version": "2.16.1",
-      "author": "hypery11",
-      "description": "Tesla CAN bus toolkit — FSD region-gate bypass, nag killer, BMS dashboard, and more. Requires CAN Add-On.",
-      "path": "resources/apps/GPIO/tesla_mod.fap",
-      "size": 51648
     },
     {
       "alias": "uart_logger",
@@ -1538,7 +1556,7 @@
       "name": "Banana",
       "category": "Games",
       "version": "0.4",
-      "author": "Marcin Sokołowski (@DrEverr)",
+      "author": "Marcin Soko\u0142owski (@DrEverr)",
       "description": "Banana. Everyone loves banana.",
       "path": "resources/apps/Games/banana.fap",
       "size": 6784
@@ -2878,7 +2896,7 @@
       "name": "Miele Scout RX2",
       "category": "Infrared",
       "version": "1.0",
-      "author": "Kalle H. Väravas",
+      "author": "Kalle H. V\u00e4ravas",
       "description": "Remote control for Miele Scout RX2 robot vacuum with Drive and Menu modes",
       "path": "resources/apps/Infrared/miele_scout.fap",
       "size": 4812
@@ -4194,16 +4212,6 @@
       "size": 72928
     },
     {
-      "alias": "dcf77_clock_spoof",
-      "name": "DCF77 Clock Spoof",
-      "category": "Tools",
-      "version": "1.0",
-      "author": "Molodos",
-      "description": "Spoof a DCF77 time signal with a selectable time on the RFID antenna and the A4 GPIO pin",
-      "path": "resources/apps/Tools/dcf77_clock_spoof.fap",
-      "size": 6372
-    },
-    {
       "alias": "dcf77_clock_sync",
       "name": "DCF77 Clock Sync",
       "category": "Tools",
@@ -4399,7 +4407,7 @@
       "category": "Tools",
       "version": "0.1.4",
       "author": "Endika",
-      "description": "Offline habit tracker for Flipper Zero — goals, streaks, progress, automatic saves, and optional prompts when the calendar advances.",
+      "description": "Offline habit tracker for Flipper Zero \u2014 goals, streaks, progress, automatic saves, and optional prompts when the calendar advances.",
       "path": "resources/apps/Tools/flipper_habit_flow.fap",
       "size": 27412
     },
@@ -4409,7 +4417,7 @@
       "category": "Tools",
       "version": "0.1.3",
       "author": "Endika",
-      "description": "Hyperfocal calculator for Flipper Zero — focal length, full-stop aperture, and per-sensor circle of confusion (CoC), with optional manual CoC editing.",
+      "description": "Hyperfocal calculator for Flipper Zero \u2014 focal length, full-stop aperture, and per-sensor circle of confusion (CoC), with optional manual CoC editing.",
       "path": "resources/apps/Tools/flipper_hyper_focus_calc.fap",
       "size": 19060
     },
@@ -5328,7 +5336,7 @@
       "name": "Click Recorder",
       "category": "USB",
       "version": "1.2",
-      "author": "undeƒined (@0x78f1935)",
+      "author": "unde\u0192ined (@0x78f1935)",
       "description": "Turn your Flipper Zero into a powerful mouse automation tool. Record, replay, randomize, or spam mouse clicks over USB or Bluetooth. No software needed on the target computer thanks to HID, just connect your flipper zero.\n",
       "path": "resources/apps/USB/mouse_click_recorder.fap",
       "size": 23224

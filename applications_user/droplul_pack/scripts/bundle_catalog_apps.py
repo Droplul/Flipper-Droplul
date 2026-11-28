@@ -22,11 +22,26 @@ TARGET = "f7"
 HOST = "https://catalog.flipperzero.one"
 LIMIT = 100
 
-# Word-level patterns. Intentionally conservative: only the requested exclusions.
+# Exact catalog aliases that attack other people's equipment or enable
+# identity fraud (deauth, jamming, BLE spam, mag/RFID/MAC spoof, Tesla
+# charge-port tools, DCF77 clock spoof). Keep this in sync with BLOCKLIST.md.
+BLOCKLIST_ALIASES = {
+    "esp32_wifi_marauder",
+    "marauder_gui",
+    "ghost_esp",
+    "flip_wifi",
+    "magspoof",
+    "tesla_mod",
+    "dcf77_clock_spoof",
+}
+
+# Word-level patterns for aliases, names and descriptions. Do not match a
+# bare "marauder" in a description: some apps only mention Marauder hardware.
 EXCLUDE_PATTERNS = [
     re.compile(r"\bjammer\b", re.I),
     re.compile(r"\bjamming\b", re.I),
     re.compile(r"\bsub-?ghz\s+jam\b", re.I),
+    re.compile(r"\bdeauth", re.I),
     re.compile(r"\bble[\s_-]*spam\b", re.I),
     re.compile(r"\bbluetooth[\s_-]*spam\b", re.I),
     re.compile(r"\bsour[\s_-]*apple\b", re.I),
@@ -37,6 +52,8 @@ EXCLUDE_PATTERNS = [
     re.compile(r"\bspoof(?:ing)?[\s_-]*mac\b", re.I),
     re.compile(r"\bserial[\s_-]*spoof", re.I),
     re.compile(r"\bspoof(?:ing)?[\s_-]*serial\b", re.I),
+    re.compile(r"\bmagspoof\b|\bmag[\s_-]*spoof", re.I),
+    re.compile(r"\brfid[\s_-]*spoof|spoof(?:ing)?[\s_-]*rfid", re.I),
 ]
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,6 +75,21 @@ def haystack(app: dict) -> str:
 
 
 def exclusion_reason(app: dict) -> str | None:
+    alias = str(app.get("alias") or "").strip().lower()
+    if alias in BLOCKLIST_ALIASES:
+        return f"blocklist alias:{alias}"
+    name = str((app.get("current_version") or {}).get("name") or app.get("name") or "")
+    # Alias/name only for companion-attack tools, so hardware mentions in a
+    # description (e.g. a passive census on a Marauder board) stay included.
+    ident = f"{alias} {name}"
+    for pat, label in (
+        (re.compile(r"marauder", re.I), "marauder"),
+        (re.compile(r"ghost[\s_-]*esp", re.I), "ghost_esp"),
+        (re.compile(r"flip[\s_-]*wifi", re.I), "flip_wifi"),
+        (re.compile(r"tesla", re.I), "tesla"),
+    ):
+        if pat.search(ident):
+            return f"blocklist name:{label}"
     text = haystack(app)
     for pat in EXCLUDE_PATTERNS:
         if pat.search(text):
