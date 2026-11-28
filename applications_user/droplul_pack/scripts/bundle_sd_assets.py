@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().owners if False else Path(__file__).resolve()
 REPO = ROOT.parents[3]  # /workspace/flipper
 # script is applications_user/droplul_pack/scripts/bundle_sd_assets.py -> parents[3] is flipper
 PACK_RES = ROOT.parents[1] / "resources"
+THEMES_ZIP_V3 = Path("/workspace/flipper-dolphin-100/zips/flipper-dolphin-100-dolphin_themes-only.zip")
+THEMES_SD_V3 = Path("/workspace/flipper-dolphin-100/sd/dolphin_themes")
 THEMES_ZIP = Path("/workspace/flipper-firmware-features/zips/dolphin_themes-all.zip")
 THEMES_SD = Path("/workspace/flipper-firmware-features/sd/dolphin_themes")
 SOUNDS_FMF = Path("/workspace/flipper-sounds/fmf")
@@ -38,8 +40,18 @@ def main() -> int:
         shutil.rmtree(dest_themes)
     dest_themes.mkdir(parents=True)
 
-    if THEMES_ZIP.is_file():
-        with zipfile.ZipFile(THEMES_ZIP) as zf:
+    # v3 packs replace the earlier 55 packs (same ids, plus 50 new roles).
+    theme_zip = THEMES_ZIP_V3 if THEMES_ZIP_V3.is_file() else THEMES_ZIP
+    theme_sd = THEMES_SD_V3 if THEMES_SD_V3.is_dir() else THEMES_SD
+
+    if theme_sd.is_dir() and THEMES_SD_V3.is_dir():
+        for src in theme_sd.iterdir():
+            if is_blocked(src.name):
+                continue
+            if src.is_dir():
+                shutil.copytree(src, dest_themes / src.name, dirs_exist_ok=True)
+    elif theme_zip.is_file():
+        with zipfile.ZipFile(theme_zip) as zf:
             for info in zf.infolist():
                 if info.is_dir():
                     continue

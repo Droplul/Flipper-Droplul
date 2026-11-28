@@ -1,5 +1,6 @@
 
 #include <stdint.h>
+#include <string.h>
 #include <flipper_format/flipper_format.h>
 #include <furi.h>
 #include <core/dangerous_defines.h>
@@ -25,6 +26,170 @@ static FuriString* animation_storage_path(const char* relative) {
     return path;
 }
 
+/* Manifest cache: a 400-entry /ext/dolphin manifest is ~34 KB. Re-parsing it
+ * with FlipperFormat on every idle selection can take 1-3 s on SD. Read once,
+ * keep metadata in RAM (~17 KB for official + 400 custom), rebuild only when
+ * the theme animation directory changes. */
+#define ANIM_MANIFEST_NAME_MAX 32
+#define ANIM_MANIFEST_DIR_MAX  128
+#define ANIM_MANIFEST_FILE_MAX (128 * 1024)
+
+typedef struct {
+    char name[ANIM_MANIFEST_NAME_MAX];
+    uint8_t min_butthurt;
+    uint8_t max_butthurt;
+    uint8_t min_level;
+    uint8_t max_level;
+    uint8_t weight;
+} AnimationManifestEntry;
+
+static AnimationManifestEntry* anim_manifest_cache = NULL;
+static size_t anim_manifest_cache_count = 0;
+static char anim_manifest_cache_dir[ANIM_MANIFEST_DIR_MAX];
+
+static void animation_storage_cache_reset(void) {
+    free(anim_manifest_cache);
+    anim_manifest_cache = NULL;
+    anim_manifest_cache_count = 0;
+    anim_manifest_cache_dir[0] = '\0';
+}
+
+static bool
+    animation_storage_manifest_key(const char* line, size_t len, const char* key, uint32_t* out) {
+    size_t klen = strlen(key);
+    if(len <= klen + 2) return false;
+    if(memcmp(line, key, klen) != 0) return false;
+    if(line[klen] != ':') return false;
+    const char* p = line + klen + 1;
+    const char* end = line + len;
+    while(p < end && (*p == ' ' || *p == '\t'))
+        p++;
+    uint32_t v = 0;
+    bool any = false;
+    while(p < end && *p >= '0' && *p <= '9') {
+        v = v * 10 + (uint32_t)(*p - '0');
+        p++;
+        any = true;
+    }
+    if(!any) return false;
+    *out = v;
+    return true;
+}
+
+static bool animation_storage_parse_manifest_buf(const char* buf, size_t len) {
+    size_t cap = 0;
+    size_t count = 0;
+    AnimationManifestEntry* entries = NULL;
+    AnimationManifestEntry cur;
+    bool have = false;
+    memset(&cur, 0, sizeof(cur));
+
+    const char* p = buf;
+    const char* end = buf + len;
+    while(p < end) {
+        const char* line = p;
+        while(p < end && *p != '\n')
+            p++;
+        size_t llen = (size_t)(p - line);
+        if(p < end) p++;
+        if(llen && line[llen - 1] == '\r') llen--;
+        if(llen == 0) continue;
+
+        if(llen >= 6 && memcmp(line, "Name: ", 6) == 0) {
+            if(have && cur.name[0]) {
+                if(count == cap) {
+                    cap = cap ? cap * 2 : 64;
+                    AnimationManifestEntry* n = realloc(entries, cap * sizeof(*n));
+                    if(!n) {
+                        free(entries);
+                        return false;
+                    }
+                    entries = n;
+                }
+                entries[count++] = cur;
+            }
+            memset(&cur, 0, sizeof(cur));
+            have = true;
+            size_t nlen = llen - 6;
+            if(nlen >= ANIM_MANIFEST_NAME_MAX) nlen = ANIM_MANIFEST_NAME_MAX - 1;
+            memcpy(cur.name, line + 6, nlen);
+            cur.name[nlen] = '\0';
+            continue;
+        }
+
+        uint32_t v;
+        if(animation_storage_manifest_key(line, llen, "Min butthurt", &v)) {
+            cur.min_butthurt = (uint8_t)v;
+        } else if(animation_storage_manifest_key(line, llen, "Max butthurt", &v)) {
+            cur.max_butthurt = (uint8_t)v;
+        } else if(animation_storage_manifest_key(line, llen, "Min level", &v)) {
+            cur.min_level = (uint8_t)v;
+        } else if(animation_storage_manifest_key(line, llen, "Max level", &v)) {
+            cur.max_level = (uint8_t)v;
+        } else if(animation_storage_manifest_key(line, llen, "Weight", &v)) {
+            cur.weight = (uint8_t)v;
+        }
+    }
+    if(have && cur.name[0]) {
+        if(count == cap) {
+            cap = cap ? cap + 1 : 1;
+            AnimationManifestEntry* n = realloc(entries, cap * sizeof(*n));
+            if(!n) {
+                free(entries);
+                return false;
+            }
+            entries = n;
+        }
+        entries[count++] = cur;
+    }
+
+    anim_manifest_cache = entries;
+    anim_manifest_cache_count = count;
+    return count > 0;
+}
+
+static bool animation_storage_cache_ensure(Storage* storage) {
+    FuriString* dir = furi_string_alloc();
+    theme_get_animation_dir(dir);
+    const char* d = furi_string_get_cstr(dir);
+    if(anim_manifest_cache && !strcmp(anim_manifest_cache_dir, d)) {
+        furi_string_free(dir);
+        return true;
+    }
+
+    uint32_t t0 = furi_get_tick();
+    animation_storage_cache_reset();
+    strlcpy(anim_manifest_cache_dir, d, sizeof(anim_manifest_cache_dir));
+
+    bool ok = false;
+    FuriString* path = furi_string_alloc_printf("%s/%s", d, ANIMATION_MANIFEST_FILE);
+    if(storage_sd_status(storage) == FSE_OK) {
+        File* file = storage_file_alloc(storage);
+        if(storage_file_open(file, furi_string_get_cstr(path), FSAM_READ, FSOM_OPEN_EXISTING)) {
+            uint64_t size = storage_file_size(file);
+            if(size > 0 && size <= ANIM_MANIFEST_FILE_MAX) {
+                char* buf = malloc((size_t)size + 1);
+                if(buf) {
+                    size_t n = storage_file_read(file, buf, (size_t)size);
+                    buf[n] = '\0';
+                    ok = animation_storage_parse_manifest_buf(buf, n);
+                    free(buf);
+                }
+            }
+            storage_file_close(file);
+        }
+        storage_file_free(file);
+    }
+    furi_string_free(path);
+    furi_string_free(dir);
+    FURI_LOG_I(
+        TAG,
+        "Manifest cache: %zu entries in %lu ms",
+        anim_manifest_cache_count,
+        (unsigned long)(furi_get_tick() - t0));
+    return ok;
+}
+
 static void animation_storage_free_bubbles(BubbleAnimation* animation);
 static void animation_storage_free_frames(BubbleAnimation* animation);
 static void animation_storage_free_animation(BubbleAnimation** storage_animation);
@@ -35,8 +200,25 @@ static bool animation_storage_load_single_manifest_info(
     const char* name) {
     furi_assert(manifest_info);
 
-    bool result = false;
     Storage* storage = furi_record_open(RECORD_STORAGE);
+    if(animation_storage_cache_ensure(storage)) {
+        for(size_t i = 0; i < anim_manifest_cache_count; i++) {
+            if(!strcmp(anim_manifest_cache[i].name, name)) {
+                manifest_info->name = strdup(anim_manifest_cache[i].name);
+                manifest_info->min_butthurt = anim_manifest_cache[i].min_butthurt;
+                manifest_info->max_butthurt = anim_manifest_cache[i].max_butthurt;
+                manifest_info->min_level = anim_manifest_cache[i].min_level;
+                manifest_info->max_level = anim_manifest_cache[i].max_level;
+                manifest_info->weight = anim_manifest_cache[i].weight;
+                furi_record_close(RECORD_STORAGE);
+                return true;
+            }
+        }
+        furi_record_close(RECORD_STORAGE);
+        return false;
+    }
+
+    bool result = false;
     FlipperFormat* file = flipper_format_file_alloc(storage);
     flipper_format_set_strict_mode(file, true);
     FuriString* read_string;
@@ -93,50 +275,20 @@ void animation_storage_fill_animation_list(StorageAnimationList_t* animation_lis
     furi_assert(!StorageAnimationList_size(*animation_list));
 
     Storage* storage = furi_record_open(RECORD_STORAGE);
-    FlipperFormat* file = flipper_format_file_alloc(storage);
-    /* Forbid skipping fields */
-    flipper_format_set_strict_mode(file, true);
-    FuriString* read_string;
-    read_string = furi_string_alloc();
-    FuriString* manifest_path = animation_storage_path(ANIMATION_MANIFEST_FILE);
-
-    do {
-        uint32_t u32value;
-        StorageAnimation* storage_animation = NULL;
-
-        if(FSE_OK != storage_sd_status(storage)) break;
-        if(!flipper_format_file_open_existing(file, furi_string_get_cstr(manifest_path))) break;
-        if(!flipper_format_read_header(file, read_string, &u32value)) break;
-        if(furi_string_cmp_str(read_string, "Flipper Animation Manifest")) break;
-        do {
-            storage_animation = malloc(sizeof(StorageAnimation));
+    if(animation_storage_cache_ensure(storage)) {
+        for(size_t i = 0; i < anim_manifest_cache_count; i++) {
+            StorageAnimation* storage_animation = malloc(sizeof(StorageAnimation));
             storage_animation->external = true;
             storage_animation->animation = NULL;
-            storage_animation->manifest_info.name = NULL;
-
-            if(!flipper_format_read_string(file, "Name", read_string)) break;
-            storage_animation->manifest_info.name = strdup(furi_string_get_cstr(read_string));
-
-            if(!flipper_format_read_uint32(file, "Min butthurt", &u32value, 1)) break;
-            storage_animation->manifest_info.min_butthurt = u32value;
-            if(!flipper_format_read_uint32(file, "Max butthurt", &u32value, 1)) break;
-            storage_animation->manifest_info.max_butthurt = u32value;
-            if(!flipper_format_read_uint32(file, "Min level", &u32value, 1)) break;
-            storage_animation->manifest_info.min_level = u32value;
-            if(!flipper_format_read_uint32(file, "Max level", &u32value, 1)) break;
-            storage_animation->manifest_info.max_level = u32value;
-            if(!flipper_format_read_uint32(file, "Weight", &u32value, 1)) break;
-            storage_animation->manifest_info.weight = u32value;
-
+            storage_animation->manifest_info.name = strdup(anim_manifest_cache[i].name);
+            storage_animation->manifest_info.min_butthurt = anim_manifest_cache[i].min_butthurt;
+            storage_animation->manifest_info.max_butthurt = anim_manifest_cache[i].max_butthurt;
+            storage_animation->manifest_info.min_level = anim_manifest_cache[i].min_level;
+            storage_animation->manifest_info.max_level = anim_manifest_cache[i].max_level;
+            storage_animation->manifest_info.weight = anim_manifest_cache[i].weight;
             StorageAnimationList_push_back(*animation_list, storage_animation);
-        } while(1);
-
-        animation_storage_free_storage_animation(&storage_animation);
-    } while(0);
-
-    furi_string_free(manifest_path);
-    furi_string_free(read_string);
-    flipper_format_free(file);
+        }
+    }
 
     // add hard-coded animations
     for(size_t i = 0; i < dolphin_internal_size; ++i) {

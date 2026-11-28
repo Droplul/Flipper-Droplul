@@ -176,7 +176,7 @@ static DialogMessageButton about_screen_fw_version(DialogsApp* dialogs, DialogMe
         furi_hal_info_get_api_version(&api_major, &api_minor);
         furi_string_cat_printf(
             buffer,
-            "Droplul v2 / OFW 1.5.1\n%s [%s]\n%s%s [%d.%d] %s\n[%d] %s",
+            "Droplul v3 / OFW 1.5.1\n%s [%s]\n%s%s [%d.%d] %s\n[%d] %s",
             version_get_version(ver),
             version_get_builddate(ver),
             version_get_dirty_flag(ver) ? "[!] " : "",

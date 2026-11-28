@@ -12,7 +12,7 @@
 
 #define TAG "ThemeSettings"
 
-#define THEME_PACKS_MAX 96
+#define THEME_PACKS_MAX 128
 
 typedef struct {
     FuriString* id;

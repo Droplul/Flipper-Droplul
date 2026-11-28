@@ -1,11 +1,11 @@
-# Droplul Flipper Zero-firmware (versie 2)
+# Droplul Flipper Zero-firmware (versie 3)
 
 Aangepaste firmware op basis van de **officiële Flipper Zero OS 1.5.1**
 (commit `9e810dc`, Furi, **API 88.2**). Gebouwd voor Roberts eigen apparaat.
 GPLv3. Niet officieel van Flipper Devices.
 
 De versie is zichtbaar in **Instellingen → Systeem → About / FW Version Info**
-als `Droplul v2 / OFW 1.5.1`.
+als `Droplul v3 / OFW 1.5.1`.
 
 ## Belangrijke waarschuwing (eigen risico)
 
@@ -37,16 +37,25 @@ Region Information.
 8. **Lockscreen** — Lock on Boot (standaard aan als er een pincode is), klok op het lockscreen, hint aan/uit, Power Off met lange Back wanneer vergrendeld. Deursluiting is versneld.
 9. **Sub-GHz UX** — Laatste frequentie en modulatie worden onthouden (`/ext/subghz/assets/last_subghz.settings`). De Frequency Analyzer zet bij verlaten de laatst vergrendelde frequentie op de ontvanger. Geschiedenis tot 64 items.
 10. **Sub-GHz unlock (optioneel, standaard UIT, eigen risico)** — Region-lock, extended banden (circa 281–361, 378–481, 749–962 MHz) en rolling-code-TX alleen als TX unlock aan staat. Zie de waarschuwing hierboven.
-11. **Thema-engine** — Instellingen → Theme: kies een pack van de SD (`/ext/dolphin_themes/<id>/`). Boot-splash, menu-iconen, passport-achtergrond, feestdag- en nacht-packs, level-up-animatie. Ontbreekt of is een pack/animatie beschadigd, dan valt de firmware terug op stock (`/ext/dolphin` en interne animaties).
+11. **Thema-engine** — Instellingen → Theme: kies een pack van de SD (`/ext/dolphin_themes/<id>/`). 100 dolfijn-thema's (vervangt de 55 packs uit v2; dezelfde id's plus 50 nieuwe rollen). Boot-splash, menu-iconen, passport-achtergrond, feestdag- en nacht-packs. Ontbreekt of is een pack/animatie beschadigd, dan valt de firmware terug op stock (`/ext/dolphin` en interne animaties).
 12. **Geluiden** — Boot-jingle, app-blips en level-up komen uit `sounds.txt` in het actieve themapakket op de SD (niet uit flash-tabellen). Stealth en het volume onder Instellingen → Notification worden gevolgd. De notification-thread wordt niet geblokkeerd.
-13. **Dolphin-animaties** — Officiële animaties plus extra packs op `/ext/dolphin/` (SD, niet intern flash).
-14. **12- en 24-uursnotatie** — Alles wat de theme-engine als tijd toont (boot-splash, nacht-uren in de kiezer, en de bestaande bureaublad-/lockscreen-klok) volgt **Instellingen → Systeem → Time Format**. In 12-uursmodus met AM/PM. De nachtmodus rekent intern altijd in 24 uur (23:00–07:00).
+13. **Dolphin-animaties met levels** — Op `/ext/dolphin/` (SD) staan de 32 officiële animaties plus 400 dolfijn-animaties in stock-stijl: per thema `_L1` (level 1), `_L2` (level 2), `_L3` (level 3) en `_Max` (feestje op level 3). Bij een gekozen thema gebruikt de engine het kleine pack-manifest (4 entries).
+14. **Drie level-up-stappen** — Zoals stock: `levelup1_*` bij 1→2, `levelup2_*` bij 2→3, plus `levelup3_*` (MAX-feestje) achter de 2→3-animatie. Ontbreekt een set, dan `levelup_*` en daarna stock. Alleen na bevestigen van de New Mail-prompt.
+15. **12- en 24-uursnotatie** — Alles wat de theme-engine als tijd toont (boot-splash, nacht-uren in de kiezer, en de bestaande bureaublad-/lockscreen-klok) volgt **Instellingen → Systeem → Time Format**. In 12-uursmodus met AM/PM. De nachtmodus rekent intern altijd in 24 uur (23:00–07:00).
 
 ## SD versus interne flash
 
-Op de **SD-kaart** (`/ext`): themapacks (`/ext/dolphin_themes/`), dolphin-animaties (`/ext/dolphin/`), FMF-deuntjes (`/ext/music_player/`), catalog-apps (`/ext/apps/`), Sub-GHz last-settings.
+Op de **SD-kaart** (`/ext`): 100 themapacks (`/ext/dolphin_themes/`), officiële + 400 level-animaties (`/ext/dolphin/`), FMF-deuntjes (`/ext/music_player/`), catalog-apps (`/ext/apps/`), Sub-GHz last-settings.
 
-In het **interne flash**: de firmware zelf (services, theme-engine, kleine fallback-deuntjes). Geen 41 KB geluidstabellen.
+Let op SD-clustergrootte: de packs zijn een paar MB data maar duizenden kleine bestanden, die op FAT/exFAT veel meer ruimte kunnen innemen (zie de README van flipper-dolphin-100). Installeer het updater-archief het liefst met een kaartlezer, niet via Bluetooth.
+
+In het **interne flash**: de firmware zelf (services, theme-engine, kleine fallback-deuntjes, ~17 KB RAM-cache voor het animatiemanifest). Geen 41 KB geluidstabellen.
+
+## Laadtijd van 400 manifest-entries
+
+Zonder optimalisatie zou de firmware het hele manifest bij **elke** idle-animatiekeuze opnieuw met FlipperFormat van de SD lezen (400 blokken × 6 velden). Dat is geschat **1–3 seconden** per keuze (niet op hardware gemeten; het aantal keyed SD-reads klopt met die schatting).
+
+**Keuze: cache, niet inkorten.** Alle 100 thema's en hun levels blijven in het manifest. De firmware leest `manifest.txt` één keer in één keer in (34 KB) en houdt de metadata in RAM (~17 KB voor 32 officiële + 400 custom). Bij een themawissel (andere map) wordt de cache opnieuw opgebouwd. Daarna is een animatiekeuze een RAM-wandeling (host-parse van 400 entries: 0,6 ms; op het apparaat na de eerste load naar verwachting ruim onder 100 ms, eerste keer ca. 50–150 ms voor de 34 KB-leesactie). In Instellingen → Theme gebruikt een gekozen pack sowieso maar 4 manifest-regels. De eerste cache-opbouw logt `AnimationStorage: Manifest cache: N entries in X ms`.
 
 ## Thema- en geluidsformaat (hardware-onafhankelijk)
 
@@ -59,7 +68,7 @@ Documentatie en hook-punten: `/workspace/flipper-firmware-features/README.md` en
 
 ## Licenties van assets
 
-Pixel-art in de themapacks is origineel werk voor privégebruik (zie de README bij flipper-matrix-theme). Korte Matrix-citaten, Solana als 1-bit homage (geen officieel logo), en generic game-homages. Geen Crypto Live-branding. Firmware-patches zijn GPLv3, net als de officiële 1.5.1-basis.
+Pixel-art in de themapacks is origineel werk voor privégebruik (zie de README bij flipper-dolphin-100). Korte Matrix-citaten, Solana als 1-bit homage (geen officieel logo), en generic game-homages. Geen Crypto Live-branding. Firmware-patches zijn GPLv3, net als de officiële 1.5.1-basis.
 
 ## Terug naar officiële 1.5.1
 
@@ -68,7 +77,7 @@ Pixel-art in de themapacks is origineel werk voor privégebruik (zie de README b
 3. Instellingen op `/int` (desktop, thema, naam, favorieten) kunnen na een downgrade ongeldig zijn; wis zo nodig de betreffende `.settings`-bestanden of reset de Flipper.
 4. SD-content (thema's, extra animaties, FAP-pack) blijft staan en stoort de officiële firmware niet.
 
-## Changelog (versie 2)
+## Changelog (versie 3)
 
 - Theme-engine en sound-theme van New Bot, als **aparte commit** op basis `e3af97f` (terug te draaien).
 - Geluiden laden van SD; boot-jingle op een eigen worker-thread (notification-thread blijft vrij).
@@ -83,8 +92,10 @@ Pixel-art in de themapacks is origineel werk voor privégebruik (zie de README b
 ## Korte testlijst
 
 1. Flash het updater-pakket, SD met themapacks aanwezig, reboot.
-2. Instellingen → About: `Droplul v2 / OFW 1.5.1`, API 88.2.
-3. Instellingen → Theme: kies een thema (bijv. Matrix). Desktop-animatie wisselt. Preview boot screen. Hoofdmenu toont themiconen. Passport toont themachtergrond.
+2. Instellingen → About: `Droplul v3 / OFW 1.5.1`, API 88.2.
+3. Instellingen → Theme: er zijn 100 packs. Kies bijvoorbeeld Matrix. Desktop toont `Matrix_L1` (of L2/L3 passend bij het dolfijnlevel). Preview boot screen. Hoofdmenu-iconen en passport-achtergrond horen bij het thema.
+3b. Zet Theme op Off: idle-animaties rouleren over de 100 thema's + officiële set, passend bij het level. De wissel moet vlot aanvoelen (geen pauze van seconden).
+3c. Level-up: na de New Mail-prompt speelt 1→2 `levelup1`, 2→3 `levelup2` gevolgd door het MAX-feestje.
 4. Reboot **zonder** PIN: splash + boot-jingle. Reboot **met** PIN + Lock on Boot: PIN eerst, geen splash eroverheen.
 5. Start NFC of Sub-GHz: korte launch-blip (niet in Stealth, volume > 0).
 6. Instellingen → Systeem → Time Format 12h: boot-klok en "Night hours" tonen AM/PM; nachtmodus wisselt intern nog steeds om 23:00/07:00.
@@ -98,14 +109,13 @@ Kopieer het updater-archief naar de SD-kaart van je Flipper (map `update`) en st
 
 Bestanden na deze build (paden worden na de compile ingevuld):
 
-- updater: `/workspace/flipper-artifacts/flipper-z-f7-update-droplul-v2.tgz`
-- DFU: `/workspace/flipper-artifacts/flipper-z-f7-full-droplul-v2.dfu`
+- updater: `/workspace/flipper-artifacts/flipper-z-f7-update-droplul-v3.tgz`
+- DFU: `/workspace/flipper-artifacts/flipper-z-f7-full-droplul-v3.dfu`
 
 Catalog-apps blijven compatibel met API 88.2.
 
-Interne flash na deze build (COMPACT=1 DEBUG=0): `.text` 621884 (607.31 K),
-`.rodata` 169484 (165.51 K), **256244 bytes vrij (250.24 K)**. Firmware: 194
-flash-pagina's (laatste pagina 44% vol).
+Interne flash na deze build (COMPACT=1 DEBUG=0): zie de regel hieronder na de compile.
+
 
 
 Bronnen van inspiratie (GPLv3): Unleashed, Momentum, en New Bot-theme/sound-werk tegen officiële 1.5.1. Officiële basis: tag 1.5.1, commit `9e810dc`.

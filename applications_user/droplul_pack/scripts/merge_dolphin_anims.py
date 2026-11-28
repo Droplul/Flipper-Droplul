@@ -2,7 +2,7 @@
 """Merge custom SD animations into the official compiled /ext/dolphin tree.
 
 Keeps every official animation and appends unique custom ones from
-/workspace/flipper-matrix-theme/dolphin. Skips Crypto Live names.
+/workspace/flipper-dolphin-100/sd/dolphin (400 levelled anims). Skips Crypto Live names.
 """
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import shutil
 import sys
 from pathlib import Path
 
-CUSTOM = Path("/workspace/flipper-matrix-theme/dolphin")
+CUSTOM = Path("/workspace/flipper-dolphin-100/sd/dolphin")
 SKIP_NAME = ("crypto live", "cryptolive", "cryptolivenl", "@cryptolivenl")
 
 
