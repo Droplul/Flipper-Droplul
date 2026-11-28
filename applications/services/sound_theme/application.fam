@@ -1,11 +1,9 @@
 App(
     appid="sound_theme",
     name="SoundThemeSrv",
-    apptype=FlipperAppType.SERVICE,
-    entry_point="sound_theme_srv",
-    cdefines=["SRV_SOUND_THEME"],
+    apptype=FlipperAppType.STARTUP,
+    entry_point="sound_theme_on_system_start",
     requires=["notification", "loader", "storage", "theme"],
     sources=["sound_theme.c"],
-    stack_size=2 * 1024,
     order=130,
 )

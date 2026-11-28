@@ -129,7 +129,7 @@ Tesla-charge-port-tools meelevert.
 - Lockscreen-klok en AM/PM krijgen een lichte achtergrondbox zodat ze leesbaar blijven over de animatie.
 - Kortere labels in Desktop-instellingen: Lock Power Off en Lock Hint, zodat ze niet over de waarde heen vallen.
 - Standaard Battery View is Bar %. Dat was bewust zo gekozen bij het toevoegen van de stijlen (niet per ongeluk); stock OFW toont alleen de balk. Je kunt het terugzetten onder Instellingen, Desktop.
-- Vrije-flashcijfer in de docs gecorrigeerd: bruikbare applicatie-flash is ~84 K (85996 bytes na P3; 86308 in v3.1), niet het .free_flash-sectiecijfer van ~250 K.
+- Vrije-flashcijfer in de docs gecorrigeerd: bruikbare applicatie-flash is ~83 K (85076 bytes na -p8; 85996 na P3; 86308 in v3.1), niet het .free_flash-sectiecijfer van ~250 K.
 - SD-assets vervangen door de gevalideerde 50-pack-set van New Bot: weergavenamen in theme.txt hoogstens 10 tekens, geluiden hoogstens 32 noten. Firmware-cap blijft 48. Zie THEME_PACKS.md.
 - Archive-zoekthread krijgt de stopvlag voor de join bij sluiten. Ongebruikte WarningAck-vlag verwijderd; DroplulRadio-type staat op één plek. README verwijst niet meer naar private /workspace-paden.
 - P3-verbeteringen (v3.1+): themanamen in Instellingen → Theme hoogstens 7 tekens (23 packs korter, firmware kapt ook zelf af); manifest >48 KB logt een waarschuwing en laat de afgekapte laatste entry weg; testpacks `zz_clamp48`/`zz_clamp60` voor de notencap; host-tests in `applications_user/droplul_pack/tests/host/run.sh`. Zie `THEME_PACKS.md`.
@@ -176,17 +176,34 @@ gebouwd vanaf een schone tree (`BUILD_DIRTY 0`):
 - SD-thema's en animaties: `flipper-z-f7-sd-dolphin-v3-p3.zip` (4977428 bytes, 4,75 MiB; 50 packs met weergavenamen van hoogstens 7 tekens, `LICENSE-ASSETS` en `THEME_PACKS.md`)
 - DFU (herstel): `flipper-z-f7-full-droplul-v3-p3.dfu` (794953 bytes, 0,76 MiB)
 
-Firmware-commit: `505f14ec9` (`BUILD_DIRTY 0`; latere commits zijn alleen documentatie). De oudere bestanden zonder `-p3` zijn vervangen (superseded) en hebben nog lange themanamen. Catalog-apps blijven compatibel met API 88.2.
+Firmware-commit van de P3-bestanden: `505f14ec9`. De heap-/stabiliteitsbuilds `-p5` t/m `-p8` (zie hieronder) zijn gebouwd uit `droplul-merge`; firmware-commit van `-p8`: `f4b0d021a` (`BUILD_DIRTY 0`; latere commits zijn alleen documentatie). De oudere bestanden zonder `-p3` zijn vervangen (superseded) en hebben nog lange themanamen. Catalog-apps blijven compatibel met API 88.2.
 
-Interne flash na deze build (COMPACT=1 DEBUG=0): `.text` 624012 (609,39 K),
+Interne flash na de P3-build (COMPACT=1 DEBUG=0): `.text` 624012 (609,39 K),
 `.rodata` 169668 (165,69 K). De **bruikbare vrije applicatie-flash** (ruimte
-tussen het einde van de firmware en de radio-stack op `0x080D7000`) is
-**85996 bytes (83,98 K)**. Dat is het getal dat er nog bij past. Het
+tussen het einde van de firmware en de radio-stack op `0x080D7000`) was daar
+**85996 bytes (83,98 K)**.
+
+Na `-p8` (commit `f4b0d021a`): `.text` 624900 (610,25 K), `.rodata` 169700
+(165,72 K); bruikbare vrije flash **85076 bytes (83,08 K)**, gemeten met
+`scripts/fwsize.py free build/f7-firmware-C/firmware.elf` (radio-stack op
+`0x080D7000`). Het
 ELF-sectiecijfer `.free_flash` (~254 K) loopt door tot het einde van de
 interne flash en telt de gereserveerde 164 K voor de Bluetooth-radiostack
 mee; dat is geen beschikbare ruimte. Firmware-image: 195 flash-pagina's
 (laatste pagina 0,49% vol).
 
 
+
+## Heap en stabiliteit (-p5 t/m -p8)
+
+Op een MIFARE Classic 1K liep de NFC-app uit het geheugen. Wat er veranderd is (bestanden in `droplul-merge`):
+
+- **Vijf parsers niet meer gebouwd:** `social_moscow`, `plantain`, `disney_infinity`, `aic` en `ndef_mfc` (uitgecommentarieerd in `applications/main/nfc/application.fam`; een oude kopie op de SD wordt ook overgeslagen). Hun lees- en parse-ondersteuning is weg; kaarten van die soorten worden als gewone MIFARE Classic getoond.
+- **Parser-vangnet:** een supported-card-parser wordt niet geladen als er minder dan 16 KB heap vrij is (`nfc_supported_cards_logic.h`); de kaart wordt dan zonder parser getoond in plaats van een out-of-memory-crash.
+- **Archive-zoeken:** maximaal 120 treffers, stopt onder 48 KB vrije heap met één melding ("refine"), en doorloopt `/ext/dolphin` en `/ext/dolphin_themes` niet.
+- **Thema-menu-iconen:** worden vrijgegeven zodra een app start en worden niet vrijgegeven zolang een menu ze nog gebruikt.
+- **Theme- en sound-service** draaien op één thread; power-service-stack 1 KB; LoaderMenu-stack 1,5 KB (stock 1 KB, Droplul eerder 2 KB). De NfcWorker-stack blijft op de stock-waarde van 8 KB, omdat ook third-party NFC-apps die gebruiken.
+
+Gemeten in de emulator (niet op echte hardware): het laagste vrije geheugen tijdens NFC Read van een MFC 1K ligt op stock-niveau (~20–21 KB).
 
 Bronnen van inspiratie (GPLv3): Unleashed, Momentum, en New Bot-theme/sound-werk tegen officiële 1.5.1. Officiële basis: tag 1.5.1, commit `9e810dc`.
