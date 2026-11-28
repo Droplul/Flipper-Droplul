@@ -85,6 +85,10 @@ def main(argv: list[str]) -> int:
     custom = configured_path("DROPLUL_DOLPHIN_DIR", DEFAULT_CUSTOM)
     if custom is None:
         print("Skipping custom dolphin merge (DROPLUL_BUNDLE_SD_ASSETS disabled)")
+        leftover = Path(__file__).resolve().parents[1] / "resources" / "dolphin_themes"
+        if leftover.is_dir():
+            shutil.rmtree(leftover)
+            print(f"Removed leftover theme packs from {leftover}")
         (out / ".droplul_merged").write_text("skipped\n", encoding="utf-8")
         return 0
     if not custom.is_dir():
