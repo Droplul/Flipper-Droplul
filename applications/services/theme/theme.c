@@ -1,4 +1,5 @@
 #include "theme.h"
+#include "theme_logic.h"
 
 #include <furi_hal.h>
 #include <gui/gui.h>
@@ -356,7 +357,8 @@ bool theme_find_sound_key(const char* key, FuriString* out_path) {
         FlipperFormat* ff = flipper_format_file_alloc(storage);
         uint32_t count = 0;
         if(flipper_format_file_open_existing(ff, furi_string_get_cstr(out_path)) &&
-           flipper_format_get_value_count(ff, key, &count) && count >= 2) {
+           flipper_format_get_value_count(ff, key, &count) &&
+           theme_logic_sound_count_usable(count)) {
             found = true;
         }
         flipper_format_free(ff);

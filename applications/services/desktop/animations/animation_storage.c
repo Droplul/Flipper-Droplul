@@ -9,6 +9,7 @@
 
 #include "animation_manager.h"
 #include "animation_storage.h"
+#include "animation_manifest.h"
 #include <assets_dolphin_internal.h>
 #include <assets_dolphin_blocking.h>
 #include <theme/theme.h>
@@ -33,21 +34,8 @@ static FuriString* animation_storage_path(const char* relative) {
  * directory changes. fill_animation_list then keeps only entries that match
  * the current dolphin level/butthurt (cap ~150) so the list heap stays small.
  */
-#define ANIM_MANIFEST_NAME_MAX   32
-#define ANIM_MANIFEST_DIR_MAX    128
-#define ANIM_MANIFEST_FILE_MAX   (48 * 1024)
-#define ANIM_MANIFEST_CHUNK      256
-#define ANIM_MANIFEST_LINE_MAX   128
-#define ANIM_MANIFEST_ACTIVE_MAX 150
 
-typedef struct {
-    char name[ANIM_MANIFEST_NAME_MAX];
-    uint8_t min_butthurt;
-    uint8_t max_butthurt;
-    uint8_t min_level;
-    uint8_t max_level;
-    uint8_t weight;
-} AnimationManifestEntry;
+#define ANIM_MANIFEST_DIR_MAX 128
 
 static AnimationManifestEntry* anim_manifest_cache = NULL;
 static size_t anim_manifest_cache_count = 0;
@@ -60,137 +48,35 @@ static void animation_storage_cache_reset(void) {
     anim_manifest_cache_dir[0] = '\0';
 }
 
-static bool
-    animation_storage_manifest_key(const char* line, size_t len, const char* key, uint32_t* out) {
-    size_t klen = strlen(key);
-    if(len <= klen + 2) return false;
-    if(memcmp(line, key, klen) != 0) return false;
-    if(line[klen] != ':') return false;
-    const char* p = line + klen + 1;
-    const char* end = line + len;
-    while(p < end && (*p == ' ' || *p == '\t'))
-        p++;
-    uint32_t v = 0;
-    bool any = false;
-    while(p < end && *p >= '0' && *p <= '9') {
-        v = v * 10 + (uint32_t)(*p - '0');
-        p++;
-        any = true;
-    }
-    if(!any) return false;
-    *out = v;
-    return true;
-}
-
-static bool animation_storage_commit_entry(
-    AnimationManifestEntry** entries,
-    size_t* cap,
-    size_t* count,
-    const AnimationManifestEntry* cur) {
-    if(cur->name[0] == '\0') return true;
-    if(*count == *cap) {
-        size_t ncap = *cap ? *cap * 2 : 64;
-        AnimationManifestEntry* n = realloc(*entries, ncap * sizeof(*n));
-        if(!n) return false;
-        *entries = n;
-        *cap = ncap;
-    }
-    (*entries)[(*count)++] = *cur;
-    return true;
-}
-
-static bool animation_storage_parse_manifest_line(
-    AnimationManifestEntry** entries,
-    size_t* cap,
-    size_t* count,
-    AnimationManifestEntry* cur,
-    bool* have,
-    const char* line,
-    size_t llen) {
-    if(llen && line[llen - 1] == '\r') llen--;
-    if(llen == 0) return true;
-
-    if(llen >= 6 && memcmp(line, "Name: ", 6) == 0) {
-        if(*have && !animation_storage_commit_entry(entries, cap, count, cur)) {
-            return false;
-        }
-        memset(cur, 0, sizeof(*cur));
-        *have = true;
-        size_t nlen = llen - 6;
-        if(nlen >= ANIM_MANIFEST_NAME_MAX) nlen = ANIM_MANIFEST_NAME_MAX - 1;
-        memcpy(cur->name, line + 6, nlen);
-        cur->name[nlen] = '\0';
-        return true;
-    }
-
-    uint32_t v;
-    if(animation_storage_manifest_key(line, llen, "Min butthurt", &v)) {
-        cur->min_butthurt = (uint8_t)v;
-    } else if(animation_storage_manifest_key(line, llen, "Max butthurt", &v)) {
-        cur->max_butthurt = (uint8_t)v;
-    } else if(animation_storage_manifest_key(line, llen, "Min level", &v)) {
-        cur->min_level = (uint8_t)v;
-    } else if(animation_storage_manifest_key(line, llen, "Max level", &v)) {
-        cur->max_level = (uint8_t)v;
-    } else if(animation_storage_manifest_key(line, llen, "Weight", &v)) {
-        cur->weight = (uint8_t)v;
-    }
-    return true;
+static size_t animation_storage_manifest_read(void* context, void* buffer, size_t size) {
+    return storage_file_read((File*)context, buffer, size);
 }
 
 static bool animation_storage_parse_manifest_file(File* file) {
     AnimationManifestEntry* entries = NULL;
-    size_t cap = 0;
     size_t count = 0;
-    AnimationManifestEntry cur;
-    bool have = false;
-    memset(&cur, 0, sizeof(cur));
-
-    char* chunk = malloc(ANIM_MANIFEST_CHUNK);
-    if(!chunk) return false;
-    char line[ANIM_MANIFEST_LINE_MAX];
-    size_t line_len = 0;
-    size_t total = 0;
-    bool ok = true;
-
-    while(ok && total < ANIM_MANIFEST_FILE_MAX) {
-        size_t n = storage_file_read(file, chunk, ANIM_MANIFEST_CHUNK);
-        if(n == 0) break;
-        if(total + n > ANIM_MANIFEST_FILE_MAX) {
-            n = ANIM_MANIFEST_FILE_MAX - total;
-        }
-        total += n;
-        for(size_t i = 0; i < n && ok; i++) {
-            char c = chunk[i];
-            if(c == '\n') {
-                if(!animation_storage_parse_manifest_line(
-                       &entries, &cap, &count, &cur, &have, line, line_len)) {
-                    ok = false;
-                    break;
-                }
-                line_len = 0;
-            } else if(line_len + 1 < sizeof(line)) {
-                line[line_len++] = c;
-            }
-        }
-        if(n < ANIM_MANIFEST_CHUNK) break;
+    bool truncated = false;
+    bool ok = animation_manifest_parse(
+        animation_storage_manifest_read,
+        file,
+        ANIM_MANIFEST_FILE_MAX,
+        &entries,
+        &count,
+        &truncated);
+    if(truncated) {
+        FURI_LOG_W(
+            TAG,
+            "Manifest longer than %u bytes: cut off, using the first %zu animations",
+            (unsigned)ANIM_MANIFEST_FILE_MAX,
+            count);
     }
-    if(ok && line_len) {
-        ok = animation_storage_parse_manifest_line(
-            &entries, &cap, &count, &cur, &have, line, line_len);
-    }
-    if(ok && have) {
-        ok = animation_storage_commit_entry(&entries, &cap, &count, &cur);
-    }
-    free(chunk);
     if(!ok) {
         free(entries);
         return false;
     }
-
     anim_manifest_cache = entries;
     anim_manifest_cache_count = count;
-    return count > 0;
+    return true;
 }
 
 static bool animation_storage_cache_ensure(Storage* storage) {
@@ -213,13 +99,6 @@ static bool animation_storage_cache_ensure(Storage* storage) {
         if(storage_file_open(file, furi_string_get_cstr(path), FSAM_READ, FSOM_OPEN_EXISTING)) {
             uint64_t size = storage_file_size(file);
             if(size > 0) {
-                if(size > ANIM_MANIFEST_FILE_MAX) {
-                    FURI_LOG_W(
-                        TAG,
-                        "Manifest %llu bytes, parsing first %u",
-                        size,
-                        (unsigned)ANIM_MANIFEST_FILE_MAX);
-                }
                 ok = animation_storage_parse_manifest_file(file);
             }
             storage_file_close(file);
@@ -315,22 +194,6 @@ static bool animation_storage_load_single_manifest_info(
     return result;
 }
 
-static bool animation_storage_entry_is_stock(const char* name) {
-    return !strncmp(name, "L1_", 3) || !strncmp(name, "L2_", 3) || !strncmp(name, "L3_", 3);
-}
-
-static bool animation_storage_entry_matches(
-    const AnimationManifestEntry* entry,
-    const DolphinStats* stats) {
-    if(stats->level < entry->min_level || stats->level > entry->max_level) {
-        return false;
-    }
-    if(stats->butthurt < entry->min_butthurt || stats->butthurt > entry->max_butthurt) {
-        return false;
-    }
-    return true;
-}
-
 static bool animation_storage_list_add_entry(
     StorageAnimationList_t* animation_list,
     const AnimationManifestEntry* entry,
@@ -360,32 +223,23 @@ void animation_storage_fill_animation_list(StorageAnimationList_t* animation_lis
     furi_record_close(RECORD_DOLPHIN);
     if(animation_storage_cache_ensure(storage)) {
         /* If the matching set is larger than the cap, keep a deterministic
-         * selection: official stock first, then exact current-level theme
-         * anims, then remaining matches (ranges / Max). File order only
-         * decides within each group. */
-        size_t added = 0;
-        for(size_t i = 0; i < anim_manifest_cache_count && added < ANIM_MANIFEST_ACTIVE_MAX; i++) {
-            const AnimationManifestEntry* entry = &anim_manifest_cache[i];
-            if(animation_storage_entry_is_stock(entry->name) &&
-               animation_storage_entry_matches(entry, &stats)) {
-                animation_storage_list_add_entry(animation_list, entry, &added);
+         * selection (see animation_manifest_select): official stock first,
+         * then exact current-level theme anims, then remaining matches. */
+        size_t* picked = malloc(ANIM_MANIFEST_ACTIVE_MAX * sizeof(size_t));
+        if(picked) {
+            size_t picked_count = animation_manifest_select(
+                anim_manifest_cache,
+                anim_manifest_cache_count,
+                stats.level,
+                stats.butthurt,
+                ANIM_MANIFEST_ACTIVE_MAX,
+                picked);
+            size_t added = 0;
+            for(size_t i = 0; i < picked_count; i++) {
+                animation_storage_list_add_entry(
+                    animation_list, &anim_manifest_cache[picked[i]], &added);
             }
-        }
-        for(size_t i = 0; i < anim_manifest_cache_count && added < ANIM_MANIFEST_ACTIVE_MAX; i++) {
-            const AnimationManifestEntry* entry = &anim_manifest_cache[i];
-            if(animation_storage_entry_is_stock(entry->name)) continue;
-            if(entry->min_level != stats.level || entry->max_level != stats.level) continue;
-            if(animation_storage_entry_matches(entry, &stats)) {
-                animation_storage_list_add_entry(animation_list, entry, &added);
-            }
-        }
-        for(size_t i = 0; i < anim_manifest_cache_count && added < ANIM_MANIFEST_ACTIVE_MAX; i++) {
-            const AnimationManifestEntry* entry = &anim_manifest_cache[i];
-            if(animation_storage_entry_is_stock(entry->name)) continue;
-            if(entry->min_level == stats.level && entry->max_level == stats.level) continue;
-            if(animation_storage_entry_matches(entry, &stats)) {
-                animation_storage_list_add_entry(animation_list, entry, &added);
-            }
+            free(picked);
         }
     }
 
