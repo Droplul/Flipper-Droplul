@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Merge custom SD animations into the official compiled /ext/dolphin tree.
 
-Keeps every official animation and appends unique custom ones from
-/workspace/flipper-dolphin-100/sd/dolphin (400 levelled anims). Skips Crypto Live names.
+Keeps every official animation and appends unique custom ones from the
+sibling tree flipper-dolphin-100/sd/dolphin (400 levelled anims). Skips Crypto Live names.
 """
 from __future__ import annotations
 
@@ -11,8 +11,9 @@ import shutil
 import sys
 from pathlib import Path
 
-DEFAULT_CUSTOM = Path("/workspace/flipper-dolphin-100/sd/dolphin")
-OFFICIAL_MANIFEST = Path(__file__).resolve().parents[3] / "assets" / "dolphin" / "external" / "manifest.txt"
+REPO = Path(__file__).resolve().parents[3]
+DEFAULT_CUSTOM = REPO.parent / "flipper-dolphin-100" / "sd" / "dolphin"
+OFFICIAL_MANIFEST = REPO / "assets" / "dolphin" / "external" / "manifest.txt"
 SKIP_NAME = ("crypto live", "cryptolive", "cryptolivenl", "@cryptolivenl")
 
 

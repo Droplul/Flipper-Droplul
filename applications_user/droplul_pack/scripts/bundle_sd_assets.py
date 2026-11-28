@@ -16,15 +16,16 @@ import sys
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().owners if False else Path(__file__).resolve()
-REPO = ROOT.parents[3]  # /workspace/flipper
-# script is applications_user/droplul_pack/scripts/bundle_sd_assets.py -> parents[3] is flipper
-PACK_RES = ROOT.parents[1] / "resources"
-DEFAULT_THEMES_ZIP_V3 = Path("/workspace/flipper-dolphin-100/zips/flipper-dolphin-100-dolphin_themes-only.zip")
-DEFAULT_THEMES_SD_V3 = Path("/workspace/flipper-dolphin-100/sd/dolphin_themes")
-DEFAULT_THEMES_ZIP = Path("/workspace/flipper-firmware-features/zips/dolphin_themes-all.zip")
-DEFAULT_THEMES_SD = Path("/workspace/flipper-firmware-features/sd/dolphin_themes")
-DEFAULT_SOUNDS_FMF = Path("/workspace/flipper-sounds/fmf")
+# script is applications_user/droplul_pack/scripts/bundle_sd_assets.py -> parents[3] is the repo
+SCRIPT = Path(__file__).resolve()
+REPO = SCRIPT.parents[3]
+PACK_RES = SCRIPT.parents[1] / "resources"
+WORKSPACE = REPO.parent
+DEFAULT_THEMES_ZIP_V3 = WORKSPACE / "flipper-dolphin-100" / "zips" / "flipper-dolphin-100-dolphin_themes-only.zip"
+DEFAULT_THEMES_SD_V3 = WORKSPACE / "flipper-dolphin-100" / "sd" / "dolphin_themes"
+DEFAULT_THEMES_ZIP = WORKSPACE / "flipper-firmware-features" / "zips" / "dolphin_themes-all.zip"
+DEFAULT_THEMES_SD = WORKSPACE / "flipper-firmware-features" / "sd" / "dolphin_themes"
+DEFAULT_SOUNDS_FMF = WORKSPACE / "flipper-sounds" / "fmf"
 
 SKIP_NAME = ("crypto live", "cryptolive", "cryptolivenl", "@cryptolivenl")
 
