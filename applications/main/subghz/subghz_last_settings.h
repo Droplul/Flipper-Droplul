@@ -11,7 +11,9 @@ typedef struct {
     uint32_t frequency;
     uint32_t preset_index;
     bool warning_ack;
+    bool tx_unlock; /* region + extended bands + rolling-code TX, default OFF */
 } SubGhzLastSettings;
+
 
 SubGhzLastSettings* subghz_last_settings_alloc(void);
 void subghz_last_settings_free(SubGhzLastSettings* instance);

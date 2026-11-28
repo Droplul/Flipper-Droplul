@@ -7,7 +7,7 @@
 #define TAG "SubGhzLastSettings"
 
 #define SUBGHZ_LAST_SETTING_FILE_TYPE    "Flipper SubGhz Last Setting File"
-#define SUBGHZ_LAST_SETTING_FILE_VERSION 1
+#define SUBGHZ_LAST_SETTING_FILE_VERSION 2
 #define SUBGHZ_LAST_SETTINGS_PATH        EXT_PATH("subghz/assets/last_subghz.settings")
 
 SubGhzLastSettings* subghz_last_settings_alloc(void) {
@@ -15,6 +15,8 @@ SubGhzLastSettings* subghz_last_settings_alloc(void) {
     instance->frequency = SUBGHZ_LAST_SETTING_DEFAULT_FREQUENCY;
     instance->preset_index = SUBGHZ_LAST_SETTING_DEFAULT_PRESET;
     instance->warning_ack = false;
+    instance->tx_unlock = false;
+    instance->tx_unlock = false;
     return instance;
 }
 
@@ -28,6 +30,7 @@ void subghz_last_settings_load(SubGhzLastSettings* instance) {
     instance->frequency = SUBGHZ_LAST_SETTING_DEFAULT_FREQUENCY;
     instance->preset_index = SUBGHZ_LAST_SETTING_DEFAULT_PRESET;
     instance->warning_ack = false;
+    instance->tx_unlock = false;
 
     Storage* storage = furi_record_open(RECORD_STORAGE);
     FlipperFormat* file = flipper_format_file_alloc(storage);
@@ -46,8 +49,12 @@ void subghz_last_settings_load(SubGhzLastSettings* instance) {
             flipper_format_rewind(file);
             flipper_format_read_header(file, temp_str, &version);
             flipper_format_read_bool(file, "WarningAck", &instance->warning_ack, 1);
+            flipper_format_rewind(file);
+            flipper_format_read_header(file, temp_str, &version);
+            flipper_format_read_bool(file, "TxUnlock", &instance->tx_unlock, 1);
         } while(false);
     }
+
 
     furi_string_free(temp_str);
     flipper_format_free(file);
@@ -70,6 +77,7 @@ bool subghz_last_settings_save(SubGhzLastSettings* instance) {
         if(!flipper_format_write_uint32(file, "Frequency", &instance->frequency, 1)) break;
         if(!flipper_format_write_uint32(file, "Preset", &instance->preset_index, 1)) break;
         if(!flipper_format_write_bool(file, "WarningAck", &instance->warning_ack, 1)) break;
+        if(!flipper_format_write_bool(file, "TxUnlock", &instance->tx_unlock, 1)) break;
         ok = true;
     } while(false);
 
@@ -77,3 +85,4 @@ bool subghz_last_settings_save(SubGhzLastSettings* instance) {
     furi_record_close(RECORD_STORAGE);
     return ok;
 }
+

@@ -6,9 +6,12 @@
 #include <core/dangerous_defines.h>
 #include <flipper_format/flipper_format.h>
 #include <notification/notification.h>
-#include <notification/notification_messages.h>
+#include <notification/notification_app.h>
 #include <toolbox/saved_struct.h>
 #include <datetime/datetime.h>
+#include <locale/locale.h>
+#include <desktop/desktop_settings.h>
+#include <desktop/helpers/pin_code.h>
 #include <sound_theme/sound_theme.h>
 
 #define TAG "Theme"
@@ -148,8 +151,35 @@ static const char* theme_holiday_for(const DateTime* dt) {
     return NULL;
 }
 
+/* Night window is always computed in 24-hour RTC hours, independent of locale. */
 static bool theme_is_night(const DateTime* dt) {
-    return (dt->hour >= 23) || (dt->hour < 7);
+    return (dt->hour >= THEME_NIGHT_START_HOUR) || (dt->hour < THEME_NIGHT_END_HOUR);
+}
+
+void theme_format_time(FuriString* out, uint8_t hour, uint8_t minute) {
+    furi_check(out);
+    DateTime dt = {0};
+    dt.hour = hour;
+    dt.minute = minute;
+    locale_format_time(out, &dt, locale_get_time_format(), false);
+}
+
+void theme_format_night_window(FuriString* out) {
+    furi_check(out);
+    FuriString* start = furi_string_alloc();
+    FuriString* end = furi_string_alloc();
+    theme_format_time(start, THEME_NIGHT_START_HOUR, 0);
+    theme_format_time(end, THEME_NIGHT_END_HOUR, 0);
+    furi_string_printf(out, "%s-%s", furi_string_get_cstr(start), furi_string_get_cstr(end));
+    furi_string_free(start);
+    furi_string_free(end);
+}
+
+static bool theme_pin_lock_on_boot(void) {
+    if(!desktop_pin_code_is_set()) return false;
+    DesktopSettings settings;
+    if(!desktop_settings_try_load(&settings)) return true;
+    return settings.lock_on_boot;
 }
 
 /* ------------------------------------------------------------------------ */
@@ -244,6 +274,8 @@ void theme_set_settings(const ThemeSettings* settings) {
     theme->settings.theme_id[THEME_ID_SIZE - 1] = '\0';
     furi_mutex_release(theme->mutex);
     theme_chain_update(theme, true);
+    ThemeMsg msg = {.type = ThemeMsgTypeSyncSound};
+    furi_message_queue_put(theme->queue, &msg, 0);
 }
 
 FuriPubSub* theme_get_pubsub(Theme* theme) {
@@ -489,20 +521,6 @@ Icon* theme_passport_icon_alloc(void) {
 
 static const char* const theme_sound_keys[ThemeSoundCount] = {"Levelup"};
 
-/* Fallback level-up jingle when the pack has no sounds.txt */
-static const NotificationSequence theme_sequence_levelup_default = {
-    &message_note_c6,
-    &message_delay_100,
-    &message_note_e6,
-    &message_delay_100,
-    &message_note_g6,
-    &message_delay_100,
-    &message_note_c7,
-    &message_delay_250,
-    &message_sound_off,
-    NULL,
-};
-
 /* sounds.txt: "Boot: <hz> <ms> <hz> <ms> ..." (hz 0 = rest) */
 static void theme_play_sound_blocking(ThemeSound sound) {
     ThemeSettings settings;
@@ -516,8 +534,19 @@ static void theme_play_sound_blocking(ThemeSound sound) {
     FuriString* path = furi_string_alloc();
     if(!theme_find_asset(THEME_SOUNDS_FILE, path)) {
         furi_string_free(path);
+        /* Short fallback on the speaker, not the notification thread. */
         NotificationApp* notification = furi_record_open(RECORD_NOTIFICATION);
-        notification_message_block(notification, &theme_sequence_levelup_default);
+        if(!furi_hal_rtc_is_flag_set(FuriHalRtcFlagStealthMode) &&
+           notification->settings.speaker_volume > 0.0f && furi_hal_speaker_acquire(50)) {
+            float vol = notification->settings.speaker_volume;
+            const float hz[] = {1046.5f, 1318.5f, 1568.0f, 2093.0f};
+            for(size_t i = 0; i < 4; i++) {
+                furi_hal_speaker_start(hz[i], vol);
+                furi_delay_ms(i == 3 ? 200 : 100);
+            }
+            furi_hal_speaker_stop();
+            furi_hal_speaker_release();
+        }
         furi_record_close(RECORD_NOTIFICATION);
         return;
     }
@@ -543,40 +572,26 @@ static void theme_play_sound_blocking(ThemeSound sound) {
     furi_string_free(path);
     if(!values) return;
 
-    /* note -> SoundOn(or Off) + Delay; final SoundOff; NULL terminator */
-    size_t notes = count / 2;
-    size_t msg_count = notes * 2 + 1;
-    NotificationMessage* msgs = malloc(sizeof(NotificationMessage) * msg_count);
-    const NotificationMessage** seq = malloc(sizeof(NotificationMessage*) * (msg_count + 1));
-    size_t m = 0;
-    for(size_t i = 0; i < notes; i++) {
-        uint32_t hz = values[i * 2];
-        uint32_t ms = values[i * 2 + 1];
-        if(ms > 2000) ms = 2000;
-        if(hz >= 20 && hz <= 12000) {
-            msgs[m].type = NotificationMessageTypeSoundOn;
-            msgs[m].data.sound.frequency = (float)hz;
-            msgs[m].data.sound.volume = 1.0f;
-        } else {
-            msgs[m].type = NotificationMessageTypeSoundOff;
-        }
-        m++;
-        msgs[m].type = NotificationMessageTypeDelay;
-        msgs[m].data.delay.length = ms;
-        m++;
-    }
-    msgs[m].type = NotificationMessageTypeSoundOff;
-    m++;
-    for(size_t i = 0; i < m; i++)
-        seq[i] = &msgs[i];
-    seq[m] = NULL;
-
     NotificationApp* notification = furi_record_open(RECORD_NOTIFICATION);
-    notification_message_block(notification, (const NotificationSequence*)seq);
+    if(!furi_hal_rtc_is_flag_set(FuriHalRtcFlagStealthMode) &&
+       notification->settings.speaker_volume > 0.0f && furi_hal_speaker_acquire(50)) {
+        float vol = notification->settings.speaker_volume;
+        size_t notes = count / 2;
+        for(size_t i = 0; i < notes; i++) {
+            uint32_t hz = values[i * 2];
+            uint32_t ms = values[i * 2 + 1];
+            if(ms > 2000) ms = 2000;
+            if(hz >= 20 && hz <= 12000) {
+                furi_hal_speaker_start((float)hz, vol);
+            } else {
+                furi_hal_speaker_stop();
+            }
+            furi_delay_ms(ms);
+        }
+        furi_hal_speaker_stop();
+        furi_hal_speaker_release();
+    }
     furi_record_close(RECORD_NOTIFICATION);
-
-    free(seq);
-    free(msgs);
     free(values);
 }
 
@@ -594,27 +609,19 @@ void theme_show_boot_preview(void) {
     furi_message_queue_put(theme->queue, &msg, 0);
 }
 
-/* Index into sound_themes[] (+1, 0 = off) for the active chain */
-static uint8_t theme_sound_index(const ThemeChain* chain) {
-    for(uint8_t i = 0; i < chain->len; i++) {
-        for(size_t s = 0; s < sound_themes_count; s++) {
-            if(!strcmp(sound_themes[s].id, chain->ids[i])) return s + 1;
-        }
-    }
-    return chain->len ? 1 : 0; /* 1 = "generic" */
-}
-
 /* Theme picker drives the sound_theme service (boot jingle, app blips).
- * Only runs in the theme service thread; saves only on change. */
+ * Only runs in the theme service thread; never blocks on a missing record. */
 static void theme_sound_sync(void) {
+    if(!furi_record_exists(RECORD_SOUND_THEME)) return;
+
     ThemeSettings settings;
     theme_get_settings(&settings);
     ThemeChain chain;
     theme_chain_get(&chain);
 
     SoundThemeSettings wanted = {0};
-    wanted.theme = settings.sounds ? theme_sound_index(&chain) : 0;
-    wanted.boot = settings.sounds && wanted.theme;
+    wanted.theme = (settings.sounds && chain.len) ? 1 : 0;
+    wanted.boot = wanted.theme != 0;
     wanted.apps = wanted.theme ? settings.app_sounds : SoundThemeAppsOff;
 
     SoundTheme* sound_theme = furi_record_open(RECORD_SOUND_THEME);
@@ -631,12 +638,10 @@ static void theme_sound_sync(void) {
 static void theme_sound_preview_boot(void) {
     ThemeSettings settings;
     theme_get_settings(&settings);
-    ThemeChain chain;
-    theme_chain_get(&chain);
-    uint8_t index = theme_sound_index(&chain);
-    if(!settings.sounds || !index) return;
+    if(!settings.sounds) return;
+    if(!furi_record_exists(RECORD_SOUND_THEME)) return;
     SoundTheme* sound_theme = furi_record_open(RECORD_SOUND_THEME);
-    sound_theme_preview(sound_theme, index, SoundThemeKindBoot);
+    sound_theme_preview(sound_theme, SoundThemeKindBoot);
     furi_record_close(RECORD_SOUND_THEME);
 }
 
@@ -658,6 +663,19 @@ static void theme_splash_draw(Canvas* canvas, void* ctx) {
     uint32_t frame = (elapsed * splash->icon->frame_rate) / furi_kernel_get_tick_frequency();
     if(frame >= splash->icon->frame_count) frame = splash->icon->frame_count - 1; /* hold last */
     canvas_draw_bitmap(canvas, 0, 0, 128, 64, splash->icon->frames[frame]);
+
+    DateTime dt;
+    furi_hal_rtc_get_datetime(&dt);
+    FuriString* time_str = furi_string_alloc();
+    theme_format_time(time_str, dt.hour, dt.minute);
+    canvas_set_font(canvas, FontSecondary);
+    uint8_t w = canvas_string_width(canvas, furi_string_get_cstr(time_str));
+    uint8_t x = (uint8_t)(128 - w - 2);
+    canvas_set_color(canvas, ColorWhite);
+    canvas_draw_box(canvas, x - 1, 54, w + 3, 10);
+    canvas_set_color(canvas, ColorBlack);
+    canvas_draw_str(canvas, x, 62, furi_string_get_cstr(time_str));
+    furi_string_free(time_str);
 }
 
 static void theme_splash_input(InputEvent* event, void* ctx) {
@@ -763,7 +781,8 @@ int32_t theme_srv(void* p) {
 
     theme_chain_update(theme, true);
 
-    if(theme->chain_len && settings.boot_screen) {
+    /* PIN entry must win over the boot splash. */
+    if(theme->chain_len && settings.boot_screen && !theme_pin_lock_on_boot()) {
         theme_boot_splash(false);
     }
 

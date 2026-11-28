@@ -616,8 +616,12 @@ static void animation_manager_switch_to_one_shot_view(AnimationManager* animatio
     View* next_view = one_shot_view_get_view(animation_manager->one_shot_view);
     view_stack_remove_view(animation_manager->view_stack, prev_view);
     view_stack_add_view(animation_manager->view_stack, next_view);
-    /* Theme engine: themed level-up animation + sound (falls back to stock) */
-    theme_play_sound(ThemeSoundLevelup);
+    /* Themed level-up only after the user confirms the New Mail prompt
+     * (levelup_active is set in interact_process). Never when New Mail alone
+     * is shown. */
+    if(animation_manager->levelup_active) {
+        theme_play_sound(ThemeSoundLevelup);
+    }
     animation_manager->theme_levelup_icon = theme_levelup_icon_alloc();
     if(animation_manager->theme_levelup_icon) {
         one_shot_view_start_animation(

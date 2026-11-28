@@ -28,7 +28,7 @@ bool subghz_scene_transmitter_update_data_show(void* context) {
                 furi_string_get_cstr(key_str),
                 furi_string_get_cstr(frequency_str),
                 furi_string_get_cstr(modulation_str),
-                subghz_txrx_protocol_is_transmittable(subghz->txrx, false));
+                subghz_txrx_protocol_is_transmittable(subghz->txrx, !(subghz->last_settings && subghz->last_settings->tx_unlock)));
             ret = true;
         }
         furi_string_free(frequency_str);

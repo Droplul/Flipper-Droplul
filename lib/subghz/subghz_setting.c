@@ -2,6 +2,7 @@
 #include "types.h" // IWYU pragma: keep
 
 #include <furi.h>
+#include <furi_hal_version.h>
 #include <m-list.h>
 #include <lib/subghz/devices/cc1101_configs.h>
 
@@ -14,7 +15,7 @@
 #define FREQUENCY_MASK         (0xFFFFFFFF ^ FREQUENCY_FLAG_DEFAULT)
 
 /* Default */
-static const uint32_t subghz_frequency_list[] = {
+static const uint32_t subghz_frequency_list_extended[] = {
     /* 281 - 361 (extended) */
     300000000,
     302757000,
@@ -88,12 +89,48 @@ static const uint32_t subghz_frequency_list[] = {
     0,
 };
 
-static const uint32_t subghz_hopper_frequency_list[] = {
+static const uint32_t subghz_hopper_frequency_list_extended[] = {
     315000000,
     390000000,
     430500000,
     433920000,
     434420000,
+    868350000,
+    0,
+};
+
+static const uint32_t subghz_frequency_list_official[] = {
+    /* 300 - 348 */
+    300000000,
+    303875000,
+    304250000,
+    310000000,
+    315000000,
+    318000000,
+
+    /* 387 - 464 */
+    390000000,
+    418000000,
+    433075000, /* LPD433 first */
+    433420000,
+    433920000 | FREQUENCY_FLAG_DEFAULT, /* LPD433 mid */
+    434420000,
+    434775000, /* LPD433 last channels */
+    438900000,
+
+    /* 779 - 928 */
+    868350000,
+    915000000,
+    925000000,
+    0,
+};
+
+static const uint32_t subghz_hopper_frequency_list_official[] = {
+    310000000,
+    315000000,
+    318000000,
+    390000000,
+    433920000,
     868350000,
     0,
 };
@@ -317,16 +354,43 @@ static void subghz_setting_load_default_region(
 }
 
 void subghz_setting_load_default(SubGhzSetting* instance) {
-    /* Always load the extended band list. Region TX restrictions are lifted
-     * at the owner's request; unused regional tables remain below. */
-    UNUSED(subghz_frequency_list_region_eu_ru);
-    UNUSED(subghz_hopper_frequency_list_region_eu_ru);
-    UNUSED(subghz_frequency_list_region_us_ca_au);
-    UNUSED(subghz_hopper_frequency_list_region_us_ca_au);
-    UNUSED(subghz_frequency_list_region_jp);
-    UNUSED(subghz_hopper_frequency_list_region_jp);
-    subghz_setting_load_default_region(
-        instance, subghz_frequency_list, subghz_hopper_frequency_list);
+    /* Extended / region-unlock lists only when the optional TX unlock is on
+     * (default OFF). Otherwise use the official 1.5.1 region tables.
+     * The flag lives in a named record so this lib needs no new SDK symbol. */
+    bool unlock = false;
+    if(furi_record_exists("droplul_radio")) {
+        typedef struct { bool tx_unlock; } DroplulRadioView;
+        DroplulRadioView* radio = furi_record_open("droplul_radio");
+        unlock = radio->tx_unlock;
+        furi_record_close("droplul_radio");
+    }
+    if(unlock) {
+        subghz_setting_load_default_region(
+            instance, subghz_frequency_list_extended, subghz_hopper_frequency_list_extended);
+        return;
+    }
+    switch(furi_hal_version_get_hw_region()) {
+    case FuriHalVersionRegionEuRu:
+        subghz_setting_load_default_region(
+            instance,
+            subghz_frequency_list_region_eu_ru,
+            subghz_hopper_frequency_list_region_eu_ru);
+        break;
+    case FuriHalVersionRegionUsCaAu:
+        subghz_setting_load_default_region(
+            instance,
+            subghz_frequency_list_region_us_ca_au,
+            subghz_hopper_frequency_list_region_us_ca_au);
+        break;
+    case FuriHalVersionRegionJp:
+        subghz_setting_load_default_region(
+            instance, subghz_frequency_list_region_jp, subghz_hopper_frequency_list_region_jp);
+        break;
+    default:
+        subghz_setting_load_default_region(
+            instance, subghz_frequency_list_official, subghz_hopper_frequency_list_official);
+        break;
+    }
 }
 
 void subghz_setting_load(SubGhzSetting* instance, const char* file_path) {

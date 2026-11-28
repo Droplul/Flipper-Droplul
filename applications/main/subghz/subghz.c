@@ -293,11 +293,7 @@ int32_t subghz_app(void* p) {
             subghz->view_dispatcher, subghz->gui, ViewDispatcherTypeFullscreen);
         furi_string_set(subghz->file_path, SUBGHZ_APP_FOLDER);
         if(subghz_txrx_is_database_loaded(subghz->txrx)) {
-            if(subghz->last_settings && !subghz->last_settings->warning_ack) {
-                scene_manager_next_scene(subghz->scene_manager, SubGhzSceneTxWarning);
-            } else {
-                scene_manager_next_scene(subghz->scene_manager, SubGhzSceneStart);
-            }
+            scene_manager_next_scene(subghz->scene_manager, SubGhzSceneStart);
         } else {
             scene_manager_set_scene_state(
                 subghz->scene_manager, SubGhzSceneShowError, SubGhzCustomEventManagerSet);

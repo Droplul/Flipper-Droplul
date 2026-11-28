@@ -1,5 +1,6 @@
 #include "loader.h"
 #include "loader_i.h"
+#include <sound_theme/sound_theme.h>
 #include <applications.h>
 #include <storage/storage.h>
 #include <furi_hal.h>
@@ -569,8 +570,8 @@ static LoaderMessageLoaderStatusResult loader_start_external_app(
     if(result.value != LoaderStatusOk) {
         flipper_application_free(loader->app.fap);
         loader->app.fap = NULL;
-        LoaderEvent event = {
-            .type = LoaderEventTypeApplicationLoadFailed, .application_name = NULL};
+        LoaderEvent event;
+        event.type = LoaderEventTypeApplicationLoadFailed;
         furi_pubsub_publish(loader->pubsub, &event);
     }
 
@@ -628,7 +629,8 @@ static LoaderMessageLoaderStatusResult loader_do_start_by_name(
 
     if(name == NULL) return status;
 
-    LoaderEvent event = {.type = LoaderEventTypeApplicationBeforeLoad, .application_name = NULL};
+    LoaderEvent event;
+    event.type = LoaderEventTypeApplicationBeforeLoad;
     furi_pubsub_publish(loader->pubsub, &event);
 
     do {
@@ -692,10 +694,8 @@ static LoaderMessageLoaderStatusResult loader_do_start_by_name(
 
     if(status.value == LoaderStatusOk) {
         loader->app.launch_path = furi_string_alloc_set_str(name);
-
-        LoaderEvent started_event = {
-            .type = LoaderEventTypeApplicationStarted, .application_name = name};
-        furi_pubsub_publish(loader->pubsub, &started_event);
+        /* Private hook: do not publish a new LoaderEvent (keeps API 88.2). */
+        sound_theme_on_app_started(name);
     }
 
     return status;
@@ -718,7 +718,8 @@ static void loader_do_unlock(Loader* loader) {
 static void loader_do_emit_queue_empty_event(Loader* loader) {
     if(loader_do_is_locked(loader)) return;
     FURI_LOG_I(TAG, "Launch queue empty");
-    LoaderEvent event = {.type = LoaderEventTypeNoMoreAppsInQueue, .application_name = NULL};
+    LoaderEvent event;
+    event.type = LoaderEventTypeNoMoreAppsInQueue;
     furi_pubsub_publish(loader->pubsub, &event);
 }
 
@@ -794,7 +795,8 @@ static void loader_do_app_closed(Loader* loader) {
 
     FURI_LOG_I(TAG, "Application stopped. Free heap: %zu", memmgr_get_free_heap());
 
-    LoaderEvent event = {.type = LoaderEventTypeApplicationStopped, .application_name = NULL};
+    LoaderEvent event;
+    event.type = LoaderEventTypeApplicationStopped;
     furi_pubsub_publish(loader->pubsub, &event);
 
     loader_do_next_deferred_launch_if_available(loader);

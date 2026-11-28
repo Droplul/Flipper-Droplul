@@ -335,25 +335,45 @@ uint8_t furi_hal_subghz_get_lqi(void) {
     return data[0] & 0x7F;
 }
 
-/* Extended CC1101 range (YARD Stick One style): 281-361, 378-481, 749-962 MHz.
- * Own risk: the PLL may fail to lock and out-of-spec use can damage the radio. */
+bool droplul_radio_unlock(void);
+
 bool furi_hal_subghz_is_frequency_valid(uint32_t value) {
-    if(!(value >= 281000000 && value <= 361000000) &&
-       !(value >= 378000000 && value <= 481000000) &&
-       !(value >= 749000000 && value <= 962000000)) {
+    if(droplul_radio_unlock()) {
+        /* Extended CC1101 range. Own risk: PLL may fail to lock; can damage the radio. */
+        if(!(value >= 281000000 && value <= 361000000) &&
+           !(value >= 378000000 && value <= 481000000) &&
+           !(value >= 749000000 && value <= 962000000)) {
+            return false;
+        }
+        return true;
+    }
+    if(!(value >= 299999755 && value <= 348000335) &&
+       !(value >= 386999938 && value <= 464000000) &&
+       !(value >= 778999847 && value <= 928000000)) {
         return false;
     }
-
     return true;
 }
 
 uint32_t furi_hal_subghz_set_frequency_and_path(uint32_t value) {
     value = furi_hal_subghz_set_frequency(value);
-    if(value >= 281000000 && value <= 361000000) {
+    if(droplul_radio_unlock()) {
+        if(value >= 281000000 && value <= 361000000) {
+            furi_hal_subghz_set_path(FuriHalSubGhzPath315);
+        } else if(value >= 378000000 && value <= 481000000) {
+            furi_hal_subghz_set_path(FuriHalSubGhzPath433);
+        } else if(value >= 749000000 && value <= 962000000) {
+            furi_hal_subghz_set_path(FuriHalSubGhzPath868);
+        } else {
+            furi_crash("SubGhz: Incorrect frequency during set.");
+        }
+        return value;
+    }
+    if(value >= 299999755 && value <= 348000335) {
         furi_hal_subghz_set_path(FuriHalSubGhzPath315);
-    } else if(value >= 378000000 && value <= 481000000) {
+    } else if(value >= 386999938 && value <= 464000000) {
         furi_hal_subghz_set_path(FuriHalSubGhzPath433);
-    } else if(value >= 749000000 && value <= 962000000) {
+    } else if(value >= 778999847 && value <= 928000000) {
         furi_hal_subghz_set_path(FuriHalSubGhzPath868);
     } else {
         furi_crash("SubGhz: Incorrect frequency during set.");

@@ -12,6 +12,7 @@ App(
         "loader",
         "power",
         "namechanger_srv",
+        "droplul_radio",
         "sound_theme",
         "theme",
     ],

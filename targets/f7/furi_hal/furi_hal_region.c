@@ -71,6 +71,20 @@ const FuriHalRegion furi_hal_region_jp = {
             .duty_cycle = 50,
         }}};
 
+typedef struct {
+    bool tx_unlock;
+} DroplulRadio;
+
+DroplulRadio droplul_radio_state = {.tx_unlock = false};
+
+bool droplul_radio_unlock(void) {
+    return droplul_radio_state.tx_unlock;
+}
+
+void droplul_radio_unlock_set(bool enabled) {
+    droplul_radio_state.tx_unlock = enabled;
+}
+
 static const FuriHalRegion* const furi_hal_static_regions[] = {
     [FuriHalVersionRegionUnknown] = &furi_hal_region_zero,
     [FuriHalVersionRegionEuRu] = &furi_hal_region_eu_ru,
@@ -87,10 +101,24 @@ void furi_hal_region_init(void) {
 }
 
 const FuriHalRegion* furi_hal_region_get(void) {
-    /* Region TX lock is lifted at the owner's request (own device, own risk).
-     * The hardware country tables remain in this file for reference. */
-    UNUSED(furi_hal_static_regions);
-    return &furi_hal_region_zero;
+    if(droplul_radio_unlock()) {
+        return &furi_hal_region_zero;
+    }
+
+    const FuriHalVersionRegion region = furi_hal_version_get_hw_region();
+    const FuriHalRegion* ret;
+
+    furi_check(furi_mutex_acquire(furi_hal_dynamic_region_mutex, FuriWaitForever) == FuriStatusOk);
+
+    if(region < FuriHalVersionRegionWorld && furi_hal_dynamic_region == NULL) {
+        ret = furi_hal_static_regions[region];
+    } else {
+        ret = furi_hal_dynamic_region;
+    }
+
+    furi_check(furi_mutex_release(furi_hal_dynamic_region_mutex) == FuriStatusOk);
+
+    return ret;
 }
 
 void furi_hal_region_set(FuriHalRegion* region) {
@@ -108,7 +136,10 @@ void furi_hal_region_set(FuriHalRegion* region) {
 }
 
 bool furi_hal_region_is_provisioned(void) {
-    return true;
+    if(droplul_radio_unlock()) {
+        return true;
+    }
+    return furi_hal_region_get() != NULL;
 }
 
 const char* furi_hal_region_get_name(void) {
@@ -122,8 +153,10 @@ const char* furi_hal_region_get_name(void) {
 }
 
 bool furi_hal_region_is_frequency_allowed(uint32_t frequency) {
-    UNUSED(frequency);
-    return true;
+    if(droplul_radio_unlock()) {
+        return true;
+    }
+    return furi_hal_region_get_band(frequency) != NULL;
 }
 
 const FuriHalRegionBand* furi_hal_region_get_band(uint32_t frequency) {

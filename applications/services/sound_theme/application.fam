@@ -4,7 +4,8 @@ App(
     apptype=FlipperAppType.SERVICE,
     entry_point="sound_theme_srv",
     cdefines=["SRV_SOUND_THEME"],
-    requires=["notification", "loader", "storage"],
+    requires=["notification", "loader", "storage", "theme"],
+    sources=["sound_theme.c"],
     stack_size=1536,
     order=130,
 )

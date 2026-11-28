@@ -1,16 +1,15 @@
 #pragma once
 /**
- * Sound-thema service: boot-jingle, app-launch blip (per app-soort) en app-exit sound.
+ * Sound-theme service: boot jingle, app-launch/exit blips and previews.
  *
- * - Speelt alles via NotificationSequences -> respecteert automatisch Stealth/Silent
- *   (FuriHalRtcFlagStealthMode) en de volume-instelling van Settings > Notification.
- * - Geen wijzigingen aan notification-service nodig.
+ * Sounds load from the active theme pack on SD (`sounds.txt`), not from
+ * flash tables. Playback uses a worker thread and furi_hal_speaker, so the
+ * notification thread is never blocked. Stealth mode and Notification volume
+ * are honoured. Public SDK is unchanged: loader hooks are a private symbol.
  */
 #include <furi.h>
 #include <stdbool.h>
 #include <stdint.h>
-
-#include "sound_theme_sequences.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -31,10 +30,11 @@ typedef enum {
     SoundThemeKindBoot,
     SoundThemeKindLaunch,
     SoundThemeKindExit,
+    SoundThemeKindLevelup,
 } SoundThemeKind;
 
 typedef struct {
-    /** 0 = uit; 1..sound_themes_count = sound_themes[theme - 1] */
+    /** 0 = off; any non-zero value enables SD-pack sounds via the theme engine */
     uint8_t theme;
     bool boot;
     uint8_t apps; /* SoundThemeAppsMode */
@@ -42,11 +42,14 @@ typedef struct {
 
 void sound_theme_get_settings(SoundTheme* instance, SoundThemeSettings* settings);
 
-/** Past toe en bewaart naar /int/.sound_theme.settings */
+/** Apply and store to /int/.sound_theme.settings */
 void sound_theme_set_settings(SoundTheme* instance, const SoundThemeSettings* settings);
 
-/** Speelt een geluid van een bepaald thema (ook als thema nu uit staat), voor preview. */
-void sound_theme_preview(SoundTheme* instance, uint8_t theme, SoundThemeKind kind);
+/** Play a sound from the active pack (also works when the theme is currently off). */
+void sound_theme_preview(SoundTheme* instance, SoundThemeKind kind);
+
+/** Private loader hook: do not add to loader.h (keeps API 88.2). */
+void sound_theme_on_app_started(const char* application_name);
 
 #ifdef __cplusplus
 }

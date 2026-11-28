@@ -28,6 +28,7 @@ typedef struct {
     ThemePack packs[THEME_PACKS_MAX + 1]; /* [0] = Off */
     uint8_t pack_count;
     FuriString* active;
+    FuriString* night_hours;
 } ThemeSettingsApp;
 
 enum {
@@ -161,6 +162,7 @@ int32_t theme_settings_app(void* p) {
     ThemeSettingsApp* app = malloc(sizeof(ThemeSettingsApp));
     memset(app, 0, sizeof(ThemeSettingsApp));
     app->active = furi_string_alloc();
+    app->night_hours = furi_string_alloc();
     theme_get_settings(&app->settings);
     theme_settings_scan(app);
 
@@ -179,6 +181,10 @@ int32_t theme_settings_app(void* p) {
 
     theme_add_bool(app, "Holidays", app->settings.holidays, auto_off_text, holidays_changed);
     theme_add_bool(app, "Night mode", app->settings.night, auto_off_text, night_changed);
+    /* Display-only: the window is computed in 24h internally (23:00-07:00). */
+    theme_format_night_window(app->night_hours);
+    item = variable_item_list_add(app->list, "Night hours", 1, NULL, app);
+    variable_item_set_current_value_text(item, furi_string_get_cstr(app->night_hours));
     theme_add_bool(app, "Sounds", app->settings.sounds, on_off_text, sounds_changed);
     item = variable_item_list_add(
         app->list, "App sounds", SoundThemeAppsModeCount, app_sounds_changed, app);
@@ -211,6 +217,7 @@ int32_t theme_settings_app(void* p) {
         furi_string_free(app->packs[i].name);
     }
     furi_string_free(app->active);
+    furi_string_free(app->night_hours);
     free(app);
     return 0;
 }

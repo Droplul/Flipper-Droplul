@@ -74,6 +74,25 @@ if assetsenv["IS_BASE_FIRMWARE"]:
     assetsenv.Alias("dolphin_ext", dolphin_external)
     assetsenv.Clean(dolphin_external, dolphin_external_out_dir)
 
+    def _merge_custom_dolphin(target, source, env):
+        import subprocess
+
+        script = str(source[-1])
+        outdir = str(target[0].dir)
+        return subprocess.call([env.subst("${PYTHON3}"), script, outdir])
+
+    merge_script = assetsenv.File(
+        "#/applications_user/droplul_pack/scripts/merge_dolphin_anims.py"
+    )
+    dolphin_merged = assetsenv.Command(
+        dolphin_external_out_dir.File(".droplul_merged"),
+        [dolphin_external, merge_script],
+        Action(_merge_custom_dolphin, "Merging custom dolphin animations into ${TARGET.dir}"),
+    )
+    assetsenv.Depends(dolphin_merged, dolphin_external)
+    assetsenv.Alias("dolphin_ext", dolphin_merged)
+
     env.Replace(DOLPHIN_EXTERNAL_OUT_DIR=dolphin_external_out_dir)
+    env.Replace(DOLPHIN_EXTERNAL_MERGED=dolphin_merged)
 
 Return("assetslib")

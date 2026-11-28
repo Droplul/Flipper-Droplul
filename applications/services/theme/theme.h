@@ -33,7 +33,7 @@ typedef struct Theme Theme;
 typedef struct {
     char theme_id[THEME_ID_SIZE]; /**< folder name in THEME_ROOT_DIR, "" = Off (stock) */
     bool holidays; /**< auto holiday packs (RTC date) */
-    bool night; /**< auto night pack 23:00-07:00 */
+    bool night; /**< auto night pack (internal 23:00-07:00, display follows locale) */
     bool sounds; /**< boot jingle (sound_theme service) + level-up sound */
     bool boot_screen; /**< themed boot splash */
     uint8_t app_sounds; /**< SoundThemeAppsMode: 0 off, 1 launch, 2 launch+exit */
@@ -93,6 +93,12 @@ void theme_menu_icons_free(ThemeMenuIcons* icons);
 Icon* theme_levelup_icon_alloc(void);
 /** Passport background 128x64 or NULL */
 Icon* theme_passport_icon_alloc(void);
+
+/* ---- time display (follows Settings locale 12h/24h; night math stays 24h) ---- */
+#define THEME_NIGHT_START_HOUR 23
+#define THEME_NIGHT_END_HOUR   7
+void theme_format_time(FuriString* out, uint8_t hour, uint8_t minute);
+void theme_format_night_window(FuriString* out);
 
 /* ---- sounds & splash (async, handled by the theme service thread) ---- */
 void theme_play_sound(ThemeSound sound);

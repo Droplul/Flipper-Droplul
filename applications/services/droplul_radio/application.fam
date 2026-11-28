@@ -1,0 +1,8 @@
+App(
+    appid="droplul_radio",
+    apptype=FlipperAppType.STARTUP,
+    entry_point="droplul_radio_on_system_start",
+    requires=["storage"],
+    conflicts=["updater"],
+    order=1310,
+)

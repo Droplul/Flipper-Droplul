@@ -161,6 +161,8 @@ if env["IS_BASE_FIRMWARE"]:
         GIT_UNIX_TIMESTAMP=get_git_commit_unix_timestamp(),
         _EXTRA_DIST=[fwenv["DOLPHIN_EXTERNAL_OUT_DIR"]],
     )
+    if "DOLPHIN_EXTERNAL_MERGED" in fwenv:
+        fwenv.Depends(manifest, fwenv["DOLPHIN_EXTERNAL_MERGED"])
     fwenv.Replace(FW_RESOURCES_MANIFEST=manifest)
     fwenv.Alias("resources", manifest)
 
