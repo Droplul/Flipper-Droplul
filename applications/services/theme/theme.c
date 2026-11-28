@@ -511,6 +511,44 @@ Icon* theme_levelup_icon_alloc(void) {
     return icon;
 }
 
+/* Per-level level-up (dolphin-100 packs): levelup<level>_N.bm.
+ * level = current level before the upgrade (1: 1->2, 2: 2->3).
+ * For 2->3 the max-level celebration levelup3_N.bm is appended, so its last
+ * two frames are the loop that runs until OK. Falls back to levelup_N.bm. */
+Icon* theme_levelup_icon_alloc_level(uint8_t level) {
+    char base[12];
+    char first[20];
+    snprintf(base, sizeof(base), "levelup%u", (unsigned)level);
+    snprintf(first, sizeof(first), "%s_0.bm", base);
+    uint32_t fps = theme_asset_pack_u32(first, "Levelup fps", 4);
+    if(fps == 0 || fps > 30) fps = 4;
+    Icon* icon = theme_icon_alloc(base, 128, 64, fps, THEME_LEVELUP_MAX);
+    if(icon && level == 2 && icon->frame_count < THEME_LEVELUP_MAX) {
+        Icon* max =
+            theme_icon_alloc("levelup3", 128, 64, fps, THEME_LEVELUP_MAX - icon->frame_count);
+        if(max) {
+            uint8_t count = icon->frame_count + max->frame_count;
+            const uint8_t** frames = malloc(sizeof(uint8_t*) * count);
+            for(uint8_t i = 0; i < icon->frame_count; i++) {
+                frames[i] = icon->frames[i];
+            }
+            for(uint8_t i = 0; i < max->frame_count; i++) {
+                frames[icon->frame_count + i] = max->frames[i];
+            }
+            free((void*)icon->frames);
+            free((void*)max->frames);
+            free(max);
+            FURI_CONST_ASSIGN_PTR(icon->frames, frames);
+            FURI_CONST_ASSIGN(icon->frame_count, count);
+        }
+    }
+    if(icon && icon->frame_count < 2) { /* one_shot_view needs >= 2 frames */
+        theme_icon_free(icon);
+        icon = NULL;
+    }
+    return icon ? icon : theme_levelup_icon_alloc();
+}
+
 Icon* theme_passport_icon_alloc(void) {
     return theme_icon_alloc("passport", 128, 64, 1, 1);
 }

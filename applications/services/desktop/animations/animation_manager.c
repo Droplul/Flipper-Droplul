@@ -622,7 +622,7 @@ static void animation_manager_switch_to_one_shot_view(AnimationManager* animatio
     if(animation_manager->levelup_active) {
         theme_play_sound(ThemeSoundLevelup);
     }
-    animation_manager->theme_levelup_icon = theme_levelup_icon_alloc();
+    animation_manager->theme_levelup_icon = theme_levelup_icon_alloc_level(stats.level);
     if(animation_manager->theme_levelup_icon) {
         one_shot_view_start_animation(
             animation_manager->one_shot_view, animation_manager->theme_levelup_icon);

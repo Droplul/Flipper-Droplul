@@ -91,6 +91,8 @@ void theme_menu_icons_free(ThemeMenuIcons* icons);
 
 /** Level-up one-shot animation (128x64, >= 2 frames) or NULL */
 Icon* theme_levelup_icon_alloc(void);
+/** Level-up for a given current level (levelup<level>_N.bm; level 2 also appends levelup3). Falls back to theme_levelup_icon_alloc(). */
+Icon* theme_levelup_icon_alloc_level(uint8_t level);
 /** Passport background 128x64 or NULL */
 Icon* theme_passport_icon_alloc(void);
 
