@@ -3,6 +3,7 @@
 #include "archive_browser.h"
 #include "archive_favorites.h"
 #include <toolbox/path.h>
+#include <string.h>
 
 #define TAG "Archive"
 
@@ -156,7 +157,9 @@ FS_Error archive_rename_copy_file_or_dir(
             furi_string_free(filename);
         }
 
-        if(copy) {
+        if(strcmp(src_path, dst_path) == 0) {
+            error = FSE_OK;
+        } else if(copy) {
             error = storage_common_copy(fs_api, src_path, dst_path);
         } else {
             error = storage_common_rename(fs_api, src_path, dst_path);
@@ -164,7 +167,7 @@ FS_Error archive_rename_copy_file_or_dir(
     }
     furi_record_close(RECORD_STORAGE);
 
-    if(!copy && archive_is_favorite("%s", src_path)) {
+    if(error == FSE_OK && !copy && archive_is_favorite("%s", src_path)) {
         archive_favorites_rename(src_path, dst_path);
     }
 

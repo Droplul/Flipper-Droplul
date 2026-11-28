@@ -97,7 +97,7 @@ bool archive_scene_search_on_event(void* context, SceneManagerEvent event) {
             archive->browser->search_active = true;
             scene_manager_set_scene_state(archive->scene_manager, ArchiveAppSceneSearch, true);
             archive->search_thread =
-                furi_thread_alloc_ex("ArchiveSearch", 1024, archive_scene_search_dirwalk, archive);
+                furi_thread_alloc_ex("ArchiveSearch", 2048, archive_scene_search_dirwalk, archive);
             furi_thread_start(archive->search_thread);
 
             scene_manager_previous_scene(archive->scene_manager);

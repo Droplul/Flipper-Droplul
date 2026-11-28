@@ -52,6 +52,12 @@ ArchiveApp* archive_alloc(void) {
 void archive_free(ArchiveApp* archive) {
     furi_assert(archive);
 
+    if(archive->search_thread) {
+        furi_thread_join(archive->search_thread);
+        furi_thread_free(archive->search_thread);
+        archive->search_thread = NULL;
+    }
+
     view_dispatcher_remove_view(archive->view_dispatcher, ArchiveViewBrowser);
     view_dispatcher_remove_view(archive->view_dispatcher, ArchiveViewTextInput);
     view_dispatcher_remove_view(archive->view_dispatcher, ArchiveViewWidget);
@@ -60,11 +66,6 @@ void archive_free(ArchiveApp* archive) {
     scene_manager_free(archive->scene_manager);
     browser_free(archive->browser);
     furi_string_free(archive->fav_move_str);
-    if(archive->search_thread) {
-        furi_thread_join(archive->search_thread);
-        furi_thread_free(archive->search_thread);
-        archive->search_thread = NULL;
-    }
     furi_record_close(RECORD_DIALOGS);
     archive->dialogs = NULL;
 
